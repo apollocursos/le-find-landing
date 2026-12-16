@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LE.FIND — A IA que corta, legenda e cria vídeos em vários idiomas</title>
+<meta name="description" content="LE.FIND: corte vídeos com legenda automática e transforme histórias em vídeo em 10 idiomas. Baixe grátis para Windows.">
+<!--
+  LE.FIND — landing page (rascunho local, ainda NAO publicada)
+  Hospedagem planejada: GitHub Pages + dominio le.find.com (ver COMO_PUBLICAR_E_CONTAR_DOWNLOADS.txt)
+
+  ONDE COLAR OS LINKS REAIS DEPOIS (nao inventar link):
+  1) Downloads: procure por "LINK-DOWNLOAD-WINDOWS", "LINK-DOWNLOAD-MAC", "LINK-DOWNLOAD-LINUX".
+     Cole a URL do arquivo da Release do GitHub (um arquivo por sistema = contagem separada)
+     e remova a classe "disabled" do botao.
+  2) Compra: procure por "LINK-COMPRA-KIWIFY" (Brasil) e "LINK-COMPRA-GUMROAD" (fora do Brasil).
+  3) Contador privado de cliques (opcional): bloco comentado no fim do arquivo.
+     NENHUM numero de downloads aparece para o visitante.
+-->
+<style>
+:root{
+  --bg:#07060f; --card:rgba(255,255,255,.045); --border:rgba(255,255,255,.11);
+  --text:#f4f2ff; --muted:#b8b3d9; --cyan:#22d3ee; --gold:#fbbf24; --green:#34d399; --radius:20px;
+  --grad:linear-gradient(92deg,#c084fc,#818cf8 35%,#38bdf8 70%,#22d3ee);
+  --grad-btn:linear-gradient(92deg,#7c3aed,#2563eb 55%,#0891b2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,"Noto Sans Arabic","Segoe UI Arabic",Tahoma,"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55}
+::selection{background:#7c3aed;color:#fff}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-orbs::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(124,58,237,.42),transparent 62%),
+  radial-gradient(820px 500px at 88% 4%,rgba(8,145,178,.36),transparent 62%),
+  radial-gradient(760px 560px at 50% 108%,rgba(217,70,239,.20),transparent 62%),
+  linear-gradient(180deg,#0a0718,#07060f 40%,#060a16)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.orb1{width:420px;height:420px;background:#7c3aed;top:-140px;left:-110px}
+.orb2{width:360px;height:360px;background:#0891b2;top:6%;right:-130px;animation-delay:-5s}
+.orb3{width:300px;height:300px;background:#c026d3;bottom:-120px;left:38%;opacity:.32;animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(56px,38px) scale(1.12)}}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,6,20,.72);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:.5px;text-decoration:none;color:var(--text)}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{margin-inline-start:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.langs{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.langs button{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:5px 10px;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap}
+.langs button:hover{color:#fff;border-color:rgba(34,211,238,.7)}
+.langs button.ativo{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(59,130,246,.45)}
+@media(max-width:900px){.nav-links a{display:none}.nav{justify-content:center}.nav-links{margin-inline-start:0;justify-content:center}.langs{justify-content:center}}
+.hero{text-align:center;padding:76px 0 34px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.14);border:1px solid rgba(192,132,252,.45);color:#e9d5ff;border-radius:999px;padding:7px 16px;font-size:.86rem;font-weight:700;box-shadow:0 0 24px rgba(139,92,246,.28)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:1.05;font-weight:900;letter-spacing:-.5px;margin:24px auto 18px;max-width:920px}
+.hero h1 .grad{background:linear-gradient(92deg,#e879f9,#a78bfa 30%,#60a5fa 62%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);max-width:760px;margin:0 auto 30px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:16px 30px;font-weight:800;font-size:1.05rem;text-decoration:none;transition:transform .22s,box-shadow .22s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--grad-btn);color:#fff;box-shadow:0 14px 38px rgba(59,90,246,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 48px rgba(59,90,246,.65),0 0 0 2px rgba(34,211,238,.4)}
+.btn-gold{background:linear-gradient(92deg,#f59e0b,#fbbf24);color:#3a2403;box-shadow:0 14px 38px rgba(245,158,11,.42);animation:pulseGold 2.2s ease-in-out infinite}
+.btn-gold:hover{transform:translateY(-3px) scale(1.02)}
+@keyframes pulseGold{50%{box-shadow:0 14px 46px rgba(245,158,11,.75),0 0 0 6px rgba(251,191,36,.16)}}
+.hero-note{margin-top:16px;color:var(--muted);font-size:.92rem}
+.hero-note b{color:var(--green)}
+.lele-hero{position:absolute;inset-inline-end:2%;top:64px;width:118px;animation:floaty 3.6s ease-in-out infinite;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));pointer-events:none}
+@media(max-width:900px){.lele-hero{width:78px;top:18px;inset-inline-end:0}}
+@keyframes floaty{50%{transform:translateY(-16px) rotate(-3deg)}}
+.wing{transform-origin:center;animation:flap .16s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(.55)}to{transform:scaleY(1.08)}}
+.bee-layer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.bee{position:absolute;top:0;left:0;width:42px;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.bee svg{display:block;width:100%;height:auto}
+section{padding:58px 0 8px}
+.sec-head{text-align:center;max-width:800px;margin:0 auto 32px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;line-height:1.12}
+.sec-head h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s ease}
+.reveal.on{opacity:1;transform:none}
+.gal{display:grid;gap:14px}
+.gal-6{grid-template-columns:repeat(6,1fr)}
+.gal-10{grid-template-columns:repeat(5,1fr)}
+@media(max-width:980px){.gal-6{grid-template-columns:repeat(3,1fr)}.gal-10{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.gal-6,.gal-10{grid-template-columns:repeat(2,1fr)}}
+.vcard{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#0b0918;cursor:pointer;transition:transform .28s,box-shadow .28s,border-color .28s;aspect-ratio:9/16}
+.vcard:hover{transform:translateY(-6px) scale(1.025);border-color:rgba(34,211,238,.85);box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 30px rgba(124,58,237,.5);z-index:3}
+.vcard video{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .lbl{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(4,2,14,.92));font-weight:800;font-size:.86rem;text-align:center;line-height:1.25}
+.vcard .lbl small{display:block;color:var(--cyan);font-weight:700;font-size:.74rem}
+.sound-hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
+.redes{background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(8,145,178,.12));border:1px solid var(--border);border-radius:26px;padding:34px 22px 28px;backdrop-filter:blur(8px)}
+.redes-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:8px}
+@media(max-width:900px){.redes-grid{grid-template-columns:repeat(4,1fr)}}
+.rede{display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 4px 13px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid var(--border);transition:transform .25s,box-shadow .25s,border-color .25s;animation:pulsar 2.4s ease-in-out infinite}
+.rede:nth-child(2){animation-delay:.3s}.rede:nth-child(3){animation-delay:.6s}.rede:nth-child(4){animation-delay:.9s}
+.rede:nth-child(5){animation-delay:1.2s}.rede:nth-child(6){animation-delay:1.5s}.rede:nth-child(7){animation-delay:1.8s}.rede:nth-child(8){animation-delay:2.1s}
+@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.06);box-shadow:0 0 20px rgba(124,58,237,.55)}}
+.rede:hover{animation:none;transform:scale(1.18);border-color:rgba(34,211,238,.9);box-shadow:0 18px 38px rgba(0,0,0,.6),0 0 0 2px rgba(34,211,238,.5),0 0 32px rgba(124,58,237,.7);z-index:2}
+.rede svg{width:46px;height:46px;display:block}
+.rede b{font-size:.82rem;line-height:1.15}
+.rede span{color:var(--muted);font-size:.7rem;line-height:1.15}
+.tutorial-box{border:2px dashed rgba(192,132,252,.5);border-radius:24px;padding:44px 20px;text-align:center;background:rgba(124,58,237,.08);margin-bottom:26px}
+.tutorial-box .play{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(59,90,246,.55);animation:pulsar 2.4s ease-in-out infinite}
+.tutorial-box h3{font-size:1.3rem;margin-bottom:6px}
+.tutorial-box p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.step:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.7);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(59,130,246,.35)}
+.step .num{width:44px;height:44px;border-radius:14px;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;margin-bottom:14px;box-shadow:0 10px 24px rgba(59,90,246,.5)}
+.step.gold .num{background:linear-gradient(92deg,#f59e0b,#fbbf24);color:#3a2403}
+.step h3{font-size:1.12rem;margin-bottom:7px}
+.step p{color:var(--muted);font-size:.96rem}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.dl-grid{grid-template-columns:1fr}}
+.dl-card{background:linear-gradient(165deg,rgba(124,58,237,.18),rgba(255,255,255,.04));border:1px solid var(--border);border-radius:24px;padding:32px 24px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+.dl-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.75);box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 28px rgba(34,211,238,.3)}
+.dl-card svg{width:58px;height:58px;margin-bottom:14px}
+.dl-card h3{font-size:1.35rem;margin-bottom:6px}
+.dl-card p{color:var(--muted);font-size:.94rem;margin-bottom:20px;min-height:44px}
+.dl-btn{display:block;width:100%;padding:15px;border-radius:15px;background:var(--grad-btn);color:#fff;font-weight:800;font-size:1.02rem;text-decoration:none;box-shadow:0 12px 32px rgba(59,90,246,.5);transition:transform .2s}
+.dl-btn:hover{transform:scale(1.03)}
+.dl-btn.disabled{background:rgba(255,255,255,.09);color:var(--muted);box-shadow:none;cursor:not-allowed;border:1px dashed rgba(255,255,255,.25)}
+.price-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:34px 30px;backdrop-filter:blur(8px)}
+.plan.pro{background:linear-gradient(165deg,rgba(245,158,11,.17),rgba(124,58,237,.16));border:1.5px solid rgba(251,191,36,.65);box-shadow:0 24px 56px rgba(0,0,0,.55),0 0 36px rgba(245,158,11,.25);position:relative}
+.plan .tag{position:absolute;top:-14px;inset-inline-end:24px;background:linear-gradient(92deg,#f59e0b,#fbbf24);color:#3a2403;font-weight:900;font-size:.8rem;padding:6px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(245,158,11,.5)}
+.plan h3{font-size:1.3rem;margin-bottom:8px}
+.price{font-size:2.7rem;font-weight:900;line-height:1;margin:12px 0 4px}
+.price small{font-size:1rem;color:var(--muted);font-weight:700}
+#proPrice,.price>span{unicode-bidi:isolate}
+html[lang="ar"] body{line-height:1.75}
+html[dir="rtl"] .faq summary{text-align:right}
+.plan ul{list-style:none;margin:20px 0 26px;display:grid;gap:11px}
+.plan li{padding-inline-start:30px;position:relative;color:#e6e2ff}
+.plan li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:21px;height:21px;border-radius:50%;background:rgba(52,211,153,.18);color:var(--green);font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.plan li.nao{color:var(--muted)}
+.plan li.nao::before{content:"—";background:rgba(255,255,255,.07);color:var(--muted)}
+.buy-row{display:grid;gap:11px}
+.buy-btn{display:block;text-align:center;padding:15px;border-radius:15px;font-weight:800;text-decoration:none;background:linear-gradient(92deg,#f59e0b,#fbbf24);color:#3a2403;box-shadow:0 12px 32px rgba(245,158,11,.42);transition:transform .2s}
+.buy-btn:hover{transform:scale(1.03)}
+.buy-btn.alt{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.buy-btn.disabled{opacity:.55;cursor:not-allowed}
+.price-note{text-align:center;color:var(--muted);margin-top:18px;font-size:.94rem}
+.partner{background:linear-gradient(120deg,rgba(124,58,237,.24),rgba(8,145,178,.18) 60%,rgba(217,70,239,.16));border:1px solid rgba(192,132,252,.4);border-radius:28px;padding:44px 34px;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.partner .big{font-size:clamp(2.6rem,6vw,4rem);font-weight:900;background:linear-gradient(92deg,#fbbf24,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.partner p{color:#e6e2ff;max-width:680px;margin:14px auto 8px;font-size:1.06rem}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;transition:border-color .2s}
+.faq details:hover{border-color:rgba(34,211,238,.6)}
+.faq summary{font-weight:800;cursor:pointer;font-size:1.02rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:inline-end;color:var(--cyan);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px}
+footer{margin-top:70px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.92rem;background:rgba(6,4,16,.6)}
+footer .logo{justify-content:center;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="grid-overlay"></div></div>
+<div class="bee-layer" id="beeLayer" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.85)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.7)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>LE.FIND</span></a>
+    <nav class="nav-links">
+      <a href="#demos" data-i18n="navDemos">Demonstrações</a>
+      <a href="#baixar" data-i18n="navDownload">Baixar</a>
+      <a href="#precos" data-i18n="navPro">PRO</a>
+      <a href="#parceiros" data-i18n="navPartner">Parceiros</a>
+      <div class="langs" id="langs">
+        <button data-lang="pt" lang="pt">Português</button><button data-lang="en" lang="en">English</button><button data-lang="es" lang="es">Español</button><button data-lang="fr" lang="fr">Français</button><button data-lang="de" lang="de">Deutsch</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="ja" lang="ja">日本語</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <svg class="lele-hero" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.9)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.75)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 13q-3-6-8-7M40 13q3-6 8-7" stroke="#fbbf24" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <span class="badge"><i></i><span data-i18n="heroBadge">Inteligência artificial para criadores de vídeo</span></span>
+    <h1><span data-i18n="heroTitle1">Sua história vira vídeo.</span><br><span class="grad" data-i18n="heroTitle2">Seu vídeo vira cortes virais.</span></h1>
+    <p class="sub" data-i18n="heroSub">O LE.FIND corta e legenda seus vídeos automaticamente e transforma histórias em vídeo narrado em 10 idiomas — direto no seu computador, sem mensalidade de nuvem.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#baixar" data-i18n="heroCtaDownload">Baixar grátis</a>
+      <a class="btn btn-gold" href="#precos" data-i18n="heroCtaPro">Quero o PRO</a>
+    </div>
+    <p class="hero-note"><b data-i18n="heroNoteFree">Grátis para começar</b> · <span data-i18n="heroNote">Windows 10/11 · Mac e Linux em breve · roda 100% no seu PC</span></p>
+  </div>
+
+  <!-- DEMOS LE.CORTES -->
+  <section id="demos"><div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span data-i18n="cortesTitle1">LE.CORTES — a IA que corta e legenda</span> <span class="grad" data-i18n="cortesTitle2">em vários idiomas</span></h2>
+      <p data-i18n="cortesSub">Envie um vídeo longo e receba cortes prontos para postar, com legenda automática no idioma que você escolher.</p>
+    </div>
+    <div class="gal gal-6" id="galCortes"></div>
+    <p class="sound-hint" data-i18n="clickSound">Clique num vídeo para ouvir o som.</p>
+  </div></section>
+
+  <!-- DEMOS LeConteudo -->
+  <section><div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span data-i18n="conteudoTitle1">LeConteúdo — sua história vira vídeo</span> <span class="grad" data-i18n="conteudoTitle2">em 10 idiomas</span></h2>
+      <p data-i18n="conteudoSub">Cole a história, escolha o idioma e o LE.FIND monta o vídeo narrado com imagens — do dorama ao terror, do infantil ao telejornal.</p>
+    </div>
+    <div class="gal gal-10" id="galConteudo"></div>
+    <p class="sound-hint" data-i18n="clickSound">Clique num vídeo para ouvir o som.</p>
+  </div></section>
+
+  <!-- REDES SOCIAIS -->
+  <section><div class="wrap reveal">
+    <div class="redes">
+      <div class="sec-head" style="margin-bottom:14px">
+        <h2><span class="grad" data-i18n="redesTitle">Poste em todas as redes</span></h2>
+        <p data-i18n="redesSub">Seu vídeo já sai no formato certo para cada rede — é só postar.</p>
+      </div>
+      <div class="redes-grid">
+        <div class="rede"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#ig)"/><circle cx="24" cy="24" r="9" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="35" cy="13" r="2.6" fill="#fff"/></svg><b>Instagram</b><span>Reels · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="#111"/><path d="M31 10v17.5a7.5 7.5 0 1 1-6-7.3" fill="none" stroke="#25f4ee" stroke-width="4" stroke-linecap="round" transform="translate(-1.6,1.2)"/><path d="M31 10v17.5a7.5 7.5 0 1 1-6-7.3" fill="none" stroke="#fe2c55" stroke-width="4" stroke-linecap="round" transform="translate(1.6,-1.2)"/><path d="M31 10v17.5a7.5 7.5 0 1 1-6-7.3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M31 10c.8 4.4 3.6 7.4 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><b>TikTok</b><span data-i18n="fmtVideo">Vídeo · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="8" fill="#ff0033"/><path d="M20 17.5v13l11-6.5z" fill="#fff"/></svg><b>YouTube</b><span>Shorts · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#1877f2"/><path d="M29.5 40V27h4.4l.7-5h-5.1v-3.2c0-1.5.5-2.5 2.7-2.5h2.6V11.8c-.5-.1-2-.2-3.8-.2-3.8 0-6.4 2.3-6.4 6.6V22H20v5h4.6v13z" fill="#fff"/></svg><b>Facebook</b><span>Reels · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><defs><linearGradient id="kw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff3d00"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#kw)"/><path d="M19 14v20M19 24l10-10M21 26l9 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Kwai</b><span data-i18n="fmtVideo">Vídeo · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#e60023"/><text x="24" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="27" font-weight="bold" fill="#fff">P</text></svg><b>Pinterest</b><span>Idea Pin · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="#000" stroke="rgba(255,255,255,.35)"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#fff">@</text></svg><b>Threads</b><span data-i18n="fmtVideo">Vídeo · 9:16</span></div>
+        <div class="rede"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="#000" stroke="rgba(255,255,255,.35)"/><path d="M15 14l18 20M33 14L15 34" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg><b>X</b><span data-i18n="fmtVideoWide">Vídeo · 16:9</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- PASSO A PASSO -->
+  <section><div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span data-i18n="stepsTitle1">Baixar e instalar</span> <span class="grad" data-i18n="stepsTitle2">— passo a passo</span></h2>
+      <p data-i18n="stepsSub">Sem programação, sem janela preta. Em poucos minutos o LE.FIND está trabalhando para você.</p>
+    </div>
+    <div class="tutorial-box">
+      <div class="play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></div>
+      <h3 data-i18n="tutorialTitle">Vídeo tutorial de instalação</h3>
+      <p data-i18n="tutorialSoon">Em breve — gravado com a instalação real, clique por clique.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3 data-i18n="step1t">Escolha seu sistema e baixe</h3><p data-i18n="step1d">Clique no botão do seu computador — Windows, Mac ou Linux — e baixe o instalador grátis.</p></div>
+      <div class="step"><div class="num">2</div><h3 data-i18n="step2t">Abra com duplo clique</h3><p data-i18n="step2d">Dê dois cliques no arquivo baixado. Nada de códigos nem janela preta: o instalador faz tudo sozinho.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="step3t">O LE.FIND abre sozinho</h3><p data-i18n="step3d">A Lele, nossa abelhinha, recebe você na tela inicial com os vídeos de demonstração tocando.</p></div>
+      <div class="step"><div class="num">4</div><h3 data-i18n="step4t">Cole a história ou escolha o vídeo</h3><p data-i18n="step4d">No LeConteúdo, cole sua história. No LE.CORTES, escolha o vídeo longo que quer cortar.</p></div>
+      <div class="step"><div class="num">5</div><h3 data-i18n="step5t">Vídeo pronto, é só postar</h3><p data-i18n="step5d">O vídeo sai com legenda, no formato certo para TikTok, Reels, Shorts e todas as redes.</p></div>
+      <div class="step gold"><div class="num">★</div><h3 data-i18n="stepProT">Comprou o PRO? Cole sua chave</h3><p data-i18n="stepProD">Na lateral do programa, cole a chave que você recebeu após a compra e o PRO ativa na hora, nos dois sistemas.</p></div>
+    </div>
+  </div></section>
+
+  <!-- DOWNLOAD -->
+  <section id="baixar"><div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span data-i18n="dlTitle1">Baixe o LE.FIND</span> <span class="grad" data-i18n="dlTitle2">grátis</span></h2>
+      <p data-i18n="dlSub">Escolha o sistema do seu computador. O plano grátis já vem completo para você começar hoje.</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <svg viewBox="0 0 48 48"><path d="M6 10l16-2.2V23H6zM25 7.4L42 5v18H25zM6 26h16v15.2L6 39zM25 26h17v17.6L25 41.4z" fill="#38bdf8"/></svg>
+        <h3>Windows</h3>
+        <p data-i18n="winNote">Windows 10 e 11. Instalador de duplo clique, sem janela preta.</p>
+        <!-- LINK-DOWNLOAD-WINDOWS: cole aqui a URL do instalador Windows da Release do GitHub e remova a classe disabled -->
+        <a class="dl-btn disabled" href="#" data-sistema="windows" aria-disabled="true"><span data-i18n="dlWindows">Baixar para Windows</span> · <span data-i18n="soon">em breve</span></a>
+      </div>
+      <div class="dl-card">
+        <svg viewBox="0 0 48 48"><path d="M32.5 8c-2.4.2-5 1.7-6.6 3.8-1.4 1.9-2.7 4.9-2.3 7.7 2.6.2 5.2-1.3 6.8-3.3 1.6-2 2.6-5 2.1-8.2zM38.6 24.6c-2.9-1.7-5.6-1.9-7.1-1.9-2.9-.3-5.7 1.7-7.2 1.7-1.5 0-3.8-1.6-6.3-1.6-3.2 0-6.2 1.9-7.8 4.8-3.4 5.8-.9 14.4 2.4 19.1 1.6 2.3 3.6 4.9 6.1 4.8 2.5-.1 3.4-1.6 6.4-1.6s3.8 1.6 6.4 1.5c2.6 0 4.3-2.4 5.9-4.7 1.9-2.7 2.6-5.3 2.7-5.4-.1 0-5.2-2-5.3-7.9 0-4.9 4-7.3 4.2-7.4-2.3-3.4-5.9-3.8-7.1-3.9" fill="#e5e7eb" transform="translate(-2,-4) scale(1.05)"/></svg>
+        <h3>Mac</h3>
+        <p data-i18n="macNote">Versão para Mac em preparação, testada antes do lançamento.</p>
+        <!-- LINK-DOWNLOAD-MAC: cole aqui a URL do instalador Mac da Release do GitHub e remova a classe disabled -->
+        <a class="dl-btn disabled" href="#" data-sistema="mac" aria-disabled="true"><span data-i18n="dlMac">Baixar para Mac</span> · <span data-i18n="soon">em breve</span></a>
+      </div>
+      <div class="dl-card">
+        <svg viewBox="0 0 48 48"><ellipse cx="24" cy="27" rx="11" ry="15" fill="#f8fafc"/><ellipse cx="24" cy="30" rx="6.5" ry="10" fill="#fde68a"/><circle cx="20" cy="16" r="2.2" fill="#111827"/><circle cx="28" cy="16" r="2.2" fill="#111827"/><path d="M21 20.5h6l-3 3.4z" fill="#f59e0b"/><ellipse cx="15" cy="43" rx="5" ry="2.6" fill="#f59e0b"/><ellipse cx="33" cy="43" rx="5" ry="2.6" fill="#f59e0b"/></svg>
+        <h3>Linux</h3>
+        <p data-i18n="linuxNote">Versão para Linux em preparação, logo depois do Mac.</p>
+        <!-- LINK-DOWNLOAD-LINUX: cole aqui a URL do instalador Linux da Release do GitHub e remova a classe disabled -->
+        <a class="dl-btn disabled" href="#" data-sistema="linux" aria-disabled="true"><span data-i18n="dlLinux">Baixar para Linux</span> · <span data-i18n="soon">em breve</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- PRECOS -->
+  <section id="precos"><div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span data-i18n="priceTitle1">Grátis para começar.</span> <span class="grad" data-i18n="priceTitle2">PRO para voar.</span></h2>
+      <p data-i18n="priceSub">Um ano inteiro de PRO, sem mensalidade. Pague uma vez e crie sem limites.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <h3 data-i18n="freeTitle">Grátis</h3>
+        <div class="price"><span data-i18n="freePrice">R$ 0</span> <small data-i18n="freeForever">para sempre</small></div>
+        <ul>
+          <li data-i18n="free1">LE.CORTES sem limite de vídeos e sem limite de tamanho</li>
+          <li data-i18n="free2">2 estilos de legenda liberados</li>
+          <li data-i18n="free3">LeConteúdo: 15 minutos de vídeo por dia</li>
+          <li data-i18n="free4">Vídeos em 10 idiomas</li>
+          <li class="nao" data-i18n="free5">Cortes com a marca LE.FIND e tela final com QR</li>
+        </ul>
+        <a class="buy-btn alt" href="#baixar" data-i18n="freeCta">Baixar o grátis</a>
+      </div>
+      <div class="plan pro">
+        <span class="tag" data-i18n="proTag">MAIS PODER</span>
+        <h3>LE.FIND PRO</h3>
+        <div class="price"><span id="proPrice">R$ 60</span> <small data-i18n="perYear">/ 1 ano</small></div>
+        <ul>
+          <li data-i18n="pro1">Tudo do grátis, sem nenhum limite</li>
+          <li data-i18n="pro2">Sem marca e sem tela final nos cortes</li>
+          <li data-i18n="pro3">Todos os 12 estilos de legenda</li>
+          <li data-i18n="pro4">LeConteúdo ilimitado, quantos vídeos quiser</li>
+          <li data-i18n="pro5">Uma chave só ativa os dois sistemas</li>
+        </ul>
+        <div class="buy-row">
+          <!-- LINK-COMPRA-KIWIFY: cole aqui o link de checkout da Kiwify (Brasil) e remova a classe disabled -->
+          <a class="buy-btn" href="https://pay.kiwify.com.br/mFB3T0s" target="_blank" rel="noopener"><span data-i18n="buyBr">Comprar no Brasil (Pix, boleto e cartão)</span></a>
+          <!-- LINK-COMPRA-GUMROAD: cole aqui o link de checkout da Gumroad (fora do Brasil) e remova a classe disabled -->
+          <a class="buy-btn alt disabled" href="#" aria-disabled="true"><span data-i18n="buyIntl">Comprar fora do Brasil (cartão internacional)</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="price-note" data-i18n="priceNote">Preço do PRO por região: Brasil e América Latina R$ 60 · EUA e Canadá US$ 97 · Europa € 97 — sempre por 1 ano.</p>
+  </div></section>
+
+  <!-- PARCEIROS -->
+  <section id="parceiros"><div class="wrap reveal">
+    <div class="partner">
+      <div class="big" data-i18n="partnerBig">Ganhe 40% em cada venda</div>
+      <p data-i18n="partnerSub">Seja parceiro do LE.FIND: divulgue para sua audiência, ganhe 40% de comissão em cada plano PRO vendido pelo seu link e use o PRO grátis com chave de 30 dias, renovável conforme você divulga e vende.</p>
+      <p data-i18n="partnerNote">Criadores a partir de 1.000 seguidores são bem-vindos, em qualquer nicho e qualquer rede.</p>
+      <div class="cta-row" style="margin-top:22px">
+        <a class="btn btn-gold" href="#baixar" data-i18n="partnerCta">Quero ser parceiro</a>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section><div class="wrap reveal">
+    <div class="sec-head"><h2><span class="grad" data-i18n="faqTitle">Perguntas frequentes</span></h2></div>
+    <div class="faq">
+      <details><summary data-i18n="q1">Preciso saber programar para usar?</summary><p data-i18n="a1">Não. O LE.FIND foi feito para quem nunca programou: baixe, dê duplo clique e o programa abre sozinho, sem janela preta.</p></details>
+      <details><summary data-i18n="q2">Em quais computadores funciona?</summary><p data-i18n="a2">Hoje no Windows 10 e 11. As versões para Mac e Linux estão em preparação e serão testadas antes do lançamento. Não roda em celular.</p></details>
+      <details><summary data-i18n="q3">O plano grátis tem limite?</summary><p data-i18n="a3">No LE.CORTES, nenhum limite de vídeos nem de tamanho — os cortes saem com a marca LE.FIND. No LeConteúdo, são 15 minutos de vídeo por dia. O PRO remove a marca e todos os limites.</p></details>
+      <details><summary data-i18n="q4">Como recebo e ativo o PRO?</summary><p data-i18n="a4">Após a compra confirmada, você recebe sua chave PRO. Cole a chave na lateral do programa e o PRO ativa na hora, nos dois sistemas, por 1 ano.</p></details>
+      <details><summary data-i18n="q5">Meus vídeos ficam no meu computador?</summary><p data-i18n="a5">Sim. O LE.FIND trabalha 100% no seu PC: seus vídeos e histórias não são enviados para servidores.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.85)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.7)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>LE.FIND</span></a>
+    <p data-i18n="footerText">LE.FIND — a IA que corta, legenda e cria vídeos em vários idiomas, com a Lele trabalhando por você.</p>
+    <p style="margin-top:8px">© 2026 LE.FIND · le.find.com</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ===== Videos de demonstracao ===== */
+var VIDEOS_CORTES=[
+ ["podcast-pt","vPodcast","Português"],["palestra-en","vPalestra","English"],["live-es","vLive","Español"],
+ ["entrevista-fr","vEntrevista","Français"],["aula-de","vAula","Deutsch"],["vlog-it","vVlog","Italiano"]];
+var VIDEOS_CONTEUDO=[
+ ["dorama-pt","vDorama","Português"],["infantil-en","vInfantil","English"],["terror-es","vTerror","Español"],
+ ["telejornal-fr","vNoticias","Français"],["astronauta-de","vEspaco","Deutsch"],["cowboy-it","vFaroeste","Italiano"],
+ ["dorama-zh","vDoramaZh","中文"],["toquio-ja","vToquio","日本語"],["deserto-ar","vDeserto","العربية"],["tajmahal-hi","vIndia","हिन्दी"]];
+function montarGaleria(id,lista){
+  var el=document.getElementById(id); if(!el) return;
+  lista.forEach(function(v){
+    var card=document.createElement("div"); card.className="vcard";
+    card.innerHTML='<video src="videos/'+v[0]+'.mp4" poster="videos/'+v[0]+'.jpg" muted loop playsinline preload="metadata"></video>'+
+      '<div class="lbl"><span data-i18n="'+v[1]+'"></span><small>'+v[2]+'</small></div>';
+    var video=card.querySelector("video");
+    card.addEventListener("click",function(){
+      document.querySelectorAll(".vcard video").forEach(function(o){ if(o!==video){o.muted=true;} });
+      video.muted=!video.muted; if(video.paused) video.play();
+    });
+    el.appendChild(card);
+  });
+}
+montarGaleria("galCortes",VIDEOS_CORTES);
+montarGaleria("galConteudo",VIDEOS_CONTEUDO);
+/* toca so o que esta na tela (leve no celular) */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target.querySelector("video"); if(!v) return;
+    if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); v.muted=true; }
+  });},{threshold:.35});
+  document.querySelectorAll(".vcard").forEach(function(c){io.observe(c);});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add("on"); io2.unobserve(e.target); }
+  });},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(c){io2.observe(c);});
+}else{
+  document.querySelectorAll(".reveal").forEach(function(c){c.classList.add("on");});
+}
+/* botoes ainda sem link real nao navegam */
+document.querySelectorAll("a.disabled").forEach(function(a){
+  a.addEventListener("click",function(ev){ ev.preventDefault(); });
+});
+/* ===== Contador PRIVADO de cliques nos botoes de download (opcional) =====
+   Desligado por padrao. So funciona se o dono criar conta num servico de
+   estatistica privado (ex.: GoatCounter) e colar o codigo dele no bloco
+   comentado no fim deste arquivo. Nenhum numero aparece para o visitante. */
+function registrarCliqueDownload(sistema){
+  if(window.goatcounter && window.goatcounter.count){
+    window.goatcounter.count({path:"download-"+sistema,event:true});
+  }
+}
+document.querySelectorAll(".dl-btn[data-sistema]").forEach(function(a){
+  a.addEventListener("click",function(){ registrarCliqueDownload(a.getAttribute("data-sistema")); });
+});
+
+/* ===== Idiomas (pt/en/es/fr/de/ar/zh/ja) ===== */
+var PRECOS={pt:"R$ 60",en:"US$ 97",es:"US$ 97",fr:"97 €",de:"97 €",ar:"US$ 97",zh:"US$ 97",ja:"US$ 97"};
+var T={
+pt:{navDemos:"Demonstrações",navDownload:"Baixar",navPro:"PRO",navPartner:"Parceiros",
+heroBadge:"Inteligência artificial para criadores de vídeo",heroTitle1:"Sua história vira vídeo.",heroTitle2:"Seu vídeo vira cortes virais.",
+heroSub:"O LE.FIND corta e legenda seus vídeos automaticamente e transforma histórias em vídeo narrado em 10 idiomas — direto no seu computador, sem mensalidade de nuvem.",
+heroCtaDownload:"Baixar grátis",heroCtaPro:"Quero o PRO",heroNoteFree:"Grátis para começar",heroNote:"Windows 10/11 · Mac e Linux em breve · roda 100% no seu PC",
+cortesTitle1:"LE.CORTES — a IA que corta e legenda",cortesTitle2:"em vários idiomas",
+cortesSub:"Envie um vídeo longo e receba cortes prontos para postar, com legenda automática no idioma que você escolher.",
+clickSound:"Clique num vídeo para ouvir o som.",
+conteudoTitle1:"LeConteúdo — sua história vira vídeo",conteudoTitle2:"em 10 idiomas",
+conteudoSub:"Cole a história, escolha o idioma e o LE.FIND monta o vídeo narrado com imagens — do dorama ao terror, do infantil ao telejornal.",
+redesTitle:"Poste em todas as redes",redesSub:"Seu vídeo já sai no formato certo para cada rede — é só postar.",fmtVideo:"Vídeo · 9:16",fmtVideoWide:"Vídeo · 16:9",
+stepsTitle1:"Baixar e instalar",stepsTitle2:"— passo a passo",stepsSub:"Sem programação, sem janela preta. Em poucos minutos o LE.FIND está trabalhando para você.",
+tutorialTitle:"Vídeo tutorial de instalação",tutorialSoon:"Em breve — gravado com a instalação real, clique por clique.",
+step1t:"Escolha seu sistema e baixe",step1d:"Clique no botão do seu computador — Windows, Mac ou Linux — e baixe o instalador grátis.",
+step2t:"Abra com duplo clique",step2d:"Dê dois cliques no arquivo baixado. Nada de códigos nem janela preta: o instalador faz tudo sozinho.",
+step3t:"O LE.FIND abre sozinho",step3d:"A Lele, nossa abelhinha, recebe você na tela inicial com os vídeos de demonstração tocando.",
+step4t:"Cole a história ou escolha o vídeo",step4d:"No LeConteúdo, cole sua história. No LE.CORTES, escolha o vídeo longo que quer cortar.",
+step5t:"Vídeo pronto, é só postar",step5d:"O vídeo sai com legenda, no formato certo para TikTok, Reels, Shorts e todas as redes.",
+stepProT:"Comprou o PRO? Cole sua chave",stepProD:"Na lateral do programa, cole a chave que você recebeu após a compra e o PRO ativa na hora, nos dois sistemas.",
+dlTitle1:"Baixe o LE.FIND",dlTitle2:"grátis",dlSub:"Escolha o sistema do seu computador. O plano grátis já vem completo para você começar hoje.",
+winNote:"Windows 10 e 11. Instalador de duplo clique, sem janela preta.",macNote:"Versão para Mac em preparação, testada antes do lançamento.",linuxNote:"Versão para Linux em preparação, logo depois do Mac.",
+dlWindows:"Baixar para Windows",dlMac:"Baixar para Mac",dlLinux:"Baixar para Linux",soon:"em breve",
+priceTitle1:"Grátis para começar.",priceTitle2:"PRO para voar.",priceSub:"Um ano inteiro de PRO, sem mensalidade. Pague uma vez e crie sem limites.",
+freeTitle:"Grátis",freePrice:"R$ 0",freeForever:"para sempre",
+free1:"LE.CORTES sem limite de vídeos e sem limite de tamanho",free2:"2 estilos de legenda liberados",free3:"LeConteúdo: 15 minutos de vídeo por dia",free4:"Vídeos em 10 idiomas",free5:"Cortes com a marca LE.FIND e tela final com QR",freeCta:"Baixar o grátis",
+proTag:"MAIS PODER",perYear:"/ 1 ano",
+pro1:"Tudo do grátis, sem nenhum limite",pro2:"Sem marca e sem tela final nos cortes",pro3:"Todos os 12 estilos de legenda",pro4:"LeConteúdo ilimitado, quantos vídeos quiser",pro5:"Uma chave só ativa os dois sistemas",
+buyBr:"Comprar no Brasil (Pix, boleto e cartão)",buyIntl:"Comprar fora do Brasil (cartão internacional)",
+priceNote:"Preço do PRO por região: Brasil e América Latina R$ 60 · EUA e Canadá US$ 97 · Europa € 97 — sempre por 1 ano.",
+partnerBig:"Ganhe 40% em cada venda",
+partnerSub:"Seja parceiro do LE.FIND: divulgue para sua audiência, ganhe 40% de comissão em cada plano PRO vendido pelo seu link e use o PRO grátis com chave de 30 dias, renovável conforme você divulga e vende.",
+partnerNote:"Criadores a partir de 1.000 seguidores são bem-vindos, em qualquer nicho e qualquer rede.",partnerCta:"Quero ser parceiro",
+faqTitle:"Perguntas frequentes",
+q1:"Preciso saber programar para usar?",a1:"Não. O LE.FIND foi feito para quem nunca programou: baixe, dê duplo clique e o programa abre sozinho, sem janela preta.",
+q2:"Em quais computadores funciona?",a2:"Hoje no Windows 10 e 11. As versões para Mac e Linux estão em preparação e serão testadas antes do lançamento. Não roda em celular.",
+q3:"O plano grátis tem limite?",a3:"No LE.CORTES, nenhum limite de vídeos nem de tamanho — os cortes saem com a marca LE.FIND. No LeConteúdo, são 15 minutos de vídeo por dia. O PRO remove a marca e todos os limites.",
+q4:"Como recebo e ativo o PRO?",a4:"Após a compra confirmada, você recebe sua chave PRO. Cole a chave na lateral do programa e o PRO ativa na hora, nos dois sistemas, por 1 ano.",
+q5:"Meus vídeos ficam no meu computador?",a5:"Sim. O LE.FIND trabalha 100% no seu PC: seus vídeos e histórias não são enviados para servidores.",
+footerText:"LE.FIND — a IA que corta, legenda e cria vídeos em vários idiomas, com a Lele trabalhando por você.",
+vPodcast:"Podcast",vPalestra:"Palestra",vLive:"Live",vEntrevista:"Entrevista TV",vAula:"Aula",vVlog:"Vlog de rua",
+vDorama:"Dorama · baú de ouro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:"Telejornal",vEspaco:"Espaço",vFaroeste:"Faroeste",vDoramaZh:"Dorama chinês",vToquio:"Tóquio",vDeserto:"Deserto",vIndia:"Índia"},
+en:{navDemos:"Demos",navDownload:"Download",navPro:"PRO",navPartner:"Partners",
+heroBadge:"Artificial intelligence for video creators",heroTitle1:"Your story becomes a video.",heroTitle2:"Your video becomes viral clips.",
+heroSub:"LE.FIND automatically clips and captions your videos and turns stories into narrated videos in 10 languages — right on your computer, with no cloud subscription.",
+heroCtaDownload:"Download free",heroCtaPro:"Get PRO",heroNoteFree:"Free to start",heroNote:"Windows 10/11 · Mac and Linux coming soon · runs 100% on your PC",
+cortesTitle1:"LE.CORTES — the AI that clips and captions",cortesTitle2:"in many languages",
+cortesSub:"Send a long video and get ready-to-post clips with automatic captions in the language you choose.",
+clickSound:"Click a video to hear the sound.",
+conteudoTitle1:"LeConteúdo — your story becomes a video",conteudoTitle2:"in 10 languages",
+conteudoSub:"Paste your story, pick the language and LE.FIND builds the narrated video with images — from drama to horror, kids to news.",
+redesTitle:"Post on every network",redesSub:"Your video comes out in the right format for each network — just post it.",fmtVideo:"Video · 9:16",fmtVideoWide:"Video · 16:9",
+stepsTitle1:"Download and install",stepsTitle2:"— step by step",stepsSub:"No coding, no black window. In a few minutes LE.FIND is working for you.",
+tutorialTitle:"Installation tutorial video",tutorialSoon:"Coming soon — recorded with the real installation, click by click.",
+step1t:"Choose your system and download",step1d:"Click the button for your computer — Windows, Mac or Linux — and download the free installer.",
+step2t:"Open with a double click",step2d:"Double-click the downloaded file. No code and no black window: the installer does everything by itself.",
+step3t:"LE.FIND opens by itself",step3d:"Lele, our little bee, welcomes you on the home screen with the demo videos playing.",
+step4t:"Paste your story or pick your video",step4d:"In LeConteúdo, paste your story. In LE.CORTES, pick the long video you want to clip.",
+step5t:"Video ready, just post it",step5d:"The video comes out captioned, in the right format for TikTok, Reels, Shorts and every network.",
+stepProT:"Bought PRO? Paste your key",stepProD:"In the program sidebar, paste the key you received after purchase and PRO activates instantly, in both systems.",
+dlTitle1:"Download LE.FIND",dlTitle2:"for free",dlSub:"Choose your computer system. The free plan is complete so you can start today.",
+winNote:"Windows 10 and 11. Double-click installer, no black window.",macNote:"Mac version in preparation, tested before launch.",linuxNote:"Linux version in preparation, right after Mac.",
+dlWindows:"Download for Windows",dlMac:"Download for Mac",dlLinux:"Download for Linux",soon:"coming soon",
+priceTitle1:"Free to start.",priceTitle2:"PRO to fly.",priceSub:"A full year of PRO, no monthly fee. Pay once and create without limits.",
+freeTitle:"Free",freePrice:"$0",freeForever:"forever",
+free1:"LE.CORTES with no video limit and no size limit",free2:"2 caption styles unlocked",free3:"LeConteúdo: 15 minutes of video per day",free4:"Videos in 10 languages",free5:"Clips carry the LE.FIND brand and QR end screen",freeCta:"Download the free version",
+proTag:"MORE POWER",perYear:"/ 1 year",
+pro1:"Everything in Free, with no limits at all",pro2:"No brand and no end screen on clips",pro3:"All 12 caption styles",pro4:"Unlimited LeConteúdo, as many videos as you want",pro5:"One single key activates both systems",
+buyBr:"Buy in Brazil (Pix, boleto and card)",buyIntl:"Buy outside Brazil (international card)",
+priceNote:"PRO price by region: Brazil and Latin America R$ 60 · USA and Canada US$ 97 · Europe € 97 — always for 1 year.",
+partnerBig:"Earn 40% on every sale",
+partnerSub:"Become a LE.FIND partner: share it with your audience, earn 40% commission on every PRO plan sold through your link and use PRO free with a 30-day key, renewable as you promote and sell.",
+partnerNote:"Creators from 1,000 followers are welcome, in any niche and on any network.",partnerCta:"I want to be a partner",
+faqTitle:"Frequently asked questions",
+q1:"Do I need to know how to code?",a1:"No. LE.FIND was made for people who never coded: download, double-click and the program opens by itself, with no black window.",
+q2:"Which computers does it run on?",a2:"Today on Windows 10 and 11. Mac and Linux versions are in preparation and will be tested before launch. It does not run on phones.",
+q3:"Does the free plan have limits?",a3:"In LE.CORTES, no video or size limits — clips carry the LE.FIND brand. In LeConteúdo, 15 minutes of video per day. PRO removes the brand and every limit.",
+q4:"How do I receive and activate PRO?",a4:"After your purchase is confirmed, you receive your PRO key. Paste it in the program sidebar and PRO activates instantly, in both systems, for 1 year.",
+q5:"Do my videos stay on my computer?",a5:"Yes. LE.FIND works 100% on your PC: your videos and stories are not sent to servers.",
+footerText:"LE.FIND — the AI that clips, captions and creates videos in many languages, with Lele working for you.",
+vPodcast:"Podcast",vPalestra:"Talk",vLive:"Live stream",vEntrevista:"TV interview",vAula:"Class",vVlog:"Street vlog",
+vDorama:"Drama · gold chest",vInfantil:"Kids",vTerror:"Horror",vNoticias:"News",vEspaco:"Space",vFaroeste:"Western",vDoramaZh:"Chinese drama",vToquio:"Tokyo",vDeserto:"Desert",vIndia:"India"},
+es:{navDemos:"Demostraciones",navDownload:"Descargar",navPro:"PRO",navPartner:"Socios",
+heroBadge:"Inteligencia artificial para creadores de video",heroTitle1:"Tu historia se vuelve video.",heroTitle2:"Tu video se vuelve clips virales.",
+heroSub:"LE.FIND corta y subtitula tus videos automáticamente y convierte historias en video narrado en 10 idiomas — directo en tu computadora, sin suscripción en la nube.",
+heroCtaDownload:"Descargar gratis",heroCtaPro:"Quiero el PRO",heroNoteFree:"Gratis para empezar",heroNote:"Windows 10/11 · Mac y Linux muy pronto · funciona 100% en tu PC",
+cortesTitle1:"LE.CORTES — la IA que corta y subtitula",cortesTitle2:"en varios idiomas",
+cortesSub:"Envía un video largo y recibe clips listos para publicar, con subtítulos automáticos en el idioma que elijas.",
+clickSound:"Haz clic en un video para escuchar el sonido.",
+conteudoTitle1:"LeConteúdo — tu historia se vuelve video",conteudoTitle2:"en 10 idiomas",
+conteudoSub:"Pega la historia, elige el idioma y LE.FIND arma el video narrado con imágenes — del drama al terror, del infantil al noticiero.",
+redesTitle:"Publica en todas las redes",redesSub:"Tu video ya sale en el formato correcto para cada red — solo publícalo.",fmtVideo:"Video · 9:16",fmtVideoWide:"Video · 16:9",
+stepsTitle1:"Descargar e instalar",stepsTitle2:"— paso a paso",stepsSub:"Sin programación, sin ventana negra. En pocos minutos LE.FIND está trabajando para ti.",
+tutorialTitle:"Video tutorial de instalación",tutorialSoon:"Muy pronto — grabado con la instalación real, clic por clic.",
+step1t:"Elige tu sistema y descarga",step1d:"Haz clic en el botón de tu computadora — Windows, Mac o Linux — y descarga el instalador gratis.",
+step2t:"Abre con doble clic",step2d:"Haz doble clic en el archivo descargado. Nada de códigos ni ventana negra: el instalador hace todo solo.",
+step3t:"LE.FIND se abre solo",step3d:"Lele, nuestra abejita, te recibe en la pantalla inicial con los videos de demostración sonando.",
+step4t:"Pega la historia o elige el video",step4d:"En LeConteúdo, pega tu historia. En LE.CORTES, elige el video largo que quieres cortar.",
+step5t:"Video listo, solo publícalo",step5d:"El video sale con subtítulos, en el formato correcto para TikTok, Reels, Shorts y todas las redes.",
+stepProT:"¿Compraste el PRO? Pega tu clave",stepProD:"En la barra lateral del programa, pega la clave que recibiste tras la compra y el PRO se activa al instante, en los dos sistemas.",
+dlTitle1:"Descarga LE.FIND",dlTitle2:"gratis",dlSub:"Elige el sistema de tu computadora. El plan gratis ya viene completo para empezar hoy.",
+winNote:"Windows 10 y 11. Instalador de doble clic, sin ventana negra.",macNote:"Versión para Mac en preparación, probada antes del lanzamiento.",linuxNote:"Versión para Linux en preparación, justo después de Mac.",
+dlWindows:"Descargar para Windows",dlMac:"Descargar para Mac",dlLinux:"Descargar para Linux",soon:"muy pronto",
+priceTitle1:"Gratis para empezar.",priceTitle2:"PRO para volar.",priceSub:"Un año entero de PRO, sin mensualidad. Paga una vez y crea sin límites.",
+freeTitle:"Gratis",freePrice:"$0",freeForever:"para siempre",
+free1:"LE.CORTES sin límite de videos y sin límite de tamaño",free2:"2 estilos de subtítulos liberados",free3:"LeConteúdo: 15 minutos de video por día",free4:"Videos en 10 idiomas",free5:"Clips con la marca LE.FIND y pantalla final con QR",freeCta:"Descargar el gratis",
+proTag:"MÁS PODER",perYear:"/ 1 año",
+pro1:"Todo lo del gratis, sin ningún límite",pro2:"Sin marca y sin pantalla final en los clips",pro3:"Los 12 estilos de subtítulos",pro4:"LeConteúdo ilimitado, cuantos videos quieras",pro5:"Una sola clave activa los dos sistemas",
+buyBr:"Comprar en Brasil (Pix, boleto y tarjeta)",buyIntl:"Comprar fuera de Brasil (tarjeta internacional)",
+priceNote:"Precio del PRO por región: Brasil y América Latina R$ 60 · EE. UU. y Canadá US$ 97 · Europa € 97 — siempre por 1 año.",
+partnerBig:"Gana 40% en cada venta",
+partnerSub:"Sé socio de LE.FIND: compártelo con tu audiencia, gana 40% de comisión en cada plan PRO vendido por tu enlace y usa el PRO gratis con clave de 30 días, renovable según promocionas y vendes.",
+partnerNote:"Creadores desde 1.000 seguidores son bienvenidos, en cualquier nicho y cualquier red.",partnerCta:"Quiero ser socio",
+faqTitle:"Preguntas frecuentes",
+q1:"¿Necesito saber programar?",a1:"No. LE.FIND fue hecho para quien nunca programó: descarga, haz doble clic y el programa se abre solo, sin ventana negra.",
+q2:"¿En qué computadoras funciona?",a2:"Hoy en Windows 10 y 11. Las versiones para Mac y Linux están en preparación y se probarán antes del lanzamiento. No funciona en celular.",
+q3:"¿El plan gratis tiene límite?",a3:"En LE.CORTES, ningún límite de videos ni de tamaño — los clips llevan la marca LE.FIND. En LeConteúdo, 15 minutos de video por día. El PRO quita la marca y todos los límites.",
+q4:"¿Cómo recibo y activo el PRO?",a4:"Tras confirmarse la compra, recibes tu clave PRO. Pégala en la barra lateral del programa y el PRO se activa al instante, en los dos sistemas, por 1 año.",
+q5:"¿Mis videos quedan en mi computadora?",a5:"Sí. LE.FIND trabaja 100% en tu PC: tus videos e historias no se envían a servidores.",
+footerText:"LE.FIND — la IA que corta, subtitula y crea videos en varios idiomas, con Lele trabajando para ti.",
+vPodcast:"Podcast",vPalestra:"Conferencia",vLive:"En vivo",vEntrevista:"Entrevista TV",vAula:"Clase",vVlog:"Vlog callejero",
+vDorama:"Drama · cofre de oro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:"Noticiero",vEspaco:"Espacio",vFaroeste:"Oeste",vDoramaZh:"Drama chino",vToquio:"Tokio",vDeserto:"Desierto",vIndia:"India"},
+fr:{navDemos:"Démos",navDownload:"Télécharger",navPro:"PRO",navPartner:"Partenaires",
+heroBadge:"Intelligence artificielle pour créateurs vidéo",heroTitle1:"Votre histoire devient une vidéo.",heroTitle2:"Votre vidéo devient des clips viraux.",
+heroSub:"LE.FIND découpe et sous-titre vos vidéos automatiquement et transforme des histoires en vidéos narrées en 10 langues — directement sur votre ordinateur, sans abonnement cloud.",
+heroCtaDownload:"Télécharger gratuitement",heroCtaPro:"Je veux le PRO",heroNoteFree:"Gratuit pour commencer",heroNote:"Windows 10/11 · Mac et Linux bientôt · fonctionne 100 % sur votre PC",
+cortesTitle1:"LE.CORTES — l'IA qui découpe et sous-titre",cortesTitle2:"en plusieurs langues",
+cortesSub:"Envoyez une longue vidéo et recevez des clips prêts à publier, avec sous-titres automatiques dans la langue de votre choix.",
+clickSound:"Cliquez sur une vidéo pour entendre le son.",
+conteudoTitle1:"LeConteúdo — votre histoire devient une vidéo",conteudoTitle2:"en 10 langues",
+conteudoSub:"Collez l'histoire, choisissez la langue et LE.FIND monte la vidéo narrée avec images — du drame à l'horreur, de l'enfance au journal télévisé.",
+redesTitle:"Publiez sur tous les réseaux",redesSub:"Votre vidéo sort déjà au bon format pour chaque réseau — il ne reste qu'à publier.",fmtVideo:"Vidéo · 9:16",fmtVideoWide:"Vidéo · 16:9",
+stepsTitle1:"Télécharger et installer",stepsTitle2:"— pas à pas",stepsSub:"Sans programmation, sans fenêtre noire. En quelques minutes, LE.FIND travaille pour vous.",
+tutorialTitle:"Vidéo tutoriel d'installation",tutorialSoon:"Bientôt — enregistrée avec l'installation réelle, clic par clic.",
+step1t:"Choisissez votre système et téléchargez",step1d:"Cliquez sur le bouton de votre ordinateur — Windows, Mac ou Linux — et téléchargez l'installateur gratuit.",
+step2t:"Ouvrez par double-clic",step2d:"Double-cliquez sur le fichier téléchargé. Ni code ni fenêtre noire : l'installateur fait tout tout seul.",
+step3t:"LE.FIND s'ouvre tout seul",step3d:"Lele, notre petite abeille, vous accueille sur l'écran d'accueil avec les vidéos de démonstration.",
+step4t:"Collez l'histoire ou choisissez la vidéo",step4d:"Dans LeConteúdo, collez votre histoire. Dans LE.CORTES, choisissez la longue vidéo à découper.",
+step5t:"Vidéo prête, publiez-la",step5d:"La vidéo sort sous-titrée, au bon format pour TikTok, Reels, Shorts et tous les réseaux.",
+stepProT:"Vous avez acheté le PRO ? Collez votre clé",stepProD:"Dans la barre latérale du programme, collez la clé reçue après l'achat et le PRO s'active aussitôt, dans les deux systèmes.",
+dlTitle1:"Téléchargez LE.FIND",dlTitle2:"gratuitement",dlSub:"Choisissez le système de votre ordinateur. Le plan gratuit est complet pour commencer dès aujourd'hui.",
+winNote:"Windows 10 et 11. Installateur en double-clic, sans fenêtre noire.",macNote:"Version Mac en préparation, testée avant le lancement.",linuxNote:"Version Linux en préparation, juste après Mac.",
+dlWindows:"Télécharger pour Windows",dlMac:"Télécharger pour Mac",dlLinux:"Télécharger pour Linux",soon:"bientôt",
+priceTitle1:"Gratuit pour commencer.",priceTitle2:"PRO pour s'envoler.",priceSub:"Une année entière de PRO, sans mensualité. Payez une fois et créez sans limites.",
+freeTitle:"Gratuit",freePrice:"0 €",freeForever:"pour toujours",
+free1:"LE.CORTES sans limite de vidéos ni de taille",free2:"2 styles de sous-titres débloqués",free3:"LeConteúdo : 15 minutes de vidéo par jour",free4:"Vidéos en 10 langues",free5:"Clips avec la marque LE.FIND et écran final QR",freeCta:"Télécharger la version gratuite",
+proTag:"PLUS DE PUISSANCE",perYear:"/ 1 an",
+pro1:"Tout le gratuit, sans aucune limite",pro2:"Sans marque ni écran final sur les clips",pro3:"Les 12 styles de sous-titres",pro4:"LeConteúdo illimité, autant de vidéos que vous voulez",pro5:"Une seule clé active les deux systèmes",
+buyBr:"Acheter au Brésil (Pix, boleto et carte)",buyIntl:"Acheter hors du Brésil (carte internationale)",
+priceNote:"Prix du PRO par région : Brésil et Amérique latine R$ 60 · États-Unis et Canada US$ 97 · Europe 97 € — toujours pour 1 an.",
+partnerBig:"Gagnez 40 % sur chaque vente",
+partnerSub:"Devenez partenaire LE.FIND : partagez-le avec votre audience, gagnez 40 % de commission sur chaque plan PRO vendu via votre lien et utilisez le PRO gratuitement avec une clé de 30 jours, renouvelable selon vos promotions et vos ventes.",
+partnerNote:"Les créateurs dès 1 000 abonnés sont les bienvenus, dans toutes les niches et sur tous les réseaux.",partnerCta:"Je veux être partenaire",
+faqTitle:"Questions fréquentes",
+q1:"Faut-il savoir programmer ?",a1:"Non. LE.FIND a été conçu pour ceux qui n'ont jamais programmé : téléchargez, double-cliquez et le programme s'ouvre tout seul, sans fenêtre noire.",
+q2:"Sur quels ordinateurs fonctionne-t-il ?",a2:"Aujourd'hui sur Windows 10 et 11. Les versions Mac et Linux sont en préparation et seront testées avant le lancement. Il ne fonctionne pas sur téléphone.",
+q3:"Le plan gratuit a-t-il des limites ?",a3:"Dans LE.CORTES, aucune limite de vidéos ni de taille — les clips portent la marque LE.FIND. Dans LeConteúdo, 15 minutes de vidéo par jour. Le PRO retire la marque et toutes les limites.",
+q4:"Comment recevoir et activer le PRO ?",a4:"Après confirmation de l'achat, vous recevez votre clé PRO. Collez-la dans la barre latérale du programme et le PRO s'active aussitôt, dans les deux systèmes, pour 1 an.",
+q5:"Mes vidéos restent-elles sur mon ordinateur ?",a5:"Oui. LE.FIND fonctionne à 100 % sur votre PC : vos vidéos et histoires ne sont pas envoyées sur des serveurs.",
+footerText:"LE.FIND — l'IA qui découpe, sous-titre et crée des vidéos en plusieurs langues, avec Lele qui travaille pour vous.",
+vPodcast:"Podcast",vPalestra:"Conférence",vLive:"Live",vEntrevista:"Interview TV",vAula:"Cours",vVlog:"Vlog de rue",
+vDorama:"Drame · coffre d'or",vInfantil:"Enfants",vTerror:"Horreur",vNoticias:"Journal télévisé",vEspaco:"Espace",vFaroeste:"Western",vDoramaZh:"Drame chinois",vToquio:"Tokyo",vDeserto:"Désert",vIndia:"Inde"},
+de:{navDemos:"Demos",navDownload:"Herunterladen",navPro:"PRO",navPartner:"Partner",
+heroBadge:"Künstliche Intelligenz für Video-Creator",heroTitle1:"Ihre Geschichte wird ein Video.",heroTitle2:"Ihr Video wird zu viralen Clips.",
+heroSub:"LE.FIND schneidet und untertitelt Ihre Videos automatisch und verwandelt Geschichten in vertonte Videos in 10 Sprachen — direkt auf Ihrem Computer, ohne Cloud-Abo.",
+heroCtaDownload:"Kostenlos herunterladen",heroCtaPro:"Ich will PRO",heroNoteFree:"Kostenlos starten",heroNote:"Windows 10/11 · Mac und Linux bald · läuft 100 % auf Ihrem PC",
+cortesTitle1:"LE.CORTES — die KI, die schneidet und untertitelt",cortesTitle2:"in vielen Sprachen",
+cortesSub:"Senden Sie ein langes Video und erhalten Sie fertige Clips zum Posten, mit automatischen Untertiteln in der Sprache Ihrer Wahl.",
+clickSound:"Klicken Sie auf ein Video, um den Ton zu hören.",
+conteudoTitle1:"LeConteúdo — Ihre Geschichte wird ein Video",conteudoTitle2:"in 10 Sprachen",
+conteudoSub:"Fügen Sie die Geschichte ein, wählen Sie die Sprache und LE.FIND baut das vertonte Video mit Bildern — von Drama bis Horror, von Kinderfilm bis Nachrichten.",
+redesTitle:"Posten Sie in allen Netzwerken",redesSub:"Ihr Video kommt schon im richtigen Format für jedes Netzwerk heraus — einfach posten.",fmtVideo:"Video · 9:16",fmtVideoWide:"Video · 16:9",
+stepsTitle1:"Herunterladen und installieren",stepsTitle2:"— Schritt für Schritt",stepsSub:"Kein Programmieren, kein schwarzes Fenster. In wenigen Minuten arbeitet LE.FIND für Sie.",
+tutorialTitle:"Installations-Tutorialvideo",tutorialSoon:"Bald — aufgenommen mit der echten Installation, Klick für Klick.",
+step1t:"System wählen und herunterladen",step1d:"Klicken Sie auf die Schaltfläche Ihres Computers — Windows, Mac oder Linux — und laden Sie das kostenlose Installationsprogramm herunter.",
+step2t:"Mit Doppelklick öffnen",step2d:"Doppelklicken Sie auf die heruntergeladene Datei. Kein Code und kein schwarzes Fenster: Das Installationsprogramm macht alles allein.",
+step3t:"LE.FIND öffnet sich von selbst",step3d:"Lele, unsere kleine Biene, begrüßt Sie auf dem Startbildschirm mit den laufenden Demo-Videos.",
+step4t:"Geschichte einfügen oder Video wählen",step4d:"In LeConteúdo fügen Sie Ihre Geschichte ein. In LE.CORTES wählen Sie das lange Video zum Schneiden.",
+step5t:"Video fertig, einfach posten",step5d:"Das Video kommt mit Untertiteln heraus, im richtigen Format für TikTok, Reels, Shorts und alle Netzwerke.",
+stepProT:"PRO gekauft? Schlüssel einfügen",stepProD:"Fügen Sie in der Seitenleiste des Programms den Schlüssel ein, den Sie nach dem Kauf erhalten haben, und PRO aktiviert sich sofort, in beiden Systemen.",
+dlTitle1:"LE.FIND herunterladen",dlTitle2:"kostenlos",dlSub:"Wählen Sie das System Ihres Computers. Der Gratis-Plan ist vollständig, damit Sie heute starten können.",
+winNote:"Windows 10 und 11. Doppelklick-Installer, kein schwarzes Fenster.",macNote:"Mac-Version in Vorbereitung, vor dem Start getestet.",linuxNote:"Linux-Version in Vorbereitung, gleich nach Mac.",
+dlWindows:"Für Windows herunterladen",dlMac:"Für Mac herunterladen",dlLinux:"Für Linux herunterladen",soon:"bald",
+priceTitle1:"Kostenlos starten.",priceTitle2:"PRO zum Abheben.",priceSub:"Ein ganzes Jahr PRO, keine Monatsgebühr. Einmal zahlen und ohne Grenzen erstellen.",
+freeTitle:"Gratis",freePrice:"0 €",freeForever:"für immer",
+free1:"LE.CORTES ohne Video- und ohne Größenlimit",free2:"2 Untertitel-Stile freigeschaltet",free3:"LeConteúdo: 15 Minuten Video pro Tag",free4:"Videos in 10 Sprachen",free5:"Clips mit LE.FIND-Marke und QR-Endbildschirm",freeCta:"Gratis-Version herunterladen",
+proTag:"MEHR POWER",perYear:"/ 1 Jahr",
+pro1:"Alles aus Gratis, ganz ohne Limits",pro2:"Keine Marke und kein Endbildschirm auf den Clips",pro3:"Alle 12 Untertitel-Stile",pro4:"Unbegrenztes LeConteúdo, so viele Videos Sie wollen",pro5:"Ein einziger Schlüssel aktiviert beide Systeme",
+buyBr:"In Brasilien kaufen (Pix, Boleto und Karte)",buyIntl:"Außerhalb Brasiliens kaufen (internationale Karte)",
+priceNote:"PRO-Preis nach Region: Brasilien und Lateinamerika R$ 60 · USA und Kanada US$ 97 · Europa 97 € — immer für 1 Jahr.",
+partnerBig:"Verdienen Sie 40 % an jedem Verkauf",
+partnerSub:"Werden Sie LE.FIND-Partner: Teilen Sie es mit Ihrem Publikum, verdienen Sie 40 % Provision an jedem über Ihren Link verkauften PRO-Plan und nutzen Sie PRO kostenlos mit einem 30-Tage-Schlüssel, verlängerbar je nach Werbung und Verkäufen.",
+partnerNote:"Creator ab 1.000 Followern sind willkommen, in jeder Nische und jedem Netzwerk.",partnerCta:"Ich will Partner werden",
+faqTitle:"Häufige Fragen",
+q1:"Muss ich programmieren können?",a1:"Nein. LE.FIND wurde für Menschen gemacht, die nie programmiert haben: herunterladen, doppelklicken und das Programm öffnet sich von selbst, ohne schwarzes Fenster.",
+q2:"Auf welchen Computern läuft es?",a2:"Heute auf Windows 10 und 11. Die Mac- und Linux-Versionen sind in Vorbereitung und werden vor dem Start getestet. Es läuft nicht auf dem Handy.",
+q3:"Hat der Gratis-Plan Limits?",a3:"In LE.CORTES keine Video- oder Größenlimits — die Clips tragen die LE.FIND-Marke. In LeConteúdo 15 Minuten Video pro Tag. PRO entfernt die Marke und alle Limits.",
+q4:"Wie erhalte und aktiviere ich PRO?",a4:"Nach bestätigtem Kauf erhalten Sie Ihren PRO-Schlüssel. Fügen Sie ihn in der Seitenleiste des Programms ein und PRO aktiviert sich sofort, in beiden Systemen, für 1 Jahr.",
+q5:"Bleiben meine Videos auf meinem Computer?",a5:"Ja. LE.FIND arbeitet zu 100 % auf Ihrem PC: Ihre Videos und Geschichten werden nicht an Server gesendet.",
+footerText:"LE.FIND — die KI, die Videos in vielen Sprachen schneidet, untertitelt und erstellt, mit Lele, die für Sie arbeitet.",
+vPodcast:"Podcast",vPalestra:"Vortrag",vLive:"Livestream",vEntrevista:"TV-Interview",vAula:"Unterricht",vVlog:"Straßen-Vlog",
+vDorama:"Drama · Goldtruhe",vInfantil:"Kinder",vTerror:"Horror",vNoticias:"Nachrichten",vEspaco:"Weltraum",vFaroeste:"Western",vDoramaZh:"Chinesisches Drama",vToquio:"Tokio",vDeserto:"Wüste",vIndia:"Indien"},
+ar:{navDemos:"العروض التجريبية",navDownload:"التنزيل",navPro:"PRO",navPartner:"الشركاء",
+heroBadge:"ذكاء اصطناعي لصنّاع الفيديو",heroTitle1:"قصتك تتحول إلى فيديو.",heroTitle2:"وفيديوهاتك تتحول إلى مقاطع تنتشر بسرعة.",
+heroSub:"يقتطع LE.FIND مقاطع من فيديوهاتك ويضيف الترجمة تلقائيًا، ويحوّل القصص إلى فيديوهات بصوت راوٍ بـ10 لغات — مباشرة على جهاز الكمبيوتر لديك، من دون اشتراك سحابي شهري.",heroCtaDownload:"نزّله مجانًا",heroCtaPro:"أريد PRO",
+heroNoteFree:"ابدأ مجانًا",heroNote:"Windows 10/11 · إصدارا Mac وLinux قريبًا · يعمل 100% على جهازك",cortesTitle1:"LE.CORTES — الذكاء الاصطناعي الذي يقتطع ويترجم",
+cortesTitle2:"بلغات عديدة",cortesSub:"أرسل فيديو طويلًا واحصل على مقاطع جاهزة للنشر، مع ترجمة تلقائية باللغة التي تختارها.",clickSound:"انقر على أي فيديو لسماع الصوت.",
+conteudoTitle1:"LeConteúdo — قصتك تتحول إلى فيديو",conteudoTitle2:"بـ10 لغات",conteudoSub:"الصق القصة واختر اللغة، وسيُنشئ LE.FIND فيديو بصوت راوٍ وصور — من الدراما إلى الرعب، ومن قصص الأطفال إلى نشرات الأخبار.",
+redesTitle:"انشر على جميع المنصات",redesSub:"يخرج الفيديو بالمقاس المناسب لكل منصة — ما عليك إلا نشره.",fmtVideo:"فيديو · 9:16",
+fmtVideoWide:"فيديو · 16:9",stepsTitle1:"التنزيل والتثبيت",stepsTitle2:"— خطوة بخطوة",
+stepsSub:"من دون برمجة ومن دون نافذة سوداء. خلال دقائق سيبدأ LE.FIND العمل من أجلك.",tutorialTitle:"فيديو شرح التثبيت",tutorialSoon:"قريبًا — مسجّل بالتثبيت الحقيقي، نقرة بنقرة.",
+step1t:"اختر نظامك ونزّل البرنامج",step1d:"انقر على زر جهاز الكمبيوتر لديك — Windows أو Mac أو Linux — ونزّل برنامج التثبيت مجانًا.",step2t:"افتحه بنقرة مزدوجة",
+step2d:"انقر نقرًا مزدوجًا على الملف الذي نزّلته. لا أكواد ولا نافذة سوداء: برنامج التثبيت يقوم بكل شيء وحده.",step3t:"يفتح LE.FIND تلقائيًا",step3d:"تستقبلك Lele، نحلتنا الصغيرة، على الشاشة الرئيسية مع تشغيل فيديوهات العرض التجريبي.",
+step4t:"الصق القصة أو اختر الفيديو",step4d:"في LeConteúdo الصق قصتك. وفي LE.CORTES اختر الفيديو الطويل الذي تريد اقتطاع مقاطع منه.",step5t:"الفيديو جاهز، انشره فقط",
+step5d:"يخرج الفيديو مترجمًا وبالمقاس المناسب لـTikTok وReels وShorts وجميع المنصات.",stepProT:"اشتريت PRO؟ الصق مفتاحك",stepProD:"الصق في الشريط الجانبي للبرنامج المفتاح الذي تلقيته بعد الشراء، وسيُفعَّل PRO فورًا في النظامين.",
+dlTitle1:"نزّل LE.FIND",dlTitle2:"مجانًا",dlSub:"اختر نظام جهاز الكمبيوتر لديك. الخطة المجانية كاملة لتبدأ اليوم.",
+winNote:"Windows 10 و11. برنامج تثبيت بنقرة مزدوجة، من دون نافذة سوداء.",macNote:"إصدار Mac قيد الإعداد، وسيُختبر قبل الإطلاق.",linuxNote:"إصدار Linux قيد الإعداد، بعد إصدار Mac مباشرة.",
+dlWindows:"التنزيل لنظام Windows",dlMac:"التنزيل لنظام Mac",dlLinux:"التنزيل لنظام Linux",
+soon:"قريبًا",priceTitle1:"ابدأ مجانًا.",priceTitle2:"وارتقِ مع PRO.",
+priceSub:"عام كامل من PRO من دون رسوم شهرية. ادفع مرة واحدة وأبدع بلا حدود.",freeTitle:"مجاني",freePrice:"US$ 0",
+freeForever:"للأبد",free1:"LE.CORTES من دون حد لعدد الفيديوهات أو حجمها",free2:"أسلوبا ترجمة متاحان",
+free3:"LeConteúdo: 15 دقيقة فيديو يوميًا",free4:"فيديوهات بـ10 لغات",free5:"مقاطع تحمل علامة LE.FIND وشاشة أخيرة برمز QR",
+freeCta:"نزّل النسخة المجانية",proTag:"قوة أكبر",perYear:"/ سنة واحدة",
+pro1:"كل مزايا الخطة المجانية، من دون أي حدود",pro2:"من دون علامة أو شاشة أخيرة على المقاطع",pro3:"جميع أساليب الترجمة الـ12",
+pro4:"LeConteúdo بلا حدود، وبعدد الفيديوهات الذي تريده",pro5:"مفتاح واحد يُفعّل النظامين",buyBr:"الشراء من البرازيل (Pix وboleto وبطاقة)",
+buyIntl:"الشراء من خارج البرازيل (بطاقة دولية)",priceNote:"سعر PRO حسب المنطقة: البرازيل وأمريكا اللاتينية R$ 60 · الولايات المتحدة وكندا US$ 97 · أوروبا € 97 — دائمًا لمدة سنة واحدة.",partnerBig:"اربح 40% من كل عملية بيع",
+partnerSub:"كن شريكًا في LE.FIND: شاركه مع جمهورك، واربح عمولة 40% عن كل خطة PRO تُباع عبر رابطك، واستخدم PRO مجانًا بمفتاح لمدة 30 يومًا قابل للتجديد بحسب ترويجك ومبيعاتك.",partnerNote:"نرحب بصنّاع المحتوى بدءًا من 1,000 متابع، في أي مجال وعلى أي منصة.",partnerCta:"أريد أن أكون شريكًا",
+faqTitle:"الأسئلة الشائعة",q1:"هل أحتاج إلى معرفة البرمجة؟",a1:"لا. صُمم LE.FIND لمن لم يبرمجوا من قبل: نزّله وانقر نقرًا مزدوجًا وسيفتح البرنامج وحده، من دون نافذة سوداء.",
+q2:"على أي أجهزة كمبيوتر يعمل؟",a2:"يعمل اليوم على Windows 10 و11. إصدارا Mac وLinux قيد الإعداد وسيُختبران قبل الإطلاق. لا يعمل على الهاتف.",q3:"هل للخطة المجانية حدود؟",
+a3:"في LE.CORTES لا توجد حدود لعدد الفيديوهات أو حجمها — وتحمل المقاطع علامة LE.FIND. وفي LeConteúdo تحصل على 15 دقيقة فيديو يوميًا. يزيل PRO العلامة وكل الحدود.",q4:"كيف أتلقى PRO وأفعّله؟",a4:"بعد تأكيد الشراء تتلقى مفتاح PRO. الصقه في الشريط الجانبي للبرنامج وسيُفعَّل PRO فورًا في النظامين لمدة سنة واحدة.",
+q5:"هل تبقى فيديوهاتي على جهازي؟",a5:"نعم. يعمل LE.FIND بنسبة 100% على جهازك: لا تُرسل فيديوهاتك وقصصك إلى خوادم.",footerText:"LE.FIND — الذكاء الاصطناعي الذي يقتطع الفيديوهات ويترجمها وينشئها بلغات عديدة، مع Lele التي تعمل من أجلك.",
+vPodcast:"بودكاست",vPalestra:"محاضرة",vLive:"بث مباشر",
+vEntrevista:"مقابلة تلفزيونية",vAula:"درس",vVlog:"مدونة فيديو من الشارع",
+vDorama:"دراما · صندوق الذهب",vInfantil:"أطفال",vTerror:"رعب",
+vNoticias:"نشرة أخبار",vEspaco:"فضاء",vFaroeste:"غرب أمريكي",
+vDoramaZh:"دراما صينية",vToquio:"طوكيو",vDeserto:"صحراء",
+vIndia:"الهند"},
+zh:{navDemos:"演示",navDownload:"下载",navPro:"PRO",navPartner:"合作伙伴",
+heroBadge:"为视频创作者打造的人工智能",heroTitle1:"你的故事，变成视频。",heroTitle2:"你的视频，变成爆款片段。",
+heroSub:"LE.FIND 可自动剪辑视频并添加字幕，还能把故事制作成 10 种语言的配音视频——全部在你的电脑上完成，无需支付云服务月费。",heroCtaDownload:"免费下载",heroCtaPro:"获取 PRO",
+heroNoteFree:"免费开始",heroNote:"Windows 10/11 · Mac 和 Linux 版即将推出 · 100% 在你的电脑上运行",cortesTitle1:"LE.CORTES — 自动剪辑与加字幕的 AI",
+cortesTitle2:"支持多种语言",cortesSub:"上传一个长视频，即可获得可直接发布的片段，并自动生成你所选语言的字幕。",clickSound:"点击任意视频即可听声音。",
+conteudoTitle1:"LeConteúdo — 你的故事变成视频",conteudoTitle2:"支持 10 种语言",conteudoSub:"粘贴故事、选择语言，LE.FIND 就会配上画面制作配音视频——从剧情、恐怖到儿童故事和新闻节目，应有尽有。",
+redesTitle:"发布到所有平台",redesSub:"视频会按每个平台的正确格式导出——直接发布即可。",fmtVideo:"视频 · 9:16",
+fmtVideoWide:"视频 · 16:9",stepsTitle1:"下载与安装",stepsTitle2:"— 分步指南",
+stepsSub:"无需编程，也没有黑色窗口。几分钟后，LE.FIND 就能为你工作。",tutorialTitle:"安装教程视频",tutorialSoon:"即将推出——按真实安装过程逐步录制。",
+step1t:"选择系统并下载",step1d:"点击适合你电脑的按钮——Windows、Mac 或 Linux——免费下载安装程序。",step2t:"双击打开",
+step2d:"双击下载的文件。无需代码，也没有黑色窗口：安装程序会自动完成一切。",step3t:"LE.FIND 自动打开",step3d:"我们的小蜜蜂 Lele 会在主页迎接你，演示视频也会自动播放。",
+step4t:"粘贴故事或选择视频",step4d:"在 LeConteúdo 中粘贴你的故事；在 LE.CORTES 中选择要剪辑的长视频。",step5t:"视频完成，直接发布",
+step5d:"导出的视频带字幕，并适配 TikTok、Reels、Shorts 和所有平台的格式。",stepProT:"已购买 PRO？粘贴你的密钥",stepProD:"把购买后收到的密钥粘贴到程序侧边栏，PRO 会立即在两个系统中激活。",
+dlTitle1:"下载 LE.FIND",dlTitle2:"免费版",dlSub:"选择你电脑的系统。免费版功能完整，今天就能开始。",
+winNote:"适用于 Windows 10 和 11。双击安装，没有黑色窗口。",macNote:"Mac 版正在准备中，发布前会完成测试。",linuxNote:"Linux 版正在准备中，紧随 Mac 版推出。",
+dlWindows:"下载 Windows 版",dlMac:"下载 Mac 版",dlLinux:"下载 Linux 版",
+soon:"即将推出",priceTitle1:"免费开始。",priceTitle2:"用 PRO 飞得更高。",
+priceSub:"整整一年的 PRO，没有月费。一次付款，创作不受限制。",freeTitle:"免费版",freePrice:"US$ 0",
+freeForever:"永久免费",free1:"LE.CORTES 不限视频数量和大小",free2:"开放 2 种字幕样式",
+free3:"LeConteúdo：每天 15 分钟视频",free4:"10 种语言的视频",free5:"片段带 LE.FIND 标识和二维码结尾画面",
+freeCta:"下载免费版",proTag:"更强大",perYear:"/ 1 年",
+pro1:"包含免费版全部功能，且没有任何限制",pro2:"片段无标识、无结尾画面",pro3:"全部 12 种字幕样式",
+pro4:"LeConteúdo 不限量，想做多少视频都可以",pro5:"一把密钥同时激活两个系统",buyBr:"在巴西购买（Pix、boleto 和银行卡）",
+buyIntl:"在巴西以外购买（国际银行卡）",priceNote:"PRO 价格按地区划分：巴西和拉丁美洲 R$ 60 · 美国和加拿大 US$ 97 · 欧洲 € 97——均为 1 年。",partnerBig:"每笔销售赚取 40%",
+partnerSub:"成为 LE.FIND 合作伙伴：向你的受众推荐，通过你的链接售出的每个 PRO 套餐都可获得 40% 佣金，还能凭 30 天密钥免费使用 PRO，并可根据推广和销售情况续期。",partnerNote:"欢迎拥有 1,000 名以上粉丝的创作者，不限领域和平台。",partnerCta:"我想成为合作伙伴",
+faqTitle:"常见问题",q1:"我需要会编程吗？",a1:"不需要。LE.FIND 专为从未编程的人设计：下载后双击，程序就会自动打开，没有黑色窗口。",
+q2:"它能在哪些电脑上运行？",a2:"目前支持 Windows 10 和 11。Mac 和 Linux 版正在准备中，发布前会完成测试。不能在手机上运行。",q3:"免费版有限制吗？",
+a3:"LE.CORTES 不限视频数量和大小，但片段会带 LE.FIND 标识。LeConteúdo 每天可制作 15 分钟视频。PRO 会移除标识和所有限制。",q4:"如何收到并激活 PRO？",a4:"购买确认后，你会收到 PRO 密钥。把密钥粘贴到程序侧边栏，PRO 会立即在两个系统中激活，有效期 1 年。",
+q5:"我的视频会留在自己的电脑上吗？",a5:"会。LE.FIND 100% 在你的电脑上运行：你的视频和故事不会发送到服务器。",footerText:"LE.FIND — 可用多种语言剪辑、加字幕并创作视频的 AI，Lele 会为你努力工作。",
+vPodcast:"播客",vPalestra:"演讲",vLive:"直播",
+vEntrevista:"电视采访",vAula:"课程",vVlog:"街头 Vlog",
+vDorama:"剧情 · 黄金宝箱",vInfantil:"儿童",vTerror:"恐怖",
+vNoticias:"新闻",vEspaco:"太空",vFaroeste:"西部片",
+vDoramaZh:"中国古装剧",vToquio:"东京",vDeserto:"沙漠",
+vIndia:"印度"},
+ja:{navDemos:"デモ",navDownload:"ダウンロード",navPro:"PRO",navPartner:"パートナー",
+heroBadge:"動画クリエイターのためのAI",heroTitle1:"あなたの物語が、動画になる。",heroTitle2:"あなたの動画が、バズる切り抜きになる。",
+heroSub:"LE.FINDは動画を自動で切り抜いて字幕を付け、物語を10言語のナレーション動画に変換します。すべてあなたのパソコン上で動作し、クラウドの月額料金はかかりません。",heroCtaDownload:"無料でダウンロード",heroCtaPro:"PROを入手",
+heroNoteFree:"無料で始められます",heroNote:"Windows 10/11 · Mac版とLinux版は近日公開 · 100%あなたのPCで動作",cortesTitle1:"LE.CORTES — 切り抜きと字幕のAI",
+cortesTitle2:"多言語対応",cortesSub:"長い動画を送るだけで、選んだ言語の自動字幕付きで、投稿できる切り抜きが完成します。",clickSound:"動画をクリックすると音声が聞けます。",
+conteudoTitle1:"LeConteúdo — あなたの物語が動画に",conteudoTitle2:"10言語対応",conteudoSub:"物語を貼り付けて言語を選ぶだけで、LE.FINDが画像付きのナレーション動画を作成します。ドラマ、ホラー、子ども向け、ニュースまで自由自在です。",
+redesTitle:"すべてのSNSに投稿",redesSub:"各SNSに合った形式で動画が出力されます。あとは投稿するだけです。",fmtVideo:"動画 · 9:16",
+fmtVideoWide:"動画 · 16:9",stepsTitle1:"ダウンロードとインストール",stepsTitle2:"— 手順ガイド",
+stepsSub:"プログラミング不要、黒い画面も出ません。数分でLE.FINDが働き始めます。",tutorialTitle:"インストール解説動画",tutorialSoon:"近日公開 — 実際のインストールをクリックごとに録画します。",
+step1t:"システムを選んでダウンロード",step1d:"あなたのパソコンに合うボタン（Windows、Mac、Linux）をクリックし、無料インストーラーをダウンロードしてください。",step2t:"ダブルクリックで開く",
+step2d:"ダウンロードしたファイルをダブルクリックしてください。コードも黒い画面もなく、インストーラーがすべて自動で行います。",step3t:"LE.FINDが自動で開きます",step3d:"小さなミツバチのLeleが、デモ動画の流れるホーム画面であなたを迎えます。",
+step4t:"物語を貼る、または動画を選ぶ",step4d:"LeConteúdoでは物語を貼り付け、LE.CORTESでは切り抜きたい長い動画を選んでください。",step5t:"動画が完成、あとは投稿だけ",
+step5d:"字幕付きで、TikTok、Reels、ShortsなどすべてのSNSに合った形式で出力されます。",stepProT:"PROを購入しましたか？キーを貼り付けてください",stepProD:"購入後に受け取ったキーをプログラムのサイドバーに貼り付けると、両方のシステムでPROがすぐに有効になります。",
+dlTitle1:"LE.FINDをダウンロード",dlTitle2:"無料",dlSub:"あなたのパソコンのシステムを選んでください。無料プランは充実しているので、今日から始められます。",
+winNote:"Windows 10と11対応。ダブルクリックでインストールでき、黒い画面は出ません。",macNote:"Mac版を準備中です。公開前にテストを行います。",linuxNote:"Linux版を準備中です。Mac版の次に公開します。",
+dlWindows:"Windows版をダウンロード",dlMac:"Mac版をダウンロード",dlLinux:"Linux版をダウンロード",
+soon:"近日公開",priceTitle1:"無料で始める。",priceTitle2:"PROで飛躍する。",
+priceSub:"まる1年間のPROで、月額料金はありません。一度支払えば、制限なく創作できます。",freeTitle:"無料",freePrice:"US$ 0",
+freeForever:"ずっと無料",free1:"LE.CORTESは動画数もサイズも無制限",free2:"字幕スタイル2種類が利用可能",
+free3:"LeConteúdo：1日15分まで動画作成可能",free4:"10言語の動画",free5:"切り抜きにはLE.FINDのロゴとQRコードの終了画面が入ります",
+freeCta:"無料版をダウンロード",proTag:"さらに強力",perYear:"/ 1年間",
+pro1:"無料プランのすべてが、制限なしで使えます",pro2:"切り抜きにロゴも終了画面も入りません",pro3:"字幕スタイル全12種類",
+pro4:"LeConteúdo無制限、動画を何本でも作成可能",pro5:"1つのキーで両方のシステムを有効化",buyBr:"ブラジルで購入（Pix、boleto、カード）",
+buyIntl:"ブラジル以外で購入（国際カード）",priceNote:"PROの価格は地域別です：ブラジルとラテンアメリカ R$ 60 · アメリカとカナダ US$ 97 · ヨーロッパ € 97 — いずれも1年間。",partnerBig:"すべての販売で40%を獲得",
+partnerSub:"LE.FINDのパートナーになりましょう。あなたのオーディエンスに紹介し、あなたのリンクから販売されたPROプランごとに40%のコミッションを獲得できます。さらに30日間有効なキーでPROを無料で使え、宣伝と販売に応じて更新できます。",partnerNote:"フォロワー1,000人以上のクリエイターを、ジャンルやSNSを問わず歓迎します。",partnerCta:"パートナーになりたい",
+faqTitle:"よくある質問",q1:"プログラミングの知識は必要ですか？",a1:"いいえ。LE.FINDはプログラミングをしたことがない人のために作られました。ダウンロードしてダブルクリックすれば、黒い画面なしで自動的に開きます。",
+q2:"どのパソコンで使えますか？",a2:"現在はWindows 10と11で使えます。Mac版とLinux版は準備中で、公開前にテストを行います。スマートフォンでは動作しません。",q3:"無料プランに制限はありますか？",
+a3:"LE.CORTESでは動画数もサイズも無制限ですが、切り抜きにはLE.FINDのロゴが入ります。LeConteúdoでは1日15分まで動画を作成できます。PROではロゴとすべての制限がなくなります。",q4:"PROはどのように受け取り、有効化しますか？",a4:"購入が確認されるとPROキーが届きます。プログラムのサイドバーにキーを貼り付けると、両方のシステムでPROがすぐに有効になり、1年間使えます。",
+q5:"動画は自分のパソコンに残りますか？",a5:"はい。LE.FINDは100%あなたのPCで動作します。動画や物語がサーバーへ送信されることはありません。",footerText:"LE.FIND — 多言語で動画を切り抜き、字幕を付け、作成するAI。Leleがあなたのために働きます。",
+vPodcast:"ポッドキャスト",vPalestra:"講演",vLive:"ライブ配信",
+vEntrevista:"テレビインタビュー",vAula:"授業",vVlog:"街角Vlog",
+vDorama:"ドラマ · 黄金の宝箱",vInfantil:"子ども向け",vTerror:"ホラー",
+vNoticias:"ニュース",vEspaco:"宇宙",vFaroeste:"西部劇",
+vDoramaZh:"中国ドラマ",vToquio:"東京",vDeserto:"砂漠",
+vIndia:"インド"}
+};
+function aplicarIdioma(lang){
+  if(!T[lang]) lang="pt";
+  document.documentElement.lang={pt:"pt-BR",en:"en",es:"es",fr:"fr",de:"de",ar:"ar",zh:"zh-CN",ja:"ja"}[lang];
+  document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(T[lang][k]) el.textContent=T[lang][k];
+  });
+  var pp=document.getElementById("proPrice"); if(pp) pp.textContent=PRECOS[lang];
+  document.querySelectorAll("#langs button").forEach(function(b){
+    b.classList.toggle("ativo",b.getAttribute("data-lang")===lang);
+  });
+  try{ localStorage.setItem("lefind-lang",lang); }catch(e){}
+}
+document.querySelectorAll("#langs button").forEach(function(b){
+  b.addEventListener("click",function(){ aplicarIdioma(b.getAttribute("data-lang")); });
+});
+(function(){
+  var salvo=null; try{ salvo=localStorage.getItem("lefind-lang"); }catch(e){}
+  var nav=(navigator.language||"pt").slice(0,2).toLowerCase();
+  aplicarIdioma(salvo || (T[nav]?nav:"pt"));
+})();
+
+/* ===== Abelhinhas voando sobre a pagina (leve, sem atrapalhar) ===== */
+(function(){
+  var reduz=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduz) return;
+  var layer=document.getElementById("beeLayer"); if(!layer) return;
+  var svgBee='<svg viewBox="0 0 64 64"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.9)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.75)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  var qtd=window.innerWidth<640?3:5, abelhas=[];
+  for(var i=0;i<qtd;i++){
+    var d=document.createElement("div"); d.className="bee"; d.innerHTML=svgBee;
+    var tam=30+Math.random()*20; d.style.width=tam+"px";
+    layer.appendChild(d);
+    abelhas.push({el:d,x:Math.random()*window.innerWidth,y:60+Math.random()*(window.innerHeight*0.55),
+      vx:(Math.random()<.5?-1:1)*(0.35+Math.random()*0.55),fase:Math.random()*6.28,amp:16+Math.random()*26,vel:0.008+Math.random()*0.01});
+  }
+  var t=0;
+  function voar(){
+    t++;
+    abelhas.forEach(function(b){
+      b.x+=b.vx;
+      if(b.x>window.innerWidth+60){b.x=-60;} if(b.x<-60){b.x=window.innerWidth+60;}
+      var y=b.y+Math.sin(t*b.vel*6+b.fase)*b.amp+Math.sin(t*0.02+b.fase)*8;
+      var dir=b.vx>=0?1:-1;
+      var incl=Math.cos(t*b.vel*6+b.fase)*10*dir;
+      b.el.style.transform="translate("+b.x+"px,"+y+"px) scaleX("+dir+") rotate("+incl+"deg)";
+    });
+    requestAnimationFrame(voar);
+  }
+  requestAnimationFrame(voar);
+})();
+</script>
+
+<!--
+  CONTADOR PRIVADO DE CLIQUES (opcional, desligado):
+  1) Crie conta gratuita em goatcounter.com (painel so seu, visitante nao ve numero).
+  2) Apague as marcas de comentario em volta da linha abaixo e troque SEU-CODIGO
+     pelo codigo da sua conta.
+  3) Os cliques em cada botao de sistema aparecem no seu painel como
+     "download-windows", "download-mac", "download-linux".
+
+  <script data-goatcounter="https://SEU-CODIGO.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</body>
+</html>
