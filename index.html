@@ -53,6 +53,44 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .langs button{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:5px 10px;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap}
 .langs button:hover{color:#fff;border-color:rgba(34,211,238,.7)}
 .langs button.ativo{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(59,130,246,.45)}
+.nav-links a.nav-swarm{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;color:#3a2403;background:linear-gradient(92deg,#f59e0b,#fbbf24 55%,#fde68a);border:2px solid rgba(255,247,214,.9);border-radius:999px;padding:10px 20px;font-weight:900;font-size:1.02rem;letter-spacing:.2px;box-shadow:0 8px 26px rgba(245,158,11,.55),0 0 0 0 rgba(251,191,36,.55);animation:swarmNavPulse 1.6s ease-in-out infinite;white-space:nowrap}
+.nav-links a.nav-swarm::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:swarmShine 2.6s ease-in-out infinite}
+.nav-links a.nav-swarm:hover{color:#3a2403;transform:translateY(-2px) scale(1.05)}
+@keyframes swarmNavPulse{0%,100%{transform:scale(1);box-shadow:0 8px 26px rgba(245,158,11,.55),0 0 0 0 rgba(251,191,36,.55)}50%{transform:scale(1.07);box-shadow:0 12px 36px rgba(245,158,11,.85),0 0 0 9px rgba(251,191,36,0)}}
+@keyframes swarmShine{0%,55%{left:-60%}85%,100%{left:130%}}
+.swarm-banner{position:relative;overflow:hidden;isolation:isolate;margin:30px auto 6px;max-width:1020px;background:linear-gradient(120deg,#4c1d95,#7c3aed 34%,#b45309 72%,#f59e0b);background-size:220% 220%;animation:swarmGrad 7s ease-in-out infinite;border:2px solid #fbbf24;border-radius:28px;padding:38px 36px 34px;text-align:center;box-shadow:0 26px 64px rgba(0,0,0,.6),0 0 54px rgba(245,158,11,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+@keyframes swarmGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.swarm-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 18% 20%,rgba(251,191,36,.4),transparent 42%),radial-gradient(circle at 84% 12%,rgba(232,121,249,.35),transparent 40%),radial-gradient(rgba(255,255,255,.13) 1.6px,transparent 1.7px);background-size:auto,auto,26px 26px}
+.swarm-banner::after{content:"";position:absolute;top:0;bottom:0;width:32%;left:-45%;z-index:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:swarmShine 4.2s ease-in-out infinite;pointer-events:none}
+.swarm-bee{position:absolute;z-index:1;width:54px;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.swarm-bee svg{display:block;width:100%;height:auto}
+.swarm-bee.b1{top:16px;inset-inline-start:22px;animation:swarmFly1 4.6s ease-in-out infinite}
+.swarm-bee.b2{top:52%;inset-inline-end:18px;width:42px;animation:swarmFly2 5.4s ease-in-out infinite}
+.swarm-bee.b3{bottom:14px;inset-inline-start:12%;width:34px;opacity:.92;animation:swarmFly1 6.2s ease-in-out infinite reverse}
+@keyframes swarmFly1{0%,100%{transform:translate(0,0) rotate(-6deg)}30%{transform:translate(46px,-20px) rotate(7deg)}60%{transform:translate(88px,8px) rotate(-4deg)}}
+@keyframes swarmFly2{0%,100%{transform:translate(0,0) scaleX(-1) rotate(-5deg)}35%{transform:translate(-52px,-26px) scaleX(-1) rotate(6deg)}65%{transform:translate(-96px,10px) scaleX(-1) rotate(-3deg)}}
+.swarm-inner{position:relative;z-index:2}
+.swarm-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(6,4,16,.55);border:1.5px solid rgba(251,191,36,.9);color:#fde68a;border-radius:999px;padding:7px 18px;font-weight:900;font-size:.86rem;letter-spacing:2.2px;text-transform:uppercase;box-shadow:0 0 24px rgba(251,191,36,.4)}
+.swarm-eyebrow i{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;animation:blink 1.1s ease-in-out infinite}
+.swarm-head{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:14px}
+.swarm-num{font-size:clamp(4.2rem,11vw,7rem);font-weight:900;line-height:.92;letter-spacing:-2px;background:linear-gradient(180deg,#fff7d6,#fbbf24 58%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(245,158,11,.65));animation:swarmNumPulse 1.8s ease-in-out infinite}
+@keyframes swarmNumPulse{50%{transform:scale(1.06)}}
+.swarm-banner h2{font-size:clamp(1.7rem,4.4vw,2.7rem);font-weight:900;line-height:1.1;text-align:start;max-width:520px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.swarm-banner p{color:#fff7e0;margin:14px auto 6px;max-width:720px;font-size:clamp(1.05rem,2.4vw,1.28rem);font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.swarm-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px auto 4px}
+.swarm-chips span{background:rgba(6,4,16,.5);border:1px solid rgba(255,247,214,.55);color:#fff7d6;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.95rem}
+.swarm-open{max-width:560px;margin:20px auto 0}
+.swarm-open-label{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:900;font-size:.95rem;letter-spacing:1.4px;text-transform:uppercase;color:#d1fae5;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.swarm-open-label i{width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 14px #34d399;animation:blink 1.1s ease-in-out infinite}
+.swarm-bar{height:14px;margin-top:9px;border-radius:999px;background:rgba(6,4,16,.55);border:1px solid rgba(255,247,214,.5);overflow:hidden}
+.swarm-bar i{display:block;height:100%;width:100%;border-radius:999px;background:repeating-linear-gradient(55deg,#fbbf24 0 18px,#f59e0b 18px 36px);background-size:200% 100%;animation:swarmBar 1.1s linear infinite;box-shadow:0 0 18px rgba(251,191,36,.8)}
+@keyframes swarmBar{to{background-position:-51px 0}}
+.swarm-banner .btn.swarm-cta{position:relative;overflow:hidden;margin-top:24px;padding:19px 44px;font-size:1.28rem;font-weight:900;border-radius:999px;border:2px solid rgba(255,247,214,.95);background:linear-gradient(92deg,#f59e0b,#fbbf24 55%,#fde68a);color:#3a2403;animation:swarmCtaPulse 1.5s ease-in-out infinite}
+.swarm-banner .btn.swarm-cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:swarmShine 2.2s ease-in-out infinite}
+.swarm-banner .btn.swarm-cta:hover{transform:translateY(-3px) scale(1.05)}
+@keyframes swarmCtaPulse{0%,100%{transform:scale(1);box-shadow:0 16px 44px rgba(245,158,11,.65),0 0 0 0 rgba(251,191,36,.6)}50%{transform:scale(1.06);box-shadow:0 20px 56px rgba(245,158,11,.95),0 0 0 14px rgba(251,191,36,0)}}
+@media(max-width:900px){.nav-links a.nav-swarm{display:inline-flex}}
+@media(max-width:640px){.nav-links a.nav-swarm{padding:9px 16px;font-size:.94rem}.swarm-banner{padding:30px 18px 28px;border-radius:24px}.swarm-head{gap:8px}.swarm-banner h2{text-align:center}.swarm-bee.b1{width:40px;inset-inline-start:8px}.swarm-bee.b2{display:none}.swarm-bee.b3{width:28px}.swarm-banner .btn.swarm-cta{width:100%;justify-content:center;padding:17px 20px;font-size:1.16rem}}
 @media(max-width:900px){.nav-links a{display:none}.nav{justify-content:center}.nav-links{margin-inline-start:0;justify-content:center}.langs{justify-content:center}}
 .hero{text-align:center;padding:76px 0 34px;position:relative}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.14);border:1px solid rgba(192,132,252,.45);color:#e9d5ff;border-radius:999px;padding:7px 16px;font-size:.86rem;font-weight:700;box-shadow:0 0 24px rgba(139,92,246,.28)}
@@ -206,6 +244,7 @@ html[dir="rtl"] .suggestions-panel h3{margin:0 0 12px 34px}
       <a href="#baixar" data-i18n="navDownload">Baixar</a>
       <a href="#precos" data-i18n="navPro">PRO</a>
       <a href="#parceiros" data-i18n="navPartner">Parceiros</a>
+      <a class="nav-swarm" href="desafio.html" data-i18n="navSwarm">🐝 Enxame da Lele</a>
       <div class="langs" id="langs">
         <button data-lang="pt" lang="pt">Português</button><button data-lang="en" lang="en">English</button><button data-lang="es" lang="es">Español</button><button data-lang="fr" lang="fr">Français</button><button data-lang="de" lang="de">Deutsch</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="ja" lang="ja">日本語</button>
       </div>
@@ -224,6 +263,33 @@ html[dir="rtl"] .suggestions-panel h3{margin:0 0 12px 34px}
       <a class="btn btn-gold" href="#precos" data-i18n="heroCtaPro">Quero o PRO</a>
     </div>
     <p class="hero-note"><b data-i18n="heroNoteFree">Grátis para começar</b> · <span data-i18n="heroNote">Windows · Mac · Linux</span></p>
+  </div>
+
+  <!-- ENXAME DA LELE -->
+  <div class="wrap">
+    <div class="swarm-banner">
+      <span class="swarm-bee b1" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.92)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.78)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      <span class="swarm-bee b2" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.92)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.78)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      <span class="swarm-bee b3" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="wing" cx="22" cy="16" rx="13" ry="8" fill="rgba(186,230,253,.92)" transform="rotate(-24 22 16)"/><ellipse class="wing" cx="43" cy="15" rx="12" ry="7.5" fill="rgba(186,230,253,.78)" transform="rotate(22 43 15)"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#fbbf24"/><path d="M17 32h30M16 42h32" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#111827"/><circle cx="38" cy="27" r="3" fill="#111827"/><path d="M27 33q5 4 10 0" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      <div class="swarm-inner">
+        <span class="swarm-eyebrow"><i></i><span data-i18n="swarmEyebrow">Recrutamento aberto</span></span>
+        <div class="swarm-head">
+          <span class="swarm-num" aria-hidden="true">500</span>
+          <h2 data-i18n="swarmTitle">vagas de fundador no Enxame da Lele 🐝</h2>
+        </div>
+        <p data-i18n="swarmSub">Poste 1 corte por dia, ganhe 40% de comissão e PRO grátis enquanto divulga.</p>
+        <div class="swarm-chips">
+          <span data-i18n="swarmChip1">💰 40% de comissão</span>
+          <span data-i18n="swarmChip2">👑 PRO grátis</span>
+          <span data-i18n="swarmChip3">🎬 Kit pronto pra postar</span>
+        </div>
+        <div class="swarm-open">
+          <div class="swarm-open-label"><i></i><span data-i18n="swarmOpen">Vagas abertas — garanta a sua</span></div>
+          <div class="swarm-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <a class="btn swarm-cta" href="desafio.html" data-i18n="swarmCta">Quero minha vaga →</a>
+      </div>
+    </div>
   </div>
 
   <!-- DEMOS LE.CORTES -->
@@ -469,7 +535,7 @@ document.querySelectorAll(".dl-btn[data-sistema]").forEach(function(a){
 /* ===== Idiomas (pt/en/es/fr/de/ar/zh/ja) ===== */
 var PRECOS={pt:"R$ 60",en:"US$ 97",es:"US$ 97",fr:"97 €",de:"97 €",ar:"US$ 97",zh:"US$ 97",ja:"US$ 97"};
 var T={
-pt:{navDemos:"Demonstrações",navDownload:"Baixar",navPro:"PRO",navPartner:"Parceiros",
+pt:{navDemos:"Demonstrações",navDownload:"Baixar",navPro:"PRO",navPartner:"Parceiros",navSwarm:"🐝 Enxame da Lele",swarmTitle:"vagas de fundador no Enxame da Lele 🐝",swarmSub:"Poste 1 corte por dia, ganhe 40% de comissão e PRO grátis enquanto divulga.",swarmCta:"Quero minha vaga →",swarmEyebrow:"Recrutamento aberto",swarmChip1:"💰 40% de comissão",swarmChip2:"👑 PRO grátis",swarmChip3:"🎬 Kit pronto pra postar",swarmOpen:"Vagas abertas — garanta a sua",
 heroBadge:"Inteligência artificial para criadores de vídeo",heroTitle1:"Sua história vira vídeo.",heroTitle2:"Seu vídeo vira cortes virais.",
 heroSub:"O LE.FIND corta e legenda seus vídeos automaticamente e transforma histórias em vídeo narrado em 10 idiomas — direto no seu computador, sem mensalidade de nuvem.",
 heroCtaDownload:"Baixar grátis",heroCtaPro:"Quero o PRO",heroNoteFree:"Grátis para começar",heroNote:"Windows · Mac · Linux",
@@ -509,7 +575,7 @@ q5:"Meus vídeos ficam no meu computador?",a5:"Sim. O LE.FIND trabalha 100% no s
 footerText:"LE.FIND — a IA que corta, legenda e cria vídeos em vários idiomas, com a Lele trabalhando por você.",suggestionsBtn:"Sugestões",sugTitle:"Mande sua sugestão",sugName:"Seu nome (opcional)",sugNamePh:"Como podemos te chamar?",sugEmail:"Seu e-mail (opcional)",sugEmailPh:"Para respondermos, se quiser",sugMsg:"Sua sugestão",sugMsgPh:"O que você gostaria de ver no LE.FIND?",sugSend:"Enviar sugestão",sugSending:"Enviando…",sugThanks:"Obrigado! Sua sugestão chegou. 🐝",sugError:"Não deu para enviar agora. Tente de novo em instantes.",sugEmpty:"Escreva sua sugestão antes de enviar.",
 vPodcast:"Podcast",vPalestra:"Palestra",vLive:"Live",vEntrevista:"Entrevista TV",vAula:"Aula",vVlog:"Vlog de rua",
 vDorama:"Dorama · baú de ouro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:"Telejornal",vEspaco:"Espaço",vFaroeste:"Faroeste",vDoramaZh:"Dorama chinês",vToquio:"Tóquio",vDeserto:"Deserto",vIndia:"Índia"},
-en:{navDemos:"Demos",navDownload:"Download",navPro:"PRO",navPartner:"Partners",
+en:{navDemos:"Demos",navDownload:"Download",navPro:"PRO",navPartner:"Partners",navSwarm:"🐝 Lele Swarm",swarmTitle:"founder spots in the Lele Swarm 🐝",swarmSub:"Post 1 clip a day, earn 40% commission and free PRO while you promote.",swarmCta:"Claim my spot →",swarmEyebrow:"Recruiting now",swarmChip1:"💰 40% commission",swarmChip2:"👑 Free PRO",swarmChip3:"🎬 Ready-to-post kit",swarmOpen:"Spots open — grab yours",
 heroBadge:"Artificial intelligence for video creators",heroTitle1:"Your story becomes a video.",heroTitle2:"Your video becomes viral clips.",
 heroSub:"LE.FIND automatically clips and captions your videos and turns stories into narrated videos in 10 languages — right on your computer, with no cloud subscription.",
 heroCtaDownload:"Download free",heroCtaPro:"Get PRO",heroNoteFree:"Free to start",heroNote:"Windows · Mac · Linux",
@@ -549,7 +615,7 @@ q5:"Do my videos stay on my computer?",a5:"Yes. LE.FIND works 100% on your PC: y
 footerText:"LE.FIND — the AI that clips, captions and creates videos in many languages, with Lele working for you.",suggestionsBtn:"Suggestions",sugTitle:"Send your suggestion",sugName:"Your name (optional)",sugNamePh:"What should we call you?",sugEmail:"Your email (optional)",sugEmailPh:"So we can reply, if you'd like",sugMsg:"Your suggestion",sugMsgPh:"What would you like to see in LE.FIND?",sugSend:"Send suggestion",sugSending:"Sending…",sugThanks:"Thank you! Your suggestion arrived. 🐝",sugError:"Couldn't send right now. Please try again in a moment.",sugEmpty:"Please write your suggestion before sending.",
 vPodcast:"Podcast",vPalestra:"Talk",vLive:"Live stream",vEntrevista:"TV interview",vAula:"Class",vVlog:"Street vlog",
 vDorama:"Drama · gold chest",vInfantil:"Kids",vTerror:"Horror",vNoticias:"News",vEspaco:"Space",vFaroeste:"Western",vDoramaZh:"Chinese drama",vToquio:"Tokyo",vDeserto:"Desert",vIndia:"India"},
-es:{navDemos:"Demostraciones",navDownload:"Descargar",navPro:"PRO",navPartner:"Socios",
+es:{navDemos:"Demostraciones",navDownload:"Descargar",navPro:"PRO",navPartner:"Socios",navSwarm:"🐝 Enjambre de Lele",swarmTitle:"plazas de fundador en el Enjambre de Lele 🐝",swarmSub:"Publica 1 corte al día, gana 40% de comisión y PRO gratis mientras promocionas.",swarmCta:"Quiero mi plaza →",swarmEyebrow:"Reclutamiento abierto",swarmChip1:"💰 40% de comisión",swarmChip2:"👑 PRO gratis",swarmChip3:"🎬 Kit listo para publicar",swarmOpen:"Plazas abiertas — asegura la tuya",
 heroBadge:"Inteligencia artificial para creadores de video",heroTitle1:"Tu historia se vuelve video.",heroTitle2:"Tu video se vuelve clips virales.",
 heroSub:"LE.FIND corta y subtitula tus videos automáticamente y convierte historias en video narrado en 10 idiomas — directo en tu computadora, sin suscripción en la nube.",
 heroCtaDownload:"Descargar gratis",heroCtaPro:"Quiero el PRO",heroNoteFree:"Gratis para empezar",heroNote:"Windows · Mac · Linux",
@@ -589,7 +655,7 @@ q5:"¿Mis videos quedan en mi computadora?",a5:"Sí. LE.FIND trabaja 100% en tu 
 footerText:"LE.FIND — la IA que corta, subtitula y crea videos en varios idiomas, con Lele trabajando para ti.",suggestionsBtn:"Sugerencias",sugTitle:"Envía tu sugerencia",sugName:"Tu nombre (opcional)",sugNamePh:"¿Cómo te llamamos?",sugEmail:"Tu correo (opcional)",sugEmailPh:"Para responderte, si quieres",sugMsg:"Tu sugerencia",sugMsgPh:"¿Qué te gustaría ver en LE.FIND?",sugSend:"Enviar sugerencia",sugSending:"Enviando…",sugThanks:"¡Gracias! Tu sugerencia llegó. 🐝",sugError:"No se pudo enviar ahora. Inténtalo de nuevo en un momento.",sugEmpty:"Escribe tu sugerencia antes de enviar.",
 vPodcast:"Podcast",vPalestra:"Conferencia",vLive:"En vivo",vEntrevista:"Entrevista TV",vAula:"Clase",vVlog:"Vlog callejero",
 vDorama:"Drama · cofre de oro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:"Noticiero",vEspaco:"Espacio",vFaroeste:"Oeste",vDoramaZh:"Drama chino",vToquio:"Tokio",vDeserto:"Desierto",vIndia:"India"},
-fr:{navDemos:"Démos",navDownload:"Télécharger",navPro:"PRO",navPartner:"Partenaires",
+fr:{navDemos:"Démos",navDownload:"Télécharger",navPro:"PRO",navPartner:"Partenaires",navSwarm:"🐝 Essaim de Lele",swarmTitle:"places de fondateur dans l'Essaim de Lele 🐝",swarmSub:"Publiez 1 clip par jour, gagnez 40 % de commission et le PRO gratuit en promouvant.",swarmCta:"Je veux ma place →",swarmEyebrow:"Recrutement ouvert",swarmChip1:"💰 40 % de commission",swarmChip2:"👑 PRO gratuit",swarmChip3:"🎬 Kit prêt à publier",swarmOpen:"Places ouvertes — réservez la vôtre",
 heroBadge:"Intelligence artificielle pour créateurs vidéo",heroTitle1:"Votre histoire devient une vidéo.",heroTitle2:"Votre vidéo devient des clips viraux.",
 heroSub:"LE.FIND découpe et sous-titre vos vidéos automatiquement et transforme des histoires en vidéos narrées en 10 langues — directement sur votre ordinateur, sans abonnement cloud.",
 heroCtaDownload:"Télécharger gratuitement",heroCtaPro:"Je veux le PRO",heroNoteFree:"Gratuit pour commencer",heroNote:"Windows · Mac · Linux",
@@ -629,7 +695,7 @@ q5:"Mes vidéos restent-elles sur mon ordinateur ?",a5:"Oui. LE.FIND fonctionne 
 footerText:"LE.FIND — l'IA qui découpe, sous-titre et crée des vidéos en plusieurs langues, avec Lele qui travaille pour vous.",suggestionsBtn:"Suggestions",sugTitle:"Envoyez votre suggestion",sugName:"Votre nom (facultatif)",sugNamePh:"Comment vous appeler ?",sugEmail:"Votre e-mail (facultatif)",sugEmailPh:"Pour vous répondre, si vous le souhaitez",sugMsg:"Votre suggestion",sugMsgPh:"Qu'aimeriez-vous voir dans LE.FIND ?",sugSend:"Envoyer la suggestion",sugSending:"Envoi…",sugThanks:"Merci ! Votre suggestion est bien arrivée. 🐝",sugError:"Envoi impossible pour le moment. Réessayez dans un instant.",sugEmpty:"Écrivez votre suggestion avant d'envoyer.",
 vPodcast:"Podcast",vPalestra:"Conférence",vLive:"Live",vEntrevista:"Interview TV",vAula:"Cours",vVlog:"Vlog de rue",
 vDorama:"Drame · coffre d'or",vInfantil:"Enfants",vTerror:"Horreur",vNoticias:"Journal télévisé",vEspaco:"Espace",vFaroeste:"Western",vDoramaZh:"Drame chinois",vToquio:"Tokyo",vDeserto:"Désert",vIndia:"Inde"},
-de:{navDemos:"Demos",navDownload:"Herunterladen",navPro:"PRO",navPartner:"Partner",
+de:{navDemos:"Demos",navDownload:"Herunterladen",navPro:"PRO",navPartner:"Partner",navSwarm:"🐝 Leles Schwarm",swarmTitle:"Gründerplätze in Leles Schwarm 🐝",swarmSub:"Poste 1 Clip pro Tag, verdiene 40 % Provision und kostenloses PRO, solange du wirbst.",swarmCta:"Platz sichern →",swarmEyebrow:"Rekrutierung offen",swarmChip1:"💰 40 % Provision",swarmChip2:"👑 PRO kostenlos",swarmChip3:"🎬 Fertiges Posting-Kit",swarmOpen:"Plätze offen — sichere dir deinen",
 heroBadge:"Künstliche Intelligenz für Video-Creator",heroTitle1:"Ihre Geschichte wird ein Video.",heroTitle2:"Ihr Video wird zu viralen Clips.",
 heroSub:"LE.FIND schneidet und untertitelt Ihre Videos automatisch und verwandelt Geschichten in vertonte Videos in 10 Sprachen — direkt auf Ihrem Computer, ohne Cloud-Abo.",
 heroCtaDownload:"Kostenlos herunterladen",heroCtaPro:"Ich will PRO",heroNoteFree:"Kostenlos starten",heroNote:"Windows · Mac · Linux",
@@ -669,7 +735,7 @@ q5:"Bleiben meine Videos auf meinem Computer?",a5:"Ja. LE.FIND arbeitet zu 100 %
 footerText:"LE.FIND — die KI, die Videos in vielen Sprachen schneidet, untertitelt und erstellt, mit Lele, die für Sie arbeitet.",suggestionsBtn:"Vorschläge",sugTitle:"Senden Sie Ihren Vorschlag",sugName:"Ihr Name (optional)",sugNamePh:"Wie dürfen wir Sie nennen?",sugEmail:"Ihre E-Mail (optional)",sugEmailPh:"Damit wir antworten können, wenn Sie möchten",sugMsg:"Ihr Vorschlag",sugMsgPh:"Was würden Sie gern in LE.FIND sehen?",sugSend:"Vorschlag senden",sugSending:"Wird gesendet…",sugThanks:"Danke! Ihr Vorschlag ist angekommen. 🐝",sugError:"Senden gerade nicht möglich. Bitte versuchen Sie es gleich noch einmal.",sugEmpty:"Bitte schreiben Sie Ihren Vorschlag vor dem Senden.",
 vPodcast:"Podcast",vPalestra:"Vortrag",vLive:"Livestream",vEntrevista:"TV-Interview",vAula:"Unterricht",vVlog:"Straßen-Vlog",
 vDorama:"Drama · Goldtruhe",vInfantil:"Kinder",vTerror:"Horror",vNoticias:"Nachrichten",vEspaco:"Weltraum",vFaroeste:"Western",vDoramaZh:"Chinesisches Drama",vToquio:"Tokio",vDeserto:"Wüste",vIndia:"Indien"},
-ar:{navDemos:"العروض التجريبية",navDownload:"التنزيل",navPro:"PRO",navPartner:"الشركاء",
+ar:{navDemos:"العروض التجريبية",navDownload:"التنزيل",navPro:"PRO",navPartner:"الشركاء",navSwarm:"🐝 سرب ليلي",swarmTitle:"مقعد مؤسس في سرب ليلي 🐝",swarmSub:"انشر مقطعًا واحدًا يوميًا واربح عمولة 40% وPRO مجانًا أثناء الترويج.",swarmCta:"أريد مقعدي ←",swarmEyebrow:"التوظيف مفتوح",swarmChip1:"💰 عمولة 40%",swarmChip2:"👑 PRO مجانًا",swarmChip3:"🎬 مجموعة جاهزة للنشر",swarmOpen:"المقاعد مفتوحة — احجز مقعدك",
 heroBadge:"ذكاء اصطناعي لصنّاع الفيديو",heroTitle1:"قصتك تتحول إلى فيديو.",heroTitle2:"وفيديوهاتك تتحول إلى مقاطع تنتشر بسرعة.",
 heroSub:"يقتطع LE.FIND مقاطع من فيديوهاتك ويضيف الترجمة تلقائيًا، ويحوّل القصص إلى فيديوهات بصوت راوٍ بـ10 لغات — مباشرة على جهاز الكمبيوتر لديك، من دون اشتراك سحابي شهري.",heroCtaDownload:"نزّله مجانًا",heroCtaPro:"أريد PRO",
 heroNoteFree:"ابدأ مجانًا",heroNote:"Windows · Mac · Linux",cortesTitle1:"LE.CORTES — الذكاء الاصطناعي الذي يقتطع ويترجم",
@@ -704,7 +770,7 @@ vDorama:"دراما · صندوق الذهب",vInfantil:"أطفال",vTerror:"ر
 vNoticias:"نشرة أخبار",vEspaco:"فضاء",vFaroeste:"غرب أمريكي",
 vDoramaZh:"دراما صينية",vToquio:"طوكيو",vDeserto:"صحراء",
 vIndia:"الهند"},
-zh:{navDemos:"演示",navDownload:"下载",navPro:"PRO",navPartner:"合作伙伴",
+zh:{navDemos:"演示",navDownload:"下载",navPro:"PRO",navPartner:"合作伙伴",navSwarm:"🐝 乐乐蜂群",swarmTitle:"名创始成员，加入乐乐蜂群 🐝",swarmSub:"每天发 1 条剪辑，赚 40% 佣金，推广期间免费使用 PRO。",swarmCta:"我要报名 →",swarmEyebrow:"正在招募",swarmChip1:"💰 40% 佣金",swarmChip2:"👑 免费 PRO",swarmChip3:"🎬 现成发布素材包",swarmOpen:"名额开放 — 立即抢占",
 heroBadge:"为视频创作者打造的人工智能",heroTitle1:"你的故事，变成视频。",heroTitle2:"你的视频，变成爆款片段。",
 heroSub:"LE.FIND 可自动剪辑视频并添加字幕，还能把故事制作成 10 种语言的配音视频——全部在你的电脑上完成，无需支付云服务月费。",heroCtaDownload:"免费下载",heroCtaPro:"获取 PRO",
 heroNoteFree:"免费开始",heroNote:"Windows · Mac · Linux",cortesTitle1:"LE.CORTES — 自动剪辑与加字幕的 AI",
@@ -739,7 +805,7 @@ vDorama:"剧情 · 黄金宝箱",vInfantil:"儿童",vTerror:"恐怖",
 vNoticias:"新闻",vEspaco:"太空",vFaroeste:"西部片",
 vDoramaZh:"中国古装剧",vToquio:"东京",vDeserto:"沙漠",
 vIndia:"印度"},
-ja:{navDemos:"デモ",navDownload:"ダウンロード",navPro:"PRO",navPartner:"パートナー",
+ja:{navDemos:"デモ",navDownload:"ダウンロード",navPro:"PRO",navPartner:"パートナー",navSwarm:"🐝 レレの群れ",swarmTitle:"名の創設メンバー募集中、レレの群れ 🐝",swarmSub:"毎日1本投稿して、40%の報酬と無料PROをゲット。",swarmCta:"参加する →",swarmEyebrow:"メンバー募集中",swarmChip1:"💰 報酬40%",swarmChip2:"👑 PRO無料",swarmChip3:"🎬 投稿キット付き",swarmOpen:"受付中 — 今すぐ確保",
 heroBadge:"動画クリエイターのためのAI",heroTitle1:"あなたの物語が、動画になる。",heroTitle2:"あなたの動画が、バズる切り抜きになる。",
 heroSub:"LE.FINDは動画を自動で切り抜いて字幕を付け、物語を10言語のナレーション動画に変換します。すべてあなたのパソコン上で動作し、クラウドの月額料金はかかりません。",heroCtaDownload:"無料でダウンロード",heroCtaPro:"PROを入手",
 heroNoteFree:"無料で始められます",heroNote:"Windows · Mac · Linux",cortesTitle1:"LE.CORTES — 切り抜きと字幕のAI",
