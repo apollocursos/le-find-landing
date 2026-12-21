@@ -165,6 +165,10 @@ html[dir="rtl"] .faq summary{text-align:right}
 .faq p{color:var(--muted);margin-top:10px}
 footer{margin-top:70px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.92rem;background:rgba(6,4,16,.6)}
 footer .logo{justify-content:center;margin-bottom:10px}
+.suggestions-btn{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);padding:10px 15px;border:1px solid rgba(251,191,36,.72);border-radius:999px;background:linear-gradient(92deg,rgba(76,29,149,.94),rgba(124,58,237,.94));color:#fff7d6;font-size:.9rem;font-weight:800;line-height:1.2;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 22px rgba(124,58,237,.38);backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.suggestions-btn svg{width:18px;height:18px;flex:none;color:var(--gold)}
+.suggestions-btn:hover,.suggestions-btn:focus-visible{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 28px rgba(251,191,36,.32);outline:none}
+@media(max-width:640px){body{padding-bottom:76px}.suggestions-btn{inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:9px 13px;font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -370,6 +374,8 @@ footer .logo{justify-content:center;margin-bottom:10px}
   </div>
 </footer>
 
+<a class="suggestions-btn" href="mailto:parcerias.lefind@gmail.com?subject=LE.FIND%20%E2%80%94%20Suggestions%20%2F%20Sugest%C3%B5es"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="suggestionsBtn">Sugestões</span></a>
+
 <script>
 "use strict";
 /* ===== Videos de demonstracao ===== */
@@ -467,7 +473,7 @@ q2:"Em quais computadores funciona?",a2:"Funciona no Windows 10 e 11, no Mac e n
 q3:"O plano grátis tem limite?",a3:"No LE.CORTES, nenhum limite de vídeos nem de tamanho — os cortes saem com a marca LE.FIND. No LeConteúdo, são 15 minutos de vídeo por dia. O PRO remove a marca e todos os limites.",
 q4:"Como recebo e ativo o PRO?",a4:"Após a compra confirmada, você recebe sua chave PRO. Cole a chave na lateral do programa e o PRO ativa na hora, nos dois sistemas, por 1 ano.",
 q5:"Meus vídeos ficam no meu computador?",a5:"Sim. O LE.FIND trabalha 100% no seu PC: seus vídeos e histórias não são enviados para servidores.",
-footerText:"LE.FIND — a IA que corta, legenda e cria vídeos em vários idiomas, com a Lele trabalhando por você.",
+footerText:"LE.FIND — a IA que corta, legenda e cria vídeos em vários idiomas, com a Lele trabalhando por você.",suggestionsBtn:"Sugestões",
 vPodcast:"Podcast",vPalestra:"Palestra",vLive:"Live",vEntrevista:"Entrevista TV",vAula:"Aula",vVlog:"Vlog de rua",
 vDorama:"Dorama · baú de ouro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:"Telejornal",vEspaco:"Espaço",vFaroeste:"Faroeste",vDoramaZh:"Dorama chinês",vToquio:"Tóquio",vDeserto:"Deserto",vIndia:"Índia"},
 en:{navDemos:"Demos",navDownload:"Download",navPro:"PRO",navPartner:"Partners",
@@ -507,7 +513,7 @@ q2:"Which computers does it run on?",a2:"Works on Windows 10 and 11, Mac and Lin
 q3:"Does the free plan have limits?",a3:"In LE.CORTES, no video or size limits — clips carry the LE.FIND brand. In LeConteúdo, 15 minutes of video per day. PRO removes the brand and every limit.",
 q4:"How do I receive and activate PRO?",a4:"After your purchase is confirmed, you receive your PRO key. Paste it in the program sidebar and PRO activates instantly, in both systems, for 1 year.",
 q5:"Do my videos stay on my computer?",a5:"Yes. LE.FIND works 100% on your PC: your videos and stories are not sent to servers.",
-footerText:"LE.FIND — the AI that clips, captions and creates videos in many languages, with Lele working for you.",
+footerText:"LE.FIND — the AI that clips, captions and creates videos in many languages, with Lele working for you.",suggestionsBtn:"Suggestions",
 vPodcast:"Podcast",vPalestra:"Talk",vLive:"Live stream",vEntrevista:"TV interview",vAula:"Class",vVlog:"Street vlog",
 vDorama:"Drama · gold chest",vInfantil:"Kids",vTerror:"Horror",vNoticias:"News",vEspaco:"Space",vFaroeste:"Western",vDoramaZh:"Chinese drama",vToquio:"Tokyo",vDeserto:"Desert",vIndia:"India"},
 es:{navDemos:"Demostraciones",navDownload:"Descargar",navPro:"PRO",navPartner:"Socios",
@@ -547,7 +553,7 @@ q2:"¿En qué computadoras funciona?",a2:"Funciona en Windows 10 y 11, Mac y Lin
 q3:"¿El plan gratis tiene límite?",a3:"En LE.CORTES, ningún límite de videos ni de tamaño — los clips llevan la marca LE.FIND. En LeConteúdo, 15 minutos de video por día. El PRO quita la marca y todos los límites.",
 q4:"¿Cómo recibo y activo el PRO?",a4:"Tras confirmarse la compra, recibes tu clave PRO. Pégala en la barra lateral del programa y el PRO se activa al instante, en los dos sistemas, por 1 año.",
 q5:"¿Mis videos quedan en mi computadora?",a5:"Sí. LE.FIND trabaja 100% en tu PC: tus videos e historias no se envían a servidores.",
-footerText:"LE.FIND — la IA que corta, subtitula y crea videos en varios idiomas, con Lele trabajando para ti.",
+footerText:"LE.FIND — la IA que corta, subtitula y crea videos en varios idiomas, con Lele trabajando para ti.",suggestionsBtn:"Sugerencias",
 vPodcast:"Podcast",vPalestra:"Conferencia",vLive:"En vivo",vEntrevista:"Entrevista TV",vAula:"Clase",vVlog:"Vlog callejero",
 vDorama:"Drama · cofre de oro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:"Noticiero",vEspaco:"Espacio",vFaroeste:"Oeste",vDoramaZh:"Drama chino",vToquio:"Tokio",vDeserto:"Desierto",vIndia:"India"},
 fr:{navDemos:"Démos",navDownload:"Télécharger",navPro:"PRO",navPartner:"Partenaires",
@@ -587,7 +593,7 @@ q2:"Sur quels ordinateurs fonctionne-t-il ?",a2:"Fonctionne sur Windows 10 et 11
 q3:"Le plan gratuit a-t-il des limites ?",a3:"Dans LE.CORTES, aucune limite de vidéos ni de taille — les clips portent la marque LE.FIND. Dans LeConteúdo, 15 minutes de vidéo par jour. Le PRO retire la marque et toutes les limites.",
 q4:"Comment recevoir et activer le PRO ?",a4:"Après confirmation de l'achat, vous recevez votre clé PRO. Collez-la dans la barre latérale du programme et le PRO s'active aussitôt, dans les deux systèmes, pour 1 an.",
 q5:"Mes vidéos restent-elles sur mon ordinateur ?",a5:"Oui. LE.FIND fonctionne à 100 % sur votre PC : vos vidéos et histoires ne sont pas envoyées sur des serveurs.",
-footerText:"LE.FIND — l'IA qui découpe, sous-titre et crée des vidéos en plusieurs langues, avec Lele qui travaille pour vous.",
+footerText:"LE.FIND — l'IA qui découpe, sous-titre et crée des vidéos en plusieurs langues, avec Lele qui travaille pour vous.",suggestionsBtn:"Suggestions",
 vPodcast:"Podcast",vPalestra:"Conférence",vLive:"Live",vEntrevista:"Interview TV",vAula:"Cours",vVlog:"Vlog de rue",
 vDorama:"Drame · coffre d'or",vInfantil:"Enfants",vTerror:"Horreur",vNoticias:"Journal télévisé",vEspaco:"Espace",vFaroeste:"Western",vDoramaZh:"Drame chinois",vToquio:"Tokyo",vDeserto:"Désert",vIndia:"Inde"},
 de:{navDemos:"Demos",navDownload:"Herunterladen",navPro:"PRO",navPartner:"Partner",
@@ -627,7 +633,7 @@ q2:"Auf welchen Computern läuft es?",a2:"Funktioniert auf Windows 10 und 11, Ma
 q3:"Hat der Gratis-Plan Limits?",a3:"In LE.CORTES keine Video- oder Größenlimits — die Clips tragen die LE.FIND-Marke. In LeConteúdo 15 Minuten Video pro Tag. PRO entfernt die Marke und alle Limits.",
 q4:"Wie erhalte und aktiviere ich PRO?",a4:"Nach bestätigtem Kauf erhalten Sie Ihren PRO-Schlüssel. Fügen Sie ihn in der Seitenleiste des Programms ein und PRO aktiviert sich sofort, in beiden Systemen, für 1 Jahr.",
 q5:"Bleiben meine Videos auf meinem Computer?",a5:"Ja. LE.FIND arbeitet zu 100 % auf Ihrem PC: Ihre Videos und Geschichten werden nicht an Server gesendet.",
-footerText:"LE.FIND — die KI, die Videos in vielen Sprachen schneidet, untertitelt und erstellt, mit Lele, die für Sie arbeitet.",
+footerText:"LE.FIND — die KI, die Videos in vielen Sprachen schneidet, untertitelt und erstellt, mit Lele, die für Sie arbeitet.",suggestionsBtn:"Vorschläge",
 vPodcast:"Podcast",vPalestra:"Vortrag",vLive:"Livestream",vEntrevista:"TV-Interview",vAula:"Unterricht",vVlog:"Straßen-Vlog",
 vDorama:"Drama · Goldtruhe",vInfantil:"Kinder",vTerror:"Horror",vNoticias:"Nachrichten",vEspaco:"Weltraum",vFaroeste:"Western",vDoramaZh:"Chinesisches Drama",vToquio:"Tokio",vDeserto:"Wüste",vIndia:"Indien"},
 ar:{navDemos:"العروض التجريبية",navDownload:"التنزيل",navPro:"PRO",navPartner:"الشركاء",
@@ -658,7 +664,7 @@ partnerSub:"كن شريكًا في LE.FIND: شاركه مع جمهورك، وا�
 faqTitle:"الأسئلة الشائعة",q1:"هل أحتاج إلى معرفة البرمجة؟",a1:"لا. صُمم LE.FIND لمن لم يبرمجوا من قبل: نزّله وانقر نقرًا مزدوجًا وسيفتح البرنامج وحده، من دون نافذة سوداء.",
 q2:"على أي أجهزة كمبيوتر يعمل؟",a2:"يعمل على Windows 10 و11 وعلى Mac وLinux. على Mac، في المرة الأولى، انقر بزر الفأرة الأيمن على LE.FIND واختر فتح. لا يعمل على الهاتف.",q3:"هل للخطة المجانية حدود؟",
 a3:"في LE.CORTES لا توجد حدود لعدد الفيديوهات أو حجمها — وتحمل المقاطع علامة LE.FIND. وفي LeConteúdo تحصل على 15 دقيقة فيديو يوميًا. يزيل PRO العلامة وكل الحدود.",q4:"كيف أتلقى PRO وأفعّله؟",a4:"بعد تأكيد الشراء تتلقى مفتاح PRO. الصقه في الشريط الجانبي للبرنامج وسيُفعَّل PRO فورًا في النظامين لمدة سنة واحدة.",
-q5:"هل تبقى فيديوهاتي على جهازي؟",a5:"نعم. يعمل LE.FIND بنسبة 100% على جهازك: لا تُرسل فيديوهاتك وقصصك إلى خوادم.",footerText:"LE.FIND — الذكاء الاصطناعي الذي يقتطع الفيديوهات ويترجمها وينشئها بلغات عديدة، مع Lele التي تعمل من أجلك.",
+q5:"هل تبقى فيديوهاتي على جهازي؟",a5:"نعم. يعمل LE.FIND بنسبة 100% على جهازك: لا تُرسل فيديوهاتك وقصصك إلى خوادم.",footerText:"LE.FIND — الذكاء الاصطناعي الذي يقتطع الفيديوهات ويترجمها وينشئها بلغات عديدة، مع Lele التي تعمل من أجلك.",suggestionsBtn:"اقتراحات",
 vPodcast:"بودكاست",vPalestra:"محاضرة",vLive:"بث مباشر",
 vEntrevista:"مقابلة تلفزيونية",vAula:"درس",vVlog:"مدونة فيديو من الشارع",
 vDorama:"دراما · صندوق الذهب",vInfantil:"أطفال",vTerror:"رعب",
@@ -693,7 +699,7 @@ partnerSub:"成为 LE.FIND 合作伙伴：向你的受众推荐，通过你的�
 faqTitle:"常见问题",q1:"我需要会编程吗？",a1:"不需要。LE.FIND 专为从未编程的人设计：下载后双击，程序就会自动打开，没有黑色窗口。",
 q2:"它能在哪些电脑上运行？",a2:"支持 Windows 10 和 11、Mac 和 Linux。在 Mac 上第一次打开时，右键点击 LE.FIND 并选择“打开”。不能在手机上运行。",q3:"免费版有限制吗？",
 a3:"LE.CORTES 不限视频数量和大小，但片段会带 LE.FIND 标识。LeConteúdo 每天可制作 15 分钟视频。PRO 会移除标识和所有限制。",q4:"如何收到并激活 PRO？",a4:"购买确认后，你会收到 PRO 密钥。把密钥粘贴到程序侧边栏，PRO 会立即在两个系统中激活，有效期 1 年。",
-q5:"我的视频会留在自己的电脑上吗？",a5:"会。LE.FIND 100% 在你的电脑上运行：你的视频和故事不会发送到服务器。",footerText:"LE.FIND — 可用多种语言剪辑、加字幕并创作视频的 AI，Lele 会为你努力工作。",
+q5:"我的视频会留在自己的电脑上吗？",a5:"会。LE.FIND 100% 在你的电脑上运行：你的视频和故事不会发送到服务器。",footerText:"LE.FIND — 可用多种语言剪辑、加字幕并创作视频的 AI，Lele 会为你努力工作。",suggestionsBtn:"建议",
 vPodcast:"播客",vPalestra:"演讲",vLive:"直播",
 vEntrevista:"电视采访",vAula:"课程",vVlog:"街头 Vlog",
 vDorama:"剧情 · 黄金宝箱",vInfantil:"儿童",vTerror:"恐怖",
@@ -728,7 +734,7 @@ partnerSub:"LE.FINDのパートナーになりましょう。あなたのオー�
 faqTitle:"よくある質問",q1:"プログラミングの知識は必要ですか？",a1:"いいえ。LE.FINDはプログラミングをしたことがない人のために作られました。ダウンロードしてダブルクリックすれば、黒い画面なしで自動的に開きます。",
 q2:"どのパソコンで使えますか？",a2:"Windows 10と11、Mac、Linuxで使えます。Macでは初回のみ、LE.FINDを右クリックして「開く」を選んでください。スマートフォンでは動作しません。",q3:"無料プランに制限はありますか？",
 a3:"LE.CORTESでは動画数もサイズも無制限ですが、切り抜きにはLE.FINDのロゴが入ります。LeConteúdoでは1日15分まで動画を作成できます。PROではロゴとすべての制限がなくなります。",q4:"PROはどのように受け取り、有効化しますか？",a4:"購入が確認されるとPROキーが届きます。プログラムのサイドバーにキーを貼り付けると、両方のシステムでPROがすぐに有効になり、1年間使えます。",
-q5:"動画は自分のパソコンに残りますか？",a5:"はい。LE.FINDは100%あなたのPCで動作します。動画や物語がサーバーへ送信されることはありません。",footerText:"LE.FIND — 多言語で動画を切り抜き、字幕を付け、作成するAI。Leleがあなたのために働きます。",
+q5:"動画は自分のパソコンに残りますか？",a5:"はい。LE.FINDは100%あなたのPCで動作します。動画や物語がサーバーへ送信されることはありません。",footerText:"LE.FIND — 多言語で動画を切り抜き、字幕を付け、作成するAI。Leleがあなたのために働きます。",suggestionsBtn:"提案",
 vPodcast:"ポッドキャスト",vPalestra:"講演",vLive:"ライブ配信",
 vEntrevista:"テレビインタビュー",vAula:"授業",vVlog:"街角Vlog",
 vDorama:"ドラマ · 黄金の宝箱",vInfantil:"子ども向け",vTerror:"ホラー",
@@ -800,5 +806,7 @@ document.querySelectorAll("#langs button").forEach(function(b){
 
   <script data-goatcounter="https://SEU-CODIGO.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 -->
+
+<div style="text-align:center;padding:12px 0;"><a href="https://fazier.com/launches/lefindapp.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width=120 alt="Fazier badge" /></a></div>
 </body>
 </html>
