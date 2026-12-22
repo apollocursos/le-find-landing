@@ -99,7 +99,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <section>
 <div class="sec-head"><h2 data-i18n="get_h">What every founder <span class="grad">gets</span></h2></div>
 <div class="grid">
-<div class="card gold"><div class="ico">👑</div><h3 data-i18n="c1h">Free PRO, 7 days at a time</h3><p data-i18n="c1p">Approved founders get <b>LE.FIND PRO free for 7 days</b>. Post and promote during the week, send us your post links, and we renew for <b>another 7 days</b> — again and again. Stop posting and PRO simply expires on its own. No card, no monthly fee, no tricks.</p></div>
+<div class="card gold"><div class="ico">👑</div><h3 data-i18n="c1h">Free PRO, 7 days at a time</h3><p data-i18n="c1p">Approved founders get <b>LE.FIND PRO free for 7 days</b>. Post 1 clip a day and do the <b>daily check-in</b> with your post link — <b>5 check-ins in 7 days</b> renews PRO free for <b>another 7 days</b>, automatically — again and again. Stop posting and PRO simply expires on its own. No card, no monthly fee, no tricks.</p></div>
 <div class="card gold"><div class="ico">💸</div><h3 data-i18n="c2h">40% commission on every sale</h3><p data-i18n="c2p">Your own affiliate link pays you <b>40% of every PRO sale</b> (PRO is US$ 97/year, one-time — no monthly fee for your audience either). Every registered founder gets the affiliate signup link right away.</p></div>
 <div class="card"><div class="ico">🎒</div><h3 data-i18n="c3h">Ready-made founder kit</h3><p data-i18n="c3p">No blank page: <b>30 short video scripts, 100 hooks and ready captions</b> in English. Pick one, cut with LE.FIND, post. One clip a day is the whole job.</p></div>
 <div class="card"><div class="ico">🏆</div><h3 data-i18n="c4h">Public ranking — Top 10</h3><p data-i18n="c4p">Founders are ranked by posts, views and sales. The <b>Top 10</b> get featured on LE.FIND's own channels and keep PRO renewed while they stay active.</p></div>
@@ -114,7 +114,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <div class="step"><div class="num">1</div><h3 data-i18n="s1h">Apply below</h3><p data-i18n="s1p">Name, e-mail and your @. Takes 30 seconds. Every applicant gets the kit and the 40% affiliate link.</p></div>
 <div class="step"><div class="num">2</div><h3 data-i18n="s2h">Get approved</h3><p data-i18n="s2p">We review applications by hand. Approved founders receive a free PRO key for 7 days by e-mail. It renews every 7 days while you keep posting.</p></div>
 <div class="step"><div class="num">3</div><h3 data-i18n="s3h">Post 1 clip a day</h3><p data-i18n="s3p">Use the kit: script, hook, caption. Tag @lefindapp and put your affiliate link in your bio/comments.</p></div>
-<div class="step"><div class="num">4</div><h3 data-i18n="s4h">Renew every 7 days</h3><p data-i18n="s4p">Before your PRO expires, send us the links of your posts. Posted and promoted? Renewed for 7 more days. Simple as that.</p></div>
+<div class="step"><div class="num">4</div><h3 data-i18n="s4h">Check in daily, renew every 7 days</h3><p data-i18n="s4p">Every day you post, check in at <a href="https://lefindapp.com/checkin.html" style="color:var(--gold)">lefindapp.com/checkin.html</a> with the public link. 5 check-ins in your 7-day cycle = new free 7-day key by e-mail, automatically.</p></div>
 </div>
 </section>
 
@@ -127,6 +127,8 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <li data-i18n="r3">No spam, no bots, no fake views. Real posts, real people.</li>
 <li data-i18n="r4">No posting during the week = no renewal. PRO expires by itself; the free plan keeps working.</li>
 <li data-i18n="r5">Free PRO is only for approved founders. Applying does not guarantee approval — spots are limited to 500.</li>
+<li data-i18n="r6">Daily check-in at lefindapp.com/checkin.html with the public clip link. 5 check-ins in 7 days renews PRO free; less than 5 pauses PRO (your 40% commission keeps paying). Paused? 5 check-ins within 7 days brings PRO back.</li>
+<li data-i18n="r7">Same link twice doesn't count — one valid check-in per day, new clip every day.</li>
 </ul>
 </div>
 </section>
@@ -178,7 +180,7 @@ sub:"O LE.FIND transforma vídeos longos em cortes com legenda, tela dividida e 
 spots:"vagas de fundador — acabou, acabou",
 get_h:'O que todo fundador <span class="grad">ganha</span>',
 c1h:"PRO grátis, de 7 em 7 dias",
-c1p:"Fundador aprovado ganha <b>PRO grátis por 7 dias</b>. Postou e divulgou na semana, mandou os links, renova por <b>mais 7 dias</b> — de novo e de novo. Parou de postar, o PRO vence sozinho. Sem cartão, sem mensalidade, sem pegadinha.",
+c1p:"Fundador aprovado ganha <b>PRO grátis por 7 dias</b>. Poste 1 corte por dia e faça o <b>check-in diário</b> com o link do post — <b>5 check-ins em 7 dias</b> renova o PRO grátis por <b>mais 7 dias</b>, automático — de novo e de novo. Parou de postar, o PRO vence sozinho. Sem cartão, sem mensalidade, sem pegadinha.",
 c2h:"40% de comissão em cada venda",
 c2p:"Seu link de afiliado paga <b>40% de cada venda do PRO</b> (PRO R$ 60/ano no Brasil, US$ 97 fora — pagamento único, sem mensalidade pro seu público também). Todo cadastrado recebe o link de afiliação na hora.",
 c3h:"Kit do fundador pronto",
@@ -193,13 +195,15 @@ how_h:'Como <span class="grad">funciona</span>',
 s1h:"Cadastre-se abaixo",s1p:"Nome, e-mail e seu @. Leva 30 segundos. Todo cadastrado ganha o kit e o link de afiliado de 40%.",
 s2h:"Seja aprovado",s2p:"Conferimos os cadastros na mão. Fundador aprovado recebe chave PRO grátis de 7 dias por e-mail. Renova de 7 em 7 enquanto você posta.",
 s3h:"Poste 1 corte por dia",s3p:"Use o kit: roteiro, gancho, legenda. Marque @lefindapp e coloque seu link de afiliado na bio/comentários.",
-s4h:"Renove a cada 7 dias",s4p:"Antes do PRO vencer, mande os links dos seus posts. Postou e divulgou? Renova por mais 7 dias. Simples assim.",
+s4h:"Check-in diário, renova a cada 7 dias",s4p:"Todo dia que postar, faça check-in em lefindapp.com/checkin.html com o link público. 5 check-ins no ciclo de 7 dias = nova chave grátis de 7 dias por e-mail, automática.",
 rules_h:"As regras (curtas e justas)",
 r1:"Poste pelo menos 1 corte do LE.FIND por dia na sua semana PRO e marque @lefindapp.",
 r2:"Use seu próprio link de afiliado — 40% de cada venda por ele é seu.",
 r3:"Sem spam, sem robô, sem view falsa. Post de verdade, gente de verdade.",
 r4:"Não postou na semana = sem renovação. O PRO vence sozinho; o grátis continua funcionando.",
 r5:"PRO grátis só para fundador aprovado. Cadastrar não garante aprovação — são só 500 vagas.",
+r6:"Check-in diário em lefindapp.com/checkin.html com o link público do corte. 5 check-ins em 7 dias renova o PRO grátis; menos de 5 pausa o PRO (sua comissão de 40% continua pagando). Pausou? 5 check-ins em 7 dias traz o PRO de volta.",
+r7:"O mesmo link duas vezes não conta — um check-in válido por dia, corte novo todo dia.",
 form_h:"🐝 Garanta sua vaga de fundador",
 form_p:"Cadastre-se agora — kit + link de afiliado de 40% para todo cadastrado. PRO grátis para fundador aprovado.",
 f_name:"Seu nome *",f_email:"Seu e-mail *",f_rede:"Sua rede principal + @ *",f_seg:"Seguidores (aprox.)",f_pais:"País / idioma",
