@@ -107,6 +107,8 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .btn-gold{background:linear-gradient(92deg,#f59e0b,#fbbf24);color:#3a2403;box-shadow:0 14px 38px rgba(245,158,11,.42);animation:pulseGold 2.2s ease-in-out infinite}
 .btn-gold:hover{transform:translateY(-3px) scale(1.02)}
 @keyframes pulseGold{50%{box-shadow:0 14px 46px rgba(245,158,11,.75),0 0 0 6px rgba(251,191,36,.16)}}
+.btn-android{background:linear-gradient(92deg,#16a34a,#22c55e 55%,#a3e635);color:#052e16;border:2px solid rgba(220,252,231,.95);animation:swarmCtaPulse 1.5s ease-in-out infinite}
+@media(max-width:640px){.hero .cta-row{flex-direction:column;align-items:stretch}.hero .cta-row .btn{justify-content:center;width:100%}}
 .hero-note{margin-top:16px;color:var(--muted);font-size:.92rem}
 .hero-note b{color:var(--green)}
 .lele-hero{position:absolute;inset-inline-end:2%;top:64px;width:118px;animation:floaty 3.6s ease-in-out infinite;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));pointer-events:none}
@@ -266,6 +268,7 @@ html[dir="rtl"] .suggestions-panel h3{margin:0 0 12px 34px}
     <div class="cta-row">
       <a class="btn btn-primary" href="#baixar" data-i18n="heroCtaDownload">Baixar grátis</a>
       <a class="btn btn-gold" href="#precos" data-i18n="heroCtaPro">Quero o PRO</a>
+      <a class="btn btn-android" href="app/" data-i18n="heroCtaAndroid">📱 Baixe no celular Android</a>
     </div>
     <p class="hero-note"><b data-i18n="heroNoteFree">Grátis para começar</b> · <span data-i18n="heroNote">Windows · Mac · Linux</span></p>
   </div>
@@ -580,7 +583,7 @@ var T={
 pt:{navDemos:"Demonstrações",navDownload:"Baixar",navPro:"PRO",navPartner:"Parceiros",navSwarm:"🐝 Enxame da Lele",swarmTitle:"vagas de fundador no Enxame da Lele 🐝",swarmSub:"Poste 1 corte por dia, ganhe 40% de comissão e PRO grátis enquanto divulga.",swarmCta:"Quero minha vaga →",swarmEyebrow:"Recrutamento aberto",swarmChip1:"💰 40% de comissão",swarmChip2:"👑 PRO grátis",swarmChip3:"🎬 Kit pronto pra postar",swarmOpen:"Vagas abertas — garanta a sua",
 heroBadge:"Inteligência artificial para criadores de vídeo",heroTitle1:"Sua história vira vídeo.",heroTitle2:"Seu vídeo vira cortes virais.",
 heroSub:"O LE.FIND corta e legenda seus vídeos automaticamente e transforma histórias em vídeo narrado em 10 idiomas — direto no seu computador, sem mensalidade de nuvem.",
-heroCtaDownload:"Baixar grátis",heroCtaPro:"Quero o PRO",heroNoteFree:"Grátis para começar",heroNote:"Windows · Mac · Linux",
+heroCtaDownload:"Baixar grátis",heroCtaPro:"Quero o PRO",heroCtaAndroid:"📱 Baixe no celular Android",heroNoteFree:"Grátis para começar",heroNote:"Windows · Mac · Linux",
 cortesTitle1:"LE.CORTES — a IA que corta e legenda",cortesTitle2:"em vários idiomas",
 cortesSub:"Envie um vídeo longo e receba cortes prontos para postar, com legenda automática no idioma que você escolher.",
 clickSound:"Clique num vídeo para ouvir o som.",
@@ -620,7 +623,7 @@ vDorama:"Dorama · baú de ouro",vInfantil:"Infantil",vTerror:"Terror",vNoticias
 en:{navDemos:"Demos",navDownload:"Download",navPro:"PRO",navPartner:"Partners",navSwarm:"🐝 Lele Swarm",swarmTitle:"founder spots in the Lele Swarm 🐝",swarmSub:"Post 1 clip a day, earn 40% commission and free PRO while you promote.",swarmCta:"Claim my spot →",swarmEyebrow:"Recruiting now",swarmChip1:"💰 40% commission",swarmChip2:"👑 Free PRO",swarmChip3:"🎬 Ready-to-post kit",swarmOpen:"Spots open — grab yours",
 heroBadge:"Artificial intelligence for video creators",heroTitle1:"Your story becomes a video.",heroTitle2:"Your video becomes viral clips.",
 heroSub:"LE.FIND automatically clips and captions your videos and turns stories into narrated videos in 10 languages — right on your computer, with no cloud subscription.",
-heroCtaDownload:"Download free",heroCtaPro:"Get PRO",heroNoteFree:"Free to start",heroNote:"Windows · Mac · Linux",
+heroCtaDownload:"Download free",heroCtaPro:"Get PRO",heroCtaAndroid:"📱 Get it on Android phone",heroNoteFree:"Free to start",heroNote:"Windows · Mac · Linux",
 cortesTitle1:"LE.CORTES — the AI that clips and captions",cortesTitle2:"in many languages",
 cortesSub:"Send a long video and get ready-to-post clips with automatic captions in the language you choose.",
 clickSound:"Click a video to hear the sound.",
@@ -660,7 +663,7 @@ vDorama:"Drama · gold chest",vInfantil:"Kids",vTerror:"Horror",vNoticias:"News"
 es:{navDemos:"Demostraciones",navDownload:"Descargar",navPro:"PRO",navPartner:"Socios",navSwarm:"🐝 Enjambre de Lele",swarmTitle:"plazas de fundador en el Enjambre de Lele 🐝",swarmSub:"Publica 1 corte al día, gana 40% de comisión y PRO gratis mientras promocionas.",swarmCta:"Quiero mi plaza →",swarmEyebrow:"Reclutamiento abierto",swarmChip1:"💰 40% de comisión",swarmChip2:"👑 PRO gratis",swarmChip3:"🎬 Kit listo para publicar",swarmOpen:"Plazas abiertas — asegura la tuya",
 heroBadge:"Inteligencia artificial para creadores de video",heroTitle1:"Tu historia se vuelve video.",heroTitle2:"Tu video se vuelve clips virales.",
 heroSub:"LE.FIND corta y subtitula tus videos automáticamente y convierte historias en video narrado en 10 idiomas — directo en tu computadora, sin suscripción en la nube.",
-heroCtaDownload:"Descargar gratis",heroCtaPro:"Quiero el PRO",heroNoteFree:"Gratis para empezar",heroNote:"Windows · Mac · Linux",
+heroCtaDownload:"Descargar gratis",heroCtaPro:"Quiero el PRO",heroCtaAndroid:"📱 Descarga en tu celular Android",heroNoteFree:"Gratis para empezar",heroNote:"Windows · Mac · Linux",
 cortesTitle1:"LE.CORTES — la IA que corta y subtitula",cortesTitle2:"en varios idiomas",
 cortesSub:"Envía un video largo y recibe clips listos para publicar, con subtítulos automáticos en el idioma que elijas.",
 clickSound:"Haz clic en un video para escuchar el sonido.",
@@ -700,7 +703,7 @@ vDorama:"Drama · cofre de oro",vInfantil:"Infantil",vTerror:"Terror",vNoticias:
 fr:{navDemos:"Démos",navDownload:"Télécharger",navPro:"PRO",navPartner:"Partenaires",navSwarm:"🐝 Essaim de Lele",swarmTitle:"places de fondateur dans l'Essaim de Lele 🐝",swarmSub:"Publiez 1 clip par jour, gagnez 40 % de commission et le PRO gratuit en promouvant.",swarmCta:"Je veux ma place →",swarmEyebrow:"Recrutement ouvert",swarmChip1:"💰 40 % de commission",swarmChip2:"👑 PRO gratuit",swarmChip3:"🎬 Kit prêt à publier",swarmOpen:"Places ouvertes — réservez la vôtre",
 heroBadge:"Intelligence artificielle pour créateurs vidéo",heroTitle1:"Votre histoire devient une vidéo.",heroTitle2:"Votre vidéo devient des clips viraux.",
 heroSub:"LE.FIND découpe et sous-titre vos vidéos automatiquement et transforme des histoires en vidéos narrées en 10 langues — directement sur votre ordinateur, sans abonnement cloud.",
-heroCtaDownload:"Télécharger gratuitement",heroCtaPro:"Je veux le PRO",heroNoteFree:"Gratuit pour commencer",heroNote:"Windows · Mac · Linux",
+heroCtaDownload:"Télécharger gratuitement",heroCtaPro:"Je veux le PRO",heroCtaAndroid:"📱 Télécharger sur mobile Android",heroNoteFree:"Gratuit pour commencer",heroNote:"Windows · Mac · Linux",
 cortesTitle1:"LE.CORTES — l'IA qui découpe et sous-titre",cortesTitle2:"en plusieurs langues",
 cortesSub:"Envoyez une longue vidéo et recevez des clips prêts à publier, avec sous-titres automatiques dans la langue de votre choix.",
 clickSound:"Cliquez sur une vidéo pour entendre le son.",
@@ -740,7 +743,7 @@ vDorama:"Drame · coffre d'or",vInfantil:"Enfants",vTerror:"Horreur",vNoticias:"
 de:{navDemos:"Demos",navDownload:"Herunterladen",navPro:"PRO",navPartner:"Partner",navSwarm:"🐝 Leles Schwarm",swarmTitle:"Gründerplätze in Leles Schwarm 🐝",swarmSub:"Poste 1 Clip pro Tag, verdiene 40 % Provision und kostenloses PRO, solange du wirbst.",swarmCta:"Platz sichern →",swarmEyebrow:"Rekrutierung offen",swarmChip1:"💰 40 % Provision",swarmChip2:"👑 PRO kostenlos",swarmChip3:"🎬 Fertiges Posting-Kit",swarmOpen:"Plätze offen — sichere dir deinen",
 heroBadge:"Künstliche Intelligenz für Video-Creator",heroTitle1:"Ihre Geschichte wird ein Video.",heroTitle2:"Ihr Video wird zu viralen Clips.",
 heroSub:"LE.FIND schneidet und untertitelt Ihre Videos automatisch und verwandelt Geschichten in vertonte Videos in 10 Sprachen — direkt auf Ihrem Computer, ohne Cloud-Abo.",
-heroCtaDownload:"Kostenlos herunterladen",heroCtaPro:"Ich will PRO",heroNoteFree:"Kostenlos starten",heroNote:"Windows · Mac · Linux",
+heroCtaDownload:"Kostenlos herunterladen",heroCtaPro:"Ich will PRO",heroCtaAndroid:"📱 Aufs Android-Handy laden",heroNoteFree:"Kostenlos starten",heroNote:"Windows · Mac · Linux",
 cortesTitle1:"LE.CORTES — die KI, die schneidet und untertitelt",cortesTitle2:"in vielen Sprachen",
 cortesSub:"Senden Sie ein langes Video und erhalten Sie fertige Clips zum Posten, mit automatischen Untertiteln in der Sprache Ihrer Wahl.",
 clickSound:"Klicken Sie auf ein Video, um den Ton zu hören.",
@@ -779,7 +782,7 @@ vPodcast:"Podcast",vPalestra:"Vortrag",vLive:"Livestream",vEntrevista:"TV-Interv
 vDorama:"Drama · Goldtruhe",vInfantil:"Kinder",vTerror:"Horror",vNoticias:"Nachrichten",vEspaco:"Weltraum",vFaroeste:"Western",vDoramaZh:"Chinesisches Drama",vToquio:"Tokio",vDeserto:"Wüste",vIndia:"Indien"},
 ar:{navDemos:"العروض التجريبية",navDownload:"التنزيل",navPro:"PRO",navPartner:"الشركاء",navSwarm:"🐝 سرب ليلي",swarmTitle:"مقعد مؤسس في سرب ليلي 🐝",swarmSub:"انشر مقطعًا واحدًا يوميًا واربح عمولة 40% وPRO مجانًا أثناء الترويج.",swarmCta:"أريد مقعدي ←",swarmEyebrow:"التوظيف مفتوح",swarmChip1:"💰 عمولة 40%",swarmChip2:"👑 PRO مجانًا",swarmChip3:"🎬 مجموعة جاهزة للنشر",swarmOpen:"المقاعد مفتوحة — احجز مقعدك",
 heroBadge:"ذكاء اصطناعي لصنّاع الفيديو",heroTitle1:"قصتك تتحول إلى فيديو.",heroTitle2:"وفيديوهاتك تتحول إلى مقاطع تنتشر بسرعة.",
-heroSub:"يقتطع LE.FIND مقاطع من فيديوهاتك ويضيف الترجمة تلقائيًا، ويحوّل القصص إلى فيديوهات بصوت راوٍ بـ10 لغات — مباشرة على جهاز الكمبيوتر لديك، من دون اشتراك سحابي شهري.",heroCtaDownload:"نزّله مجانًا",heroCtaPro:"أريد PRO",
+heroSub:"يقتطع LE.FIND مقاطع من فيديوهاتك ويضيف الترجمة تلقائيًا، ويحوّل القصص إلى فيديوهات بصوت راوٍ بـ10 لغات — مباشرة على جهاز الكمبيوتر لديك، من دون اشتراك سحابي شهري.",heroCtaDownload:"نزّله مجانًا",heroCtaPro:"أريد PRO",heroCtaAndroid:"📱 نزّله على هاتف Android",
 heroNoteFree:"ابدأ مجانًا",heroNote:"Windows · Mac · Linux",cortesTitle1:"LE.CORTES — الذكاء الاصطناعي الذي يقتطع ويترجم",
 cortesTitle2:"بلغات عديدة",cortesSub:"أرسل فيديو طويلًا واحصل على مقاطع جاهزة للنشر، مع ترجمة تلقائية باللغة التي تختارها.",clickSound:"انقر على أي فيديو لسماع الصوت.",
 conteudoTitle1:"LeConteúdo — قصتك تتحول إلى فيديو",conteudoTitle2:"بـ10 لغات",conteudoSub:"الصق القصة واختر اللغة، وسيُنشئ LE.FIND فيديو بصوت راوٍ وصور — من الدراما إلى الرعب، ومن قصص الأطفال إلى نشرات الأخبار.",
@@ -814,7 +817,7 @@ vDoramaZh:"دراما صينية",vToquio:"طوكيو",vDeserto:"صحراء",
 vIndia:"الهند"},
 zh:{navDemos:"演示",navDownload:"下载",navPro:"PRO",navPartner:"合作伙伴",navSwarm:"🐝 乐乐蜂群",swarmTitle:"名创始成员，加入乐乐蜂群 🐝",swarmSub:"每天发 1 条剪辑，赚 40% 佣金，推广期间免费使用 PRO。",swarmCta:"我要报名 →",swarmEyebrow:"正在招募",swarmChip1:"💰 40% 佣金",swarmChip2:"👑 免费 PRO",swarmChip3:"🎬 现成发布素材包",swarmOpen:"名额开放 — 立即抢占",
 heroBadge:"为视频创作者打造的人工智能",heroTitle1:"你的故事，变成视频。",heroTitle2:"你的视频，变成爆款片段。",
-heroSub:"LE.FIND 可自动剪辑视频并添加字幕，还能把故事制作成 10 种语言的配音视频——全部在你的电脑上完成，无需支付云服务月费。",heroCtaDownload:"免费下载",heroCtaPro:"获取 PRO",
+heroSub:"LE.FIND 可自动剪辑视频并添加字幕，还能把故事制作成 10 种语言的配音视频——全部在你的电脑上完成，无需支付云服务月费。",heroCtaDownload:"免费下载",heroCtaPro:"获取 PRO",heroCtaAndroid:"📱 下载到 Android 手机",
 heroNoteFree:"免费开始",heroNote:"Windows · Mac · Linux",cortesTitle1:"LE.CORTES — 自动剪辑与加字幕的 AI",
 cortesTitle2:"支持多种语言",cortesSub:"上传一个长视频，即可获得可直接发布的片段，并自动生成你所选语言的字幕。",clickSound:"点击任意视频即可听声音。",
 conteudoTitle1:"LeConteúdo — 你的故事变成视频",conteudoTitle2:"支持 10 种语言",conteudoSub:"粘贴故事、选择语言，LE.FIND 就会配上画面制作配音视频——从剧情、恐怖到儿童故事和新闻节目，应有尽有。",
@@ -849,7 +852,7 @@ vDoramaZh:"中国古装剧",vToquio:"东京",vDeserto:"沙漠",
 vIndia:"印度"},
 ja:{navDemos:"デモ",navDownload:"ダウンロード",navPro:"PRO",navPartner:"パートナー",navSwarm:"🐝 レレの群れ",swarmTitle:"名の創設メンバー募集中、レレの群れ 🐝",swarmSub:"毎日1本投稿して、40%の報酬と無料PROをゲット。",swarmCta:"参加する →",swarmEyebrow:"メンバー募集中",swarmChip1:"💰 報酬40%",swarmChip2:"👑 PRO無料",swarmChip3:"🎬 投稿キット付き",swarmOpen:"受付中 — 今すぐ確保",
 heroBadge:"動画クリエイターのためのAI",heroTitle1:"あなたの物語が、動画になる。",heroTitle2:"あなたの動画が、バズる切り抜きになる。",
-heroSub:"LE.FINDは動画を自動で切り抜いて字幕を付け、物語を10言語のナレーション動画に変換します。すべてあなたのパソコン上で動作し、クラウドの月額料金はかかりません。",heroCtaDownload:"無料でダウンロード",heroCtaPro:"PROを入手",
+heroSub:"LE.FINDは動画を自動で切り抜いて字幕を付け、物語を10言語のナレーション動画に変換します。すべてあなたのパソコン上で動作し、クラウドの月額料金はかかりません。",heroCtaDownload:"無料でダウンロード",heroCtaPro:"PROを入手",heroCtaAndroid:"📱 Androidスマホにダウンロード",
 heroNoteFree:"無料で始められます",heroNote:"Windows · Mac · Linux",cortesTitle1:"LE.CORTES — 切り抜きと字幕のAI",
 cortesTitle2:"多言語対応",cortesSub:"長い動画を送るだけで、選んだ言語の自動字幕付きで、投稿できる切り抜きが完成します。",clickSound:"動画をクリックすると音声が聞けます。",
 conteudoTitle1:"LeConteúdo — あなたの物語が動画に",conteudoTitle2:"10言語対応",conteudoSub:"物語を貼り付けて言語を選ぶだけで、LE.FINDが画像付きのナレーション動画を作成します。ドラマ、ホラー、子ども向け、ニュースまで自由自在です。",
