@@ -146,7 +146,8 @@ section{padding:58px 0 8px}
 .rede svg{width:46px;height:46px;display:block}
 .rede b{font-size:.82rem;line-height:1.15}
 .rede span{color:var(--muted);font-size:.7rem;line-height:1.15}
-.tutorial-box{border:2px dashed rgba(192,132,252,.5);border-radius:24px;padding:44px 20px;text-align:center;background:rgba(124,58,237,.08);margin-bottom:26px}
+.tutorial-box{border:1px solid rgba(192,132,252,.5);border-radius:24px;padding:26px 20px 30px;text-align:center;background:rgba(124,58,237,.08);margin-bottom:26px}
+.tutorial-box video{width:100%;max-width:880px;aspect-ratio:16/9;height:auto;display:block;margin:16px auto 0;border-radius:16px;background:#0b0918;box-shadow:0 22px 44px rgba(0,0,0,.5)}
 .tutorial-box .play{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(59,90,246,.55);animation:pulsar 2.4s ease-in-out infinite}
 .tutorial-box h3{font-size:1.3rem;margin-bottom:6px}
 .tutorial-box p{color:var(--muted)}
@@ -343,9 +344,8 @@ html[dir="rtl"] .suggestions-panel h3{margin:0 0 12px 34px}
       <p data-i18n="stepsSub">Sem programação, sem janela preta. Em poucos minutos o LE.FIND está trabalhando para você.</p>
     </div>
     <div class="tutorial-box">
-      <div class="play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></div>
       <h3 data-i18n="tutorialTitle">Vídeo tutorial de instalação</h3>
-      <p data-i18n="tutorialSoon">Em breve — gravado com a instalação real, clique por clique.</p>
+      <video id="tutorialVideo" controls playsinline preload="metadata" poster="videos/capa-tutorial.jpg" src="videos/tutorial-instalacao-pt.mp4"></video>
     </div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3 data-i18n="step1t">Escolha seu sistema e baixe</h3><p data-i18n="step1d">Clique no botão do seu computador — Windows, Mac ou Linux — e baixe o instalador grátis.</p></div>
@@ -872,6 +872,14 @@ function aplicarIdioma(lang){
     if(T[lang][k]) el.textContent=T[lang][k];
   });
   window.__lefindLang=lang;
+  var tv=document.getElementById("tutorialVideo");
+  if(tv){ var novoSrc="videos/tutorial-instalacao-"+lang+".mp4";
+    if(!tv.getAttribute("src") || tv.getAttribute("src")!==novoSrc){
+      var estavaTocando=!tv.paused && !tv.ended;
+      tv.setAttribute("src",novoSrc); tv.load();
+      if(estavaTocando){ var pr=tv.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+    }
+  }
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
     var k=el.getAttribute("data-i18n-ph");
     if(T[lang][k]) el.setAttribute("placeholder",T[lang][k]);
