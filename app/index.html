@@ -38,7 +38,7 @@
   </section>
 
   <section id="screenCortes" class="screen hidden">
-    <button class="back" data-back>←</button><h2>LE.CORTES</h2>
+    <button class="back" data-back data-i18n="back"></button><h2>LE.CORTES</h2>
     <label class="file"><span data-i18n="pickVideo"></span>
       <input type="file" id="videoFile" accept="video/*"></label>
     <video id="videoPreview" controls playsinline class="hidden"></video>
@@ -49,6 +49,8 @@
       <label><span data-i18n="style"></span><select id="cutStyle"></select></label>
       <label><span data-i18n="language"></span><select id="cutLang"></select></label>
     </div>
+    <label><span data-i18n="overlay"></span><input type="text" id="cutOverlay" maxlength="60" data-i18n-ph="overlayPh"></label>
+    <div class="previewWrap"><span data-i18n="previewLabel"></span><div class="stylePreview" id="cutPreview"></div></div>
     <label><span data-i18n="tags"></span><input type="text" id="cutTags" placeholder="#cortes #viral"></label>
     <button class="primary" id="renderCut" data-i18n="makeClip"></button>
     <progress id="cutProgress" class="hidden" max="100" value="0"></progress>
@@ -56,7 +58,7 @@
   </section>
 
   <section id="screenConteudo" class="screen hidden">
-    <button class="back" data-back>←</button><h2>LeConteúdo</h2>
+    <button class="back" data-back data-i18n="back"></button><h2>LeConteúdo</h2>
     <label class="file"><span data-i18n="pickImages"></span>
       <input type="file" id="imageFiles" accept="image/*" multiple></label>
     <div id="thumbs"></div>
@@ -66,13 +68,15 @@
       <label><span data-i18n="language"></span><select id="storyLang"></select></label>
     </div>
     <label><span data-i18n="style"></span><select id="storyStyle"></select></label>
+    <label><span data-i18n="overlay"></span><input type="text" id="storyOverlay" maxlength="60" data-i18n-ph="overlayPh"></label>
+    <div class="previewWrap"><span data-i18n="previewLabel"></span><div class="stylePreview" id="storyPreview"></div></div>
     <button class="primary" id="renderStory" data-i18n="makeVideo"></button>
     <progress id="storyProgress" class="hidden" max="100" value="0"></progress>
     <div id="storyResult" class="result hidden"></div>
   </section>
 
   <section id="screenPro" class="screen hidden">
-    <button class="back" data-back>←</button><h2>PRO</h2>
+    <button class="back" data-back data-i18n="back"></button><h2>PRO</h2>
     <p id="proStatus"></p>
     <label><span data-i18n="keyLabel"></span><textarea id="proKey" rows="3" placeholder="LC1-..."></textarea></label>
     <button class="primary" id="activatePro" data-i18n="activate"></button>
