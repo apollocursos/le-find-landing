@@ -45,3 +45,9 @@ input[type=range]{accent-color:#ffd23f;height:36px;padding:0;cursor:pointer}
 .sizeVal{float:right;color:#ffd23f;font-weight:900}
 .stylePreview .pvOverlay{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;word-break:break-word}
 .stylePreview .pvCaption{word-break:break-word}
+
+.card.sugestoes{border:2px solid #ffd23f;background:linear-gradient(135deg,#3a2a6b,#17172a);box-shadow:0 0 24px rgba(255,210,63,.45);cursor:pointer}
+.card.sugestoes strong{font-size:24px}
+.sugSend{font-size:21px;font-weight:900;padding:20px;cursor:pointer}
+.sugSend:disabled{opacity:.55}
+.sugStatus{min-height:28px;text-align:center;color:#2ecc71;font-size:19px;font-weight:900;line-height:1.45}
