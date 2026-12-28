@@ -5,7 +5,7 @@ header h1{margin:0;font-size:26px;letter-spacing:1px}header p{margin:2px 0 0;col
 main{padding:16px;max-width:560px;margin:auto}.hidden{display:none!important}
 .card{display:block;width:100%;text-align:left;background:#17172a;color:#fff;border:1px solid #2c2c4a;border-radius:20px;padding:22px;margin:14px 0;font-size:20px}
 .card small{display:block;color:#b9b9d6;font-size:14px;margin-top:6px}.card.pro{border-color:#ffd23f}.emoji{font-size:30px;margin-right:10px}
-.pc{color:#ffd23f;text-align:center;line-height:1.5}.back{display:inline-block;background:#ffd23f;color:#111;border:0;border-radius:14px;padding:14px 26px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 0 18px rgba(255,210,63,.55);margin-bottom:8px}
+.pc{color:#ffd23f;text-align:center;line-height:1.5}.back{display:block;width:100%;background:#ffd23f;color:#111;border:4px solid #fff3b0;border-radius:18px;padding:22px 26px;font-size:30px;font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 26px rgba(255,210,63,.75);margin-bottom:14px}
 label{display:block;margin:14px 0;color:#cfcfe8}input,textarea,select{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid #33335a;background:#121224;color:#fff;font-size:16px}
 .row{display:flex;gap:12px}.row label{flex:1}.file{background:#1d1d38;border:1px dashed #ffd23f;border-radius:16px;padding:20px;text-align:center;color:#ffd23f}
 .file input{border:0;background:none}video{width:100%;border-radius:16px;margin:10px 0}
