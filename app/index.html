@@ -22,12 +22,12 @@
   </select>
 </header>
 
-<div id="updateBanner" class="banner hidden"><span data-i18n="update"></span>
-  <a href="https://lefindapp.com" target="_blank" rel="noopener">lefindapp.com</a></div>
+<button id="updateBanner" class="updateBig hidden" data-i18n="updateTap"></button>
 <button id="installBtn" class="install hidden" data-i18n="install"></button>
 
 <main>
   <section id="screenHome" class="screen">
+    <button class="card example" id="goExample"><span class="emoji">🐝</span><strong data-i18n="exampleTitle"></strong><small data-i18n="exampleDesc"></small></button>
     <button class="card" id="goCortes"><span class="emoji">✂️</span><strong>LE.CORTES</strong>
       <small data-i18n="cortesDesc"></small></button>
     <button class="card" id="goConteudo"><span class="emoji">🎬</span><strong>LeConteúdo</strong>
@@ -45,6 +45,8 @@
     <div class="row"><label><span data-i18n="start"></span><input type="number" id="cutStart" min="0" step="0.5" value="0"></label>
     <label><span data-i18n="end"></span><input type="number" id="cutEnd" min="1" step="0.5" value="15"></label></div>
     <label><span data-i18n="caption"></span><textarea id="cutCaption" rows="2"></textarea></label>
+    <button class="listen" id="listenBtn" data-i18n="listen"></button><p class="hint" data-i18n="listenHint"></p>
+    <button class="ghostBtn" id="exampleCutBtn" data-i18n="exampleCut"></button>
     <div class="row">
       <label><span data-i18n="style"></span><select id="cutStyle"></select></label>
       <label><span data-i18n="language"></span><select id="cutLang"></select></label>
@@ -67,6 +69,8 @@
       <input type="file" id="imageFiles" accept="image/*" multiple></label>
     <div id="thumbs"></div>
     <label><span data-i18n="story"></span><textarea id="storyText" rows="5"></textarea></label>
+    <button class="listen" id="hearBtn" data-i18n="hearNarration"></button><p class="hint" data-i18n="narrationNote"></p>
+    <button class="ghostBtn" id="exampleStoryBtn" data-i18n="exampleStoryBtn"></button>
     <div class="row">
       <label><span data-i18n="seconds"></span><input type="number" id="secPerImage" min="2" max="10" value="4"></label>
       <label><span data-i18n="language"></span><select id="storyLang"></select></label>
@@ -92,13 +96,14 @@
     <a class="primary link" href="https://lefindapp.com" target="_blank" rel="noopener" data-i18n="getPro"></a>
   </section>
 </main>
-<footer><span id="appVersion">Versão 1.0.1</span></footer>
+<footer><span id="appVersion">Versão 1.0.3</span></footer>
 
 <div id="onboarding" class="overlay hidden">
   <div class="sheet">
     <img src="lele.png" alt="Lele" class="bee big">
     <h2 data-i18n="welcomeTitle"></h2>
     <p data-i18n="welcomeText"></p>
+    <button class="primary" id="obExample" data-i18n="exampleTitle"></button>
     <button class="primary" id="obStart" data-i18n="startBtn"></button>
     <button class="ghost" id="obSkip" data-i18n="skipBtn"></button>
   </div>
