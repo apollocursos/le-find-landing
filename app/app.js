@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.0.3";
+const APP_VERSION = "1.0.4";
 const PUBLIC_KEY_B64 = "A40zgH36jDxUFIWoetNfMsoe3JKRznJwtTxvKiNnVTg="; // chave PÚBLICA Ed25519, mesma do PC
 const CAPTION_LANGS = [["pt","Português"],["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],
   ["hi","हिन्दी"],["it","Italiano"],["zh","中文"],["ja","日本語"],["ar","العربية"]];
@@ -32,7 +32,7 @@ Object.assign(I18N.es,{versionLabel:"Versión"});
 Object.assign(I18N.fr,{versionLabel:"Version"});
 Object.assign(I18N.de,{versionLabel:"Version"});
 
-// v1.0.3: legenda automática, narração, exemplo pronto
+// v1.0.4: legenda automática, narração, exemplo pronto
 Object.assign(I18N.pt,{exampleTitle:"▶️ Testar com exemplo pronto",exampleDesc:"Sem ter vídeo nem imagens: a Lele monta um exemplo pra você testar agora",exampleCut:"🐝 Usar vídeo de exemplo",exampleStoryBtn:"🐝 Usar imagens e história de exemplo",listen:"🎙️ Ouvir e legendar",listenStop:"⏹️ Parar de ouvir",listenHint:"Toque e o vídeo toca: o aparelho ouve pelo microfone e escreve a legenda sozinho. Permita o microfone e deixe o som alto. Se não funcionar neste aparelho, digite a legenda.",listenUnsupported:"Este navegador não ouve para legendar. Digite a legenda ou use o Chrome no Android.",listenError:"Não consegui ouvir. Confira a permissão do microfone, aumente o som e tente de novo — ou digite a legenda.",hearNarration:"🔊 Ouvir narração da história",narrationNote:"A voz do aparelho narra a história no idioma escolhido, durante a prévia e enquanto o vídeo é gerado. Nesta versão a voz toca no aparelho e ainda não fica gravada dentro do arquivo.",exampleCaptionText:"Olha como é fácil criar cortes com a Lele!",exampleStory:"A Lele acordou cedo para trabalhar.\nEla cortou o vídeo e colocou a legenda.\nAgora é a sua vez de criar e postar!",exampleOverlay:"Segue meu canal",makingExample:"Montando exemplo..."});
 Object.assign(I18N.en,{exampleTitle:"▶️ Try the ready example",exampleDesc:"No video or images needed: Lele builds an example to test now",exampleCut:"🐝 Use example video",exampleStoryBtn:"🐝 Use example images and story",listen:"🎙️ Listen and caption",listenStop:"⏹️ Stop listening",listenHint:"Tap and the video plays: your phone listens through the microphone and writes the caption. Allow the microphone and turn the volume up. If it doesn't work on this device, type the caption.",listenUnsupported:"This browser can't listen to caption. Type the caption or use Chrome on Android.",listenError:"Couldn't listen. Check microphone permission, turn volume up and retry — or type the caption.",hearNarration:"🔊 Hear story narration",narrationNote:"Your device voice narrates the story in the chosen language during preview and while rendering. In this version the voice plays on the device and is not yet recorded inside the file.",exampleCaptionText:"See how easy it is to make clips with Lele!",exampleStory:"Lele woke up early to work.\nShe cut the video and added captions.\nNow it's your turn to create and post!",exampleOverlay:"Follow my channel",makingExample:"Building example..."});
 Object.assign(I18N.es,{exampleTitle:"▶️ Probar con ejemplo listo",exampleDesc:"Sin video ni imágenes: Lele arma un ejemplo para probar ahora",exampleCut:"🐝 Usar video de ejemplo",exampleStoryBtn:"🐝 Usar imágenes e historia de ejemplo",listen:"🎙️ Escuchar y subtitular",listenStop:"⏹️ Dejar de escuchar",listenHint:"Toca y el video suena: el aparato escucha por el micrófono y escribe el subtítulo. Permite el micrófono y sube el volumen. Si no funciona, escribe el subtítulo.",listenUnsupported:"Este navegador no escucha para subtitular. Escribe el subtítulo o usa Chrome en Android.",listenError:"No pude escuchar. Revisa el micrófono, sube el volumen e intenta de nuevo, o escribe el subtítulo.",hearNarration:"🔊 Escuchar narración",narrationNote:"La voz del aparato narra en el idioma elegido durante la vista previa y la generación. En esta versión la voz suena en el aparato y aún no queda grabada en el archivo.",exampleCaptionText:"¡Mira qué fácil es crear cortes con Lele!",exampleStory:"Lele se despertó temprano para trabajar.\nCortó el video y puso los subtítulos.\n¡Ahora te toca crear y publicar!",exampleOverlay:"Sigue mi canal",makingExample:"Armando ejemplo..."});
@@ -87,7 +87,7 @@ if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
 let lang=localStorage.getItem("lefind-lang")||(navigator.language||"pt").slice(0,2);
 if(!I18N[lang])lang="pt";
-const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.pt[k]||k;
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.pt[k]||"";
 function applyLang(){$("uiLang").value=lang;document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
@@ -284,7 +284,7 @@ $("renderStory").onclick=async()=>{
   showResult("storyResult",blob,"#lefind lefindapp.com");};
 
 
-// ---- v1.0.3: ouvir e legendar / narração / exemplo pronto ----
+// ---- v1.0.4: ouvir e legendar / narração / exemplo pronto ----
 let recognition=null,listening=false;
 function stopListening(){listening=false;const b=$("listenBtn");
   b.classList.remove("on");b.textContent=t("listen");
