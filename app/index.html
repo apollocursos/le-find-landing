@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=1.0.7">
+<link rel="stylesheet" href="styles.css?v=1.0.8">
 </head>
 <body>
 <header>
@@ -34,6 +34,18 @@
       <small data-i18n="conteudoDesc"></small></button>
     <button class="card pro" id="goPro"><span class="emoji">⭐</span><strong>PRO</strong>
       <small data-i18n="proDesc"></small></button>
+    <button class="card sugestoes" id="goSugestoes"><strong data-i18n="sugTitle">💬 Sugestões</strong>
+      <small data-i18n="sugDesc">Conta pra Lele o que achou e o que você precisa</small></button>
+    <p class="pc" data-i18n="pcFunnel"></p>
+  </section>
+
+  <section id="screenSugestoes" class="screen hidden">
+    <button class="back" data-back data-i18n="back"></button><h2 data-i18n="sugTitle">💬 Sugestões</h2>
+    <label><span data-i18n="sugAchou">O que você achou?</span><textarea id="sugAchou" rows="3" maxlength="900"></textarea></label>
+    <label><span data-i18n="sugPrecisa">O que você precisa que o LE.FIND faça e hoje não faz?</span><textarea id="sugPrecisa" rows="3" maxlength="900"></textarea></label>
+    <label><span data-i18n="sugEmail">Seu e-mail (opcional)</span><input type="email" id="sugEmail" autocomplete="email" placeholder="voce@email.com"></label>
+    <button class="primary sugSend" id="sugSend" data-i18n="sugSend">Enviar sugestão</button>
+    <p id="sugStatus" class="sugStatus" role="status"></p>
     <p class="pc" data-i18n="pcFunnel"></p>
   </section>
 
@@ -104,7 +116,7 @@
     <a class="primary link" href="https://lefindapp.com" target="_blank" rel="noopener" data-i18n="getPro"></a>
   </section>
 </main>
-<footer><span id="appVersion">Versão 1.0.7</span></footer>
+<footer><span id="appVersion">Versão 1.0.8</span></footer>
 
 <div id="onboarding" class="overlay hidden">
   <div class="sheet">
@@ -118,6 +130,6 @@
 </div>
 
 <canvas id="stage" width="720" height="1280" class="hidden"></canvas>
-<script src="app.js?v=1.0.7"></script>
+<script src="app.js?v=1.0.8"></script>
 </body>
 </html>
