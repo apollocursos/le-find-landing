@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.0.1";
 const PUBLIC_KEY_B64 = "A40zgH36jDxUFIWoetNfMsoe3JKRznJwtTxvKiNnVTg="; // chave PÚBLICA Ed25519, mesma do PC
 const CAPTION_LANGS = [["pt","Português"],["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],
   ["hi","हिन्दी"],["it","Italiano"],["zh","中文"],["ja","日本語"],["ar","العربية"]];
@@ -26,6 +26,11 @@ Object.assign(I18N.en,{overlayPh:"Type your text. E.g.: Follow my channel",posCa
 Object.assign(I18N.es,{overlayPh:"Escribe tu texto. Ej.: Sigue mi canal",posCaption:"Posición del subtítulo",posOverlay:"Posición del texto",posTop:"Arriba",posMiddle:"Medio",posBottom:"Abajo"});
 Object.assign(I18N.fr,{overlayPh:"Écris ton texte. Ex. : Suis ma chaîne",posCaption:"Position du sous-titre",posOverlay:"Position du texte",posTop:"Haut",posMiddle:"Milieu",posBottom:"Bas"});
 Object.assign(I18N.de,{overlayPh:"Text eingeben. Z. B.: Folge meinem Kanal",posCaption:"Untertitel-Position",posOverlay:"Text-Position",posTop:"Oben",posMiddle:"Mitte",posBottom:"Unten"});
+Object.assign(I18N.pt,{versionLabel:"Versão"});
+Object.assign(I18N.en,{versionLabel:"Version"});
+Object.assign(I18N.es,{versionLabel:"Versión"});
+Object.assign(I18N.fr,{versionLabel:"Version"});
+Object.assign(I18N.de,{versionLabel:"Version"});
 // ---------- pure logic (tested in Node) ----------
 function base32Decode(s){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits=0,val=0,out=[];
   for(const ch of s){const i=A.indexOf(ch);if(i<0)continue;val=(val<<5)|i;bits+=5;
@@ -66,7 +71,7 @@ function applyLang(){$("uiLang").value=lang;document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
   if(typeof refreshPreviews==="function")refreshPreviews();
-  localStorage.setItem("lefind-lang",lang);proStatus();}
+  localStorage.setItem("lefind-lang",lang);const av=$("appVersion");if(av)av.textContent=t("versionLabel")+" "+APP_VERSION;proStatus();}
 function fillSelects(){for(const id of["cutLang","storyLang"]){const s=$(id);s.innerHTML="";
     for(const[c,n]of CAPTION_LANGS){const o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o);}
     s.value=lang;}
@@ -90,7 +95,7 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").classList.remove("hidden");});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;
   $("installBtn").classList.add("hidden");}};
-fetch("version.json").then(r=>r.json()).then(v=>{if(v.version&&v.version!==APP_VERSION)
+fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{if(v.version&&v.version!==APP_VERSION)
   $("updateBanner").classList.remove("hidden");}).catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
