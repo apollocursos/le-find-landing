@@ -15,6 +15,12 @@ es:{tagline:"Corta y crea en el celular, sin mensualidad",cortesDesc:"Corta vide
 fr:{tagline:"Coupez et créez sur le téléphone, sans abonnement",cortesDesc:"Coupez, choisissez sous-titres, langue et tags",conteudoDesc:"Les images deviennent vidéo sous-titrée",proDesc:"Sans logo, tous les styles. Même clé que PC",pcFunnel:"Tout, sans limite ? LE.FIND complet sur PC : lefindapp.com",pickVideo:"📹 Choisir une vidéo",start:"Début (s)",end:"Fin (s)",caption:"Sous-titre du clip",style:"Style de sous-titre",language:"Langue",tags:"Tags",makeClip:"✂️ Faire le clip",pickImages:"🖼️ Choisir des images",story:"Votre histoire (une phrase par ligne)",seconds:"Secondes par image",makeVideo:"🎬 Transformer en vidéo",keyLabel:"Clé PRO (même que PC)",activate:"Activer PRO",getPro:"Je veux le PRO sur PC",install:"📲 Installer LE.FIND",update:"Nouvelle version :",welcomeTitle:"Salut ! Je suis Lele 🐝",welcomeText:"En quelques minutes, votre première vidéo est prête. Sans inscription. Le téléphone est léger — la machine complète est sur PC.",startBtn:"Commencer",skipBtn:"Je connais",share:"Partager",download:"Télécharger",proOn:"⭐ PRO actif jusqu'au ",proOff:"Gratuit : logo sur les vidéos et 2 styles.",needVideo:"Choisissez d'abord une vidéo.",needImages:"Choisissez au moins 1 image et écrivez l'histoire.",badRange:"Vérifiez début et fin.",stylePro:"Style PRO. Activez la clé ou utilisez un style gratuit.",keyBad:"Clé invalide. Copiez la clé complète du PC.",keyExpired:"Clé expirée le ",keyOk:"⭐ PRO activé ! Sans logo jusqu'au ",noCrypto:"Cet appareil ne vérifie pas la clé ici. Utilisez le PRO sur PC.",rendering:"Génération sur votre téléphone..."},
 de:{tagline:"Schneiden und erstellen am Handy, ohne Abo",cortesDesc:"Video schneiden, Untertitel, Sprache und Tags wählen",conteudoDesc:"Bilder werden Video mit Untertiteln",proDesc:"Ohne Logo, alle Stile. Gleicher Schlüssel wie PC",pcFunnel:"Alles unbegrenzt? LE.FIND komplett am PC: lefindapp.com",pickVideo:"📹 Video wählen",start:"Start (s)",end:"Ende (s)",caption:"Untertitel des Clips",style:"Untertitel-Stil",language:"Sprache",tags:"Tags",makeClip:"✂️ Clip machen",pickImages:"🖼️ Bilder wählen",story:"Deine Geschichte (ein Satz pro Zeile)",seconds:"Sekunden pro Bild",makeVideo:"🎬 Video erstellen",keyLabel:"PRO-Schlüssel (wie am PC)",activate:"PRO aktivieren",getPro:"PRO am PC holen",install:"📲 LE.FIND installieren",update:"Neue App-Version:",welcomeTitle:"Hallo! Ich bin Lele 🐝",welcomeText:"In wenigen Minuten ist dein erstes Video fertig. Ohne Anmeldung. Das Handy ist leicht — die volle Maschine ist am PC.",startBtn:"Starten",skipBtn:"Kenne ich",share:"Teilen",download:"Video laden",proOn:"⭐ PRO aktiv bis ",proOff:"Gratis: Logo in Videos und 2 Stile.",needVideo:"Wähle zuerst ein Video.",needImages:"Mindestens 1 Bild wählen und Geschichte schreiben.",badRange:"Start und Ende prüfen.",stylePro:"Dieser Stil ist PRO. Schlüssel aktivieren oder Gratis-Stil nutzen.",keyBad:"Schlüssel stimmt nicht. Ganzen Schlüssel vom PC kopieren.",keyExpired:"Schlüssel abgelaufen am ",keyOk:"⭐ PRO aktiviert! Ohne Logo bis ",noCrypto:"Dieses Gerät prüft den Schlüssel hier nicht. PRO am PC nutzen.",rendering:"Video wird am Handy erstellt..."}};
 
+Object.assign(I18N.pt,{back:"← Voltar",overlay:"Texto escrito no vídeo (opcional)",overlayPh:"Ex.: Segue meu canal",previewLabel:"Como a legenda vai ficar:",exampleCaption:"Sua legenda aqui"});
+Object.assign(I18N.en,{back:"← Back",overlay:"Text written on the video (optional)",overlayPh:"E.g.: Follow my channel",previewLabel:"How the caption will look:",exampleCaption:"Your caption here"});
+Object.assign(I18N.es,{back:"← Volver",overlay:"Texto escrito en el video (opcional)",overlayPh:"Ej.: Sigue mi canal",previewLabel:"Así se verá el subtítulo:",exampleCaption:"Tu subtítulo aquí"});
+Object.assign(I18N.fr,{back:"← Retour",overlay:"Texte écrit sur la vidéo (optionnel)",overlayPh:"Ex. : Suis ma chaîne",previewLabel:"Aperçu du sous-titre :",exampleCaption:"Votre sous-titre ici"});
+Object.assign(I18N.de,{back:"← Zurück",overlay:"Text im Video (optional)",overlayPh:"Z. B.: Folge meinem Kanal",previewLabel:"So sieht der Untertitel aus:",exampleCaption:"Dein Untertitel hier"});
+
 // ---------- pure logic (tested in Node) ----------
 function base32Decode(s){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits=0,val=0,out=[];
   for(const ch of s){const i=A.indexOf(ch);if(i<0)continue;val=(val<<5)|i;bits+=5;
@@ -53,6 +59,8 @@ if(!I18N[lang])lang="pt";
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.pt[k]||k;
 function applyLang(){$("uiLang").value=lang;document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  if(typeof refreshPreviews==="function")refreshPreviews();
   localStorage.setItem("lefind-lang",lang);proStatus();}
 function fillSelects(){for(const id of["cutLang","storyLang"]){const s=$(id);s.innerHTML="";
     for(const[c,n]of CAPTION_LANGS){const o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o);}
@@ -97,6 +105,38 @@ function drawCaption(ctx,text,styleId){
   if(!isPro()){ctx.globalAlpha=.92;ctx.drawImage(beeImg,24,24,92,92);ctx.globalAlpha=1;
     ctx.font="bold 30px system-ui,Arial";ctx.textAlign="left";ctx.fillStyle="#ffd23f";
     ctx.fillText("lefindapp.com",126,84);}}
+function drawOverlay(ctx,text){
+  const txt=String(text||"").trim();if(!txt)return;
+  ctx.font="900 46px system-ui,Arial";ctx.textAlign="center";
+  const lines=wrapText(ctx,txt,600).slice(0,2);
+  lines.forEach((line,i)=>{const w=ctx.measureText(line).width+44;
+    ctx.fillStyle="rgba(0,0,0,.65)";
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(360-w/2,118+i*62,w,58,29);ctx.fill();}
+    else ctx.fillRect(360-w/2,118+i*62,w,58);
+    ctx.fillStyle="#ffffff";ctx.fillText(line,360,160+i*62);});}
+function renderPreview(boxId,styleId,captionText,overlayText){
+  const box=$(boxId);if(!box)return;
+  const st=STYLES.find(x=>x.id===styleId)||STYLES[0];
+  const text=String(captionText||"").trim()||t("exampleCaption");
+  box.innerHTML="";
+  const ov=String(overlayText||"").trim();
+  if(ov){const d=document.createElement("div");d.className="pvOverlay";d.textContent=ov;box.appendChild(d);}
+  if(!st.free&&!isPro()){const l=document.createElement("div");l.className="pvLock";l.textContent="🔒 PRO";box.appendChild(l);}
+  const cap=document.createElement("div");cap.className="pvCaption";
+  cap.style.color=st.fg;cap.style.background=st.bg;
+  if(st.id==="palavra_por_palavra"){
+    text.split(/\s+/).slice(0,6).forEach((w,i)=>{
+      const sp=document.createElement("span");sp.textContent=w;
+      if(i===1)sp.className="hl";else if(i>1)sp.style.opacity=".55";
+      cap.appendChild(sp);cap.appendChild(document.createTextNode(" "));});
+  }else cap.textContent=text;
+  box.appendChild(cap);}
+function refreshPreviews(){
+  renderPreview("cutPreview",$("cutStyle").value,$("cutCaption").value,$("cutOverlay").value);
+  const firstLine=($("storyText").value.split("\n").find(x=>x.trim())||"");
+  renderPreview("storyPreview",$("storyStyle").value,firstLine,$("storyOverlay").value);}
+for(const id of["cutStyle","cutCaption","cutOverlay","storyStyle","storyText","storyOverlay"])
+  $(id).addEventListener("input",refreshPreviews);
 function recorderFor(canvas,withAudioFrom){
   const stream=canvas.captureStream(30);
   if(withAudioFrom&&withAudioFrom.captureStream){try{
@@ -143,7 +183,7 @@ $("renderCut").onclick=async()=>{
   rec.start(250);await v.play();
   const draw=()=>{const c=cropCover(v.videoWidth||720,v.videoHeight||1280,720,1280);
     ctx.drawImage(v,c.x,c.y,c.w,c.h,0,0,720,1280);
-    drawCaption(ctx,$("cutCaption").value,$("cutStyle").value);
+    drawCaption(ctx,$("cutCaption").value,$("cutStyle").value);drawOverlay(ctx,$("cutOverlay").value);
     prog.value=Math.min(100,(v.currentTime-start)/(end-start)*100);
     if(v.currentTime<end&&!v.ended)requestAnimationFrame(draw);
     else{v.pause();rec.stop();}};
@@ -171,11 +211,11 @@ $("renderStory").onclick=async()=>{
       const c=cropCover(img.naturalWidth,img.naturalHeight,720,1280);
       const w=c.w/zoom,h=c.h/zoom;
       ctx.drawImage(img,c.x+(c.w-w)/2,c.y+(c.h-h)/2,w,h,0,0,720,1280);
-      drawCaption(ctx,lines[idx%lines.length],$("storyStyle").value);
+      drawCaption(ctx,lines[idx%lines.length],$("storyStyle").value);drawOverlay(ctx,$("storyOverlay").value);
       prog.value=el/total*100;requestAnimationFrame(draw);};
     requestAnimationFrame(draw);});
   rec.stop();const blob=await done;prog.classList.add("hidden");
   showResult("storyResult",blob,"#lefind lefindapp.com");};
 
-fillSelects();applyLang();
+fillSelects();applyLang();refreshPreviews();
 }
