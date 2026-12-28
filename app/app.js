@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.0.2";
+const APP_VERSION = "1.0.3";
 const PUBLIC_KEY_B64 = "A40zgH36jDxUFIWoetNfMsoe3JKRznJwtTxvKiNnVTg="; // chave PÚBLICA Ed25519, mesma do PC
 const CAPTION_LANGS = [["pt","Português"],["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],
   ["hi","हिन्दी"],["it","Italiano"],["zh","中文"],["ja","日本語"],["ar","العربية"]];
@@ -31,6 +31,27 @@ Object.assign(I18N.en,{versionLabel:"Version"});
 Object.assign(I18N.es,{versionLabel:"Versión"});
 Object.assign(I18N.fr,{versionLabel:"Version"});
 Object.assign(I18N.de,{versionLabel:"Version"});
+
+// v1.0.3: legenda automática, narração, exemplo pronto
+Object.assign(I18N.pt,{exampleTitle:"▶️ Testar com exemplo pronto",exampleDesc:"Sem ter vídeo nem imagens: a Lele monta um exemplo pra você testar agora",exampleCut:"🐝 Usar vídeo de exemplo",exampleStoryBtn:"🐝 Usar imagens e história de exemplo",listen:"🎙️ Ouvir e legendar",listenStop:"⏹️ Parar de ouvir",listenHint:"Toque e o vídeo toca: o aparelho ouve pelo microfone e escreve a legenda sozinho. Permita o microfone e deixe o som alto. Se não funcionar neste aparelho, digite a legenda.",listenUnsupported:"Este navegador não ouve para legendar. Digite a legenda ou use o Chrome no Android.",listenError:"Não consegui ouvir. Confira a permissão do microfone, aumente o som e tente de novo — ou digite a legenda.",hearNarration:"🔊 Ouvir narração da história",narrationNote:"A voz do aparelho narra a história no idioma escolhido, durante a prévia e enquanto o vídeo é gerado. Nesta versão a voz toca no aparelho e ainda não fica gravada dentro do arquivo.",exampleCaptionText:"Olha como é fácil criar cortes com a Lele!",exampleStory:"A Lele acordou cedo para trabalhar.\nEla cortou o vídeo e colocou a legenda.\nAgora é a sua vez de criar e postar!",exampleOverlay:"Segue meu canal",makingExample:"Montando exemplo..."});
+Object.assign(I18N.en,{exampleTitle:"▶️ Try the ready example",exampleDesc:"No video or images needed: Lele builds an example to test now",exampleCut:"🐝 Use example video",exampleStoryBtn:"🐝 Use example images and story",listen:"🎙️ Listen and caption",listenStop:"⏹️ Stop listening",listenHint:"Tap and the video plays: your phone listens through the microphone and writes the caption. Allow the microphone and turn the volume up. If it doesn't work on this device, type the caption.",listenUnsupported:"This browser can't listen to caption. Type the caption or use Chrome on Android.",listenError:"Couldn't listen. Check microphone permission, turn volume up and retry — or type the caption.",hearNarration:"🔊 Hear story narration",narrationNote:"Your device voice narrates the story in the chosen language during preview and while rendering. In this version the voice plays on the device and is not yet recorded inside the file.",exampleCaptionText:"See how easy it is to make clips with Lele!",exampleStory:"Lele woke up early to work.\nShe cut the video and added captions.\nNow it's your turn to create and post!",exampleOverlay:"Follow my channel",makingExample:"Building example..."});
+Object.assign(I18N.es,{exampleTitle:"▶️ Probar con ejemplo listo",exampleDesc:"Sin video ni imágenes: Lele arma un ejemplo para probar ahora",exampleCut:"🐝 Usar video de ejemplo",exampleStoryBtn:"🐝 Usar imágenes e historia de ejemplo",listen:"🎙️ Escuchar y subtitular",listenStop:"⏹️ Dejar de escuchar",listenHint:"Toca y el video suena: el aparato escucha por el micrófono y escribe el subtítulo. Permite el micrófono y sube el volumen. Si no funciona, escribe el subtítulo.",listenUnsupported:"Este navegador no escucha para subtitular. Escribe el subtítulo o usa Chrome en Android.",listenError:"No pude escuchar. Revisa el micrófono, sube el volumen e intenta de nuevo, o escribe el subtítulo.",hearNarration:"🔊 Escuchar narración",narrationNote:"La voz del aparato narra en el idioma elegido durante la vista previa y la generación. En esta versión la voz suena en el aparato y aún no queda grabada en el archivo.",exampleCaptionText:"¡Mira qué fácil es crear cortes con Lele!",exampleStory:"Lele se despertó temprano para trabajar.\nCortó el video y puso los subtítulos.\n¡Ahora te toca crear y publicar!",exampleOverlay:"Sigue mi canal",makingExample:"Armando ejemplo..."});
+Object.assign(I18N.fr,{exampleTitle:"▶️ Essayer l'exemple prêt",exampleDesc:"Sans vidéo ni images : Lele prépare un exemple à tester",exampleCut:"🐝 Utiliser la vidéo d'exemple",exampleStoryBtn:"🐝 Utiliser images et histoire d'exemple",listen:"🎙️ Écouter et sous-titrer",listenStop:"⏹️ Arrêter d'écouter",listenHint:"Touchez : la vidéo joue et l'appareil écoute via le micro pour écrire le sous-titre. Autorisez le micro et montez le volume. Sinon, tapez le sous-titre.",listenUnsupported:"Ce navigateur n'écoute pas pour sous-titrer. Tapez le sous-titre ou utilisez Chrome sur Android.",listenError:"Écoute impossible. Vérifiez le micro, montez le volume et réessayez, ou tapez le sous-titre.",hearNarration:"🔊 Écouter la narration",narrationNote:"La voix de l'appareil raconte dans la langue choisie pendant l'aperçu et la génération. Dans cette version, la voix joue sur l'appareil et n'est pas encore enregistrée dans le fichier.",exampleCaptionText:"Regarde comme c'est facile de créer avec Lele !",exampleStory:"Lele s'est levée tôt pour travailler.\nElle a coupé la vidéo et ajouté les sous-titres.\nÀ toi de créer et de publier !",exampleOverlay:"Suis ma chaîne",makingExample:"Préparation de l'exemple..."});
+Object.assign(I18N.de,{exampleTitle:"▶️ Fertiges Beispiel testen",exampleDesc:"Ohne Video oder Bilder: Lele baut ein Beispiel zum Testen",exampleCut:"🐝 Beispielvideo nutzen",exampleStoryBtn:"🐝 Beispielbilder und Geschichte nutzen",listen:"🎙️ Hören und untertiteln",listenStop:"⏹️ Hören stoppen",listenHint:"Tippen: Das Video läuft und das Gerät hört über das Mikrofon und schreibt den Untertitel. Mikrofon erlauben und laut stellen. Sonst Untertitel tippen.",listenUnsupported:"Dieser Browser hört nicht für Untertitel. Untertitel tippen oder Chrome auf Android nutzen.",listenError:"Hören fehlgeschlagen. Mikrofon prüfen, lauter stellen, erneut versuchen — oder tippen.",hearNarration:"🔊 Erzählung anhören",narrationNote:"Die Gerätestimme erzählt in der gewählten Sprache in Vorschau und Erstellung. In dieser Version spielt die Stimme auf dem Gerät und ist noch nicht in der Datei aufgenommen.",exampleCaptionText:"So leicht machst du Clips mit Lele!",exampleStory:"Lele stand früh auf, um zu arbeiten.\nSie schnitt das Video und fügte Untertitel hinzu.\nJetzt bist du dran: erstellen und posten!",exampleOverlay:"Folge meinem Kanal",makingExample:"Beispiel wird gebaut..."});
+const BCP47={pt:"pt-BR",en:"en-US",es:"es-ES",fr:"fr-FR",de:"de-DE",hi:"hi-IN",it:"it-IT",zh:"zh-CN",ja:"ja-JP",ar:"ar-SA"};
+
+Object.assign(I18N.pt,{updateTap:"🔔 Tem versão nova — toque pra atualizar"});
+Object.assign(I18N.en,{updateTap:"🔔 New version available — tap to update"});
+Object.assign(I18N.es,{updateTap:"🔔 Hay versión nueva — toca para actualizar"});
+Object.assign(I18N.fr,{updateTap:"🔔 Nouvelle version — touchez pour mettre à jour"});
+Object.assign(I18N.de,{updateTap:"🔔 Neue Version — tippen zum Aktualisieren"});
+function isNewerVersion(remote,current){
+  const a=String(remote||"").split(".").map(n=>parseInt(n,10)||0);
+  const b=String(current||"").split(".").map(n=>parseInt(n,10)||0);
+  for(let i=0;i<Math.max(a.length,b.length);i++){
+    if((a[i]||0)>(b[i]||0))return true;
+    if((a[i]||0)<(b[i]||0))return false;}
+  return false;}
 // ---------- pure logic (tested in Node) ----------
 function base32Decode(s){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits=0,val=0,out=[];
   for(const ch of s){const i=A.indexOf(ch);if(i<0)continue;val=(val<<5)|i;bits+=5;
@@ -59,7 +80,7 @@ function wrapText(ctx,text,maxW){const words=String(text||"").split(/\s+/).filte
   if(line)lines.push(line);return lines.slice(0,4);}
 function isPro(){try{const e=localStorage.getItem("lefind-pro-expira");
   return !!e&&Date.now()<new Date(e).getTime();}catch(_){return false;}}
-if(typeof module!=="undefined")module.exports={I18N,STYLES,CAPTION_LANGS,base32Decode,parseKey,verifyKey,cropCover,wrapText,APP_VERSION};
+if(typeof module!=="undefined")module.exports={I18N,STYLES,CAPTION_LANGS,BCP47,isNewerVersion,base32Decode,parseKey,verifyKey,cropCover,wrapText,APP_VERSION};
 
 // ---------- browser app ----------
 if(typeof document!=="undefined"){
@@ -95,9 +116,33 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").classList.remove("hidden");});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;
   $("installBtn").classList.add("hidden");}};
-fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{if(v.version&&v.version!==APP_VERSION)
-  $("updateBanner").classList.remove("hidden");}).catch(()=>{});
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let swRegistration=null,updateReloading=false;
+function showUpdateBanner(){$("updateBanner").classList.remove("hidden");}
+fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
+  if(isNewerVersion(v.version,APP_VERSION))showUpdateBanner();}).catch(()=>{});
+if("serviceWorker"in navigator){
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(updateReloading){updateReloading=false;location.reload();}});
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    swRegistration=reg;reg.update().catch(()=>{});
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner();
+    reg.addEventListener("updatefound",()=>{
+      const nw=reg.installing;if(!nw)return;
+      nw.addEventListener("statechange",()=>{
+        if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpdateBanner();});});
+  }).catch(()=>{});}
+$("updateBanner").onclick=async()=>{
+  updateReloading=true;
+  try{
+    if(swRegistration){
+      await swRegistration.update();
+      const waiting=swRegistration.waiting||swRegistration.installing;
+      if(waiting)waiting.postMessage("SKIP_WAITING");
+    }
+    if("caches"in window){const ks=await caches.keys();
+      await Promise.all(ks.map(k=>caches.delete(k)));}
+  }catch(_){}
+  setTimeout(()=>location.reload(),350);};
 
 function proStatus(){$("proStatus").textContent=isPro()?
   t("proOn")+new Date(localStorage.getItem("lefind-pro-expira")).toLocaleDateString():t("proOff");}
@@ -175,15 +220,14 @@ function showResult(boxId,blob,tags){
   const url=URL.createObjectURL(blob);const v=document.createElement("video");
   v.src=url;v.controls=true;v.playsInline=true;box.appendChild(v);
   const ext=blob.type.includes("mp4")?"mp4":"webm";
-  const row=document.createElement("div");row.className="row";
-  const dl=document.createElement("button");dl.textContent="⬇️ "+t("download");
+  const dl=document.createElement("button");dl.className="dlSmall";dl.textContent="⬇️ "+t("download");
   dl.onclick=()=>{const a=document.createElement("a");a.href=url;a.download="lefind."+ext;a.click();};
-  const sh=document.createElement("button");sh.textContent="📤 "+t("share");
+  const sh=document.createElement("button");sh.className="shareBig";sh.textContent="📤 "+t("share");
   sh.onclick=async()=>{const file=new File([blob],"lefind."+ext,{type:blob.type});
     const data={files:[file],text:(tags||"")+" lefindapp.com"};
     if(navigator.canShare&&navigator.canShare(data))await navigator.share(data).catch(()=>{});
     else dl.click();};
-  row.append(dl,sh);box.appendChild(row);
+  box.append(sh,dl);
   if(tags){const p=document.createElement("p");p.textContent=tags;box.appendChild(p);}}
 function styleAllowed(id){const st=STYLES.find(s=>s.id===id);
   if(st&&!st.free&&!isPro()){alert(t("stylePro"));return false;}return true;}
@@ -224,7 +268,7 @@ $("renderStory").onclick=async()=>{
     const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(f);})));
   const canvas=$("stage"),ctx=canvas.getContext("2d");
   const{rec,done}=recorderFor(canvas,null);const prog=$("storyProgress");
-  prog.classList.remove("hidden");rec.start(250);
+  prog.classList.remove("hidden");rec.start(250);speakStory();
   const total=imgs.length*sec*1000,t0=performance.now();
   await new Promise(resolve=>{const draw=now=>{
       const el=now-t0;if(el>=total)return resolve();
@@ -238,6 +282,87 @@ $("renderStory").onclick=async()=>{
     requestAnimationFrame(draw);});
   rec.stop();const blob=await done;prog.classList.add("hidden");
   showResult("storyResult",blob,"#lefind lefindapp.com");};
+
+
+// ---- v1.0.3: ouvir e legendar / narração / exemplo pronto ----
+let recognition=null,listening=false;
+function stopListening(){listening=false;const b=$("listenBtn");
+  b.classList.remove("on");b.textContent=t("listen");
+  if(recognition){try{recognition.stop();}catch(_){} recognition=null;}}
+$("listenBtn").onclick=()=>{
+  if(listening){stopListening();$("videoPreview").pause();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert(t("listenUnsupported"));
+  if(!videoURL)return alert(t("needVideo"));
+  recognition=new SR();recognition.lang=BCP47[$("cutLang").value]||"pt-BR";
+  recognition.continuous=true;recognition.interimResults=true;
+  const base=$("cutCaption").value.trim();
+  recognition.onresult=e=>{let final="",interim="";
+    for(const r of e.results){if(r.isFinal)final+=r[0].transcript+" ";else interim+=r[0].transcript;}
+    $("cutCaption").value=((base?base+" ":"")+final+interim).trim();refreshPreviews();};
+  recognition.onerror=e=>{if(e.error!=="aborted")alert(t("listenError"));stopListening();};
+  recognition.onend=()=>{if(listening)stopListening();};
+  const v=$("videoPreview");v.currentTime=parseFloat($("cutStart").value)||0;
+  listening=true;const b=$("listenBtn");b.classList.add("on");b.textContent=t("listenStop");
+  try{recognition.start();}catch(_){stopListening();return alert(t("listenError"));}
+  v.play().catch(()=>{});
+  const end=parseFloat($("cutEnd").value)||0;
+  const tick=setInterval(()=>{if(!listening||v.ended||(end&&v.currentTime>=end)){
+    clearInterval(tick);if(listening){stopListening();v.pause();}}},400);};
+function speakStory(){
+  const lines=$("storyText").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  if(!lines.length||!("speechSynthesis"in window))return;
+  speechSynthesis.cancel();
+  const code=BCP47[$("storyLang").value]||"pt-BR";
+  const voice=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(code.slice(0,2)));
+  lines.forEach(line=>{const u=new SpeechSynthesisUtterance(line);
+    u.lang=code;if(voice)u.voice=voice;u.rate=0.98;speechSynthesis.speak(u);});}
+$("hearBtn").onclick=speakStory;
+function exampleCanvas(w,h,hue,title){
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,`hsl(${hue},70%,28%)`);g.addColorStop(1,"#0a0a12");
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle="rgba(255,210,63,.25)";
+  for(let i=0;i<26;i++){x.beginPath();x.arc((i*173)%w,(i*311)%h,14+(i%5)*9,0,7);x.fill();}
+  if(beeImg.complete&&beeImg.naturalWidth)x.drawImage(beeImg,w/2-170,h/2-300,340,340);
+  x.fillStyle="#fff";x.font="900 64px system-ui,Arial";x.textAlign="center";
+  wrapText(x,title,w-120).forEach((line,i)=>x.fillText(line,w/2,h/2+150+i*76));
+  x.fillStyle="#ffd23f";x.font="900 44px system-ui,Arial";x.fillText("LE.FIND",w/2,h-70);
+  return c;}
+async function useExampleStory(){
+  show("screenConteudo");
+  const hues=[265,200,330],files=[];
+  for(let i=0;i<3;i++){
+    const blob=await new Promise(r=>exampleCanvas(720,1280,hues[i],"LE.FIND 🐝").toBlob(r,"image/png"));
+    files.push(new File([blob],"exemplo-"+(i+1)+".png",{type:"image/png"}));}
+  images=files;const th=$("thumbs");th.innerHTML="";
+  images.forEach(f=>{const img=document.createElement("img");img.src=URL.createObjectURL(f);th.appendChild(img);});
+  $("storyText").value=t("exampleStory");$("storyOverlay").value=t("exampleOverlay");
+  refreshPreviews();}
+async function useExampleCut(){
+  show("screenCortes");
+  const btn=$("exampleCutBtn");btn.textContent=t("makingExample");btn.disabled=true;
+  try{
+    const c=exampleCanvas(720,1280,265,t("exampleCaptionText"));
+    const{rec,done}=recorderFor(c,null);rec.start(250);
+    const x=c.getContext("2d"),t0=performance.now();
+    await new Promise(res=>{const draw=now=>{const el=now-t0;if(el>=4000)return res();
+      const zoom=1+0.06*(el/4000);
+      x.save();x.translate(360,640);x.scale(zoom,zoom);x.translate(-360,-640);
+      x.drawImage(exampleCanvas(720,1280,265,t("exampleCaptionText")),0,0);x.restore();
+      requestAnimationFrame(draw);};requestAnimationFrame(draw);});
+    rec.stop();const blob=await done;
+    videoURL=URL.createObjectURL(blob);const v=$("videoPreview");
+    v.src=videoURL;v.classList.remove("hidden");
+    $("cutStart").value=0;$("cutEnd").value=4;
+    $("cutCaption").value=t("exampleCaptionText");$("cutOverlay").value=t("exampleOverlay");
+    $("cutTags").value="#cortes #viral #lefind";refreshPreviews();
+  }finally{btn.textContent=t("exampleCut");btn.disabled=false;}}
+$("exampleStoryBtn").onclick=useExampleStory;
+$("exampleCutBtn").onclick=useExampleCut;
+$("goExample").onclick=useExampleStory;
+$("obExample").onclick=()=>{closeOb();useExampleStory();};
 
 fillSelects();applyLang();refreshPreviews();
 }
