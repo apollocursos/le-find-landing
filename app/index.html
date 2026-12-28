@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=1.0.5">
+<link rel="stylesheet" href="styles.css?v=1.0.6">
 </head>
 <body>
 <header>
@@ -56,7 +56,7 @@
       <label><span data-i18n="posCaption"></span><select id="cutCaptionPos"></select></label>
       <label><span data-i18n="posOverlay"></span><select id="cutOverlayPos"></select></label>
     </div>
-    <div class="previewWrap"><span data-i18n="previewLabel"></span><div class="stylePreview" id="cutPreview"></div></div>
+    <div class="previewWrap"><span data-i18n="previewLabel"></span><div class="stylePreview" id="cutPreview"></div><p class="hint dragHint" data-i18n="dragHint">👆 Arraste a legenda e o texto com o dedo pra onde quiser.</p></div>
     <label><span data-i18n="tags"></span><input type="text" id="cutTags" placeholder="#cortes #viral"></label>
     <button class="primary" id="renderCut" data-i18n="makeClip"></button>
     <progress id="cutProgress" class="hidden" max="100" value="0"></progress>
@@ -81,7 +81,7 @@
       <label><span data-i18n="posCaption"></span><select id="storyCaptionPos"></select></label>
       <label><span data-i18n="posOverlay"></span><select id="storyOverlayPos"></select></label>
     </div>
-    <div class="previewWrap"><span data-i18n="previewLabel"></span><div class="stylePreview" id="storyPreview"></div></div>
+    <div class="previewWrap"><span data-i18n="previewLabel"></span><div class="stylePreview" id="storyPreview"></div><p class="hint dragHint" data-i18n="dragHint">👆 Arraste a legenda e o texto com o dedo pra onde quiser.</p></div>
     <button class="primary" id="renderStory" data-i18n="makeVideo"></button>
     <progress id="storyProgress" class="hidden" max="100" value="0"></progress>
     <div id="storyResult" class="result hidden"></div>
@@ -96,7 +96,7 @@
     <a class="primary link" href="https://lefindapp.com" target="_blank" rel="noopener" data-i18n="getPro"></a>
   </section>
 </main>
-<footer><span id="appVersion">Versão 1.0.3</span></footer>
+<footer><span id="appVersion">Versão 1.0.6</span></footer>
 
 <div id="onboarding" class="overlay hidden">
   <div class="sheet">
@@ -110,6 +110,6 @@
 </div>
 
 <canvas id="stage" width="720" height="1280" class="hidden"></canvas>
-<script src="app.js?v=1.0.5"></script>
+<script src="app.js?v=1.0.6"></script>
 </body>
 </html>
