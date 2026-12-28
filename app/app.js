@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.0.7";
+const APP_VERSION = "1.0.8";
 const PUBLIC_KEY_B64 = "A40zgH36jDxUFIWoetNfMsoe3JKRznJwtTxvKiNnVTg="; // chave PÚBLICA Ed25519, mesma do PC
 const CAPTION_LANGS = [["pt","Português"],["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],
   ["hi","हिन्दी"],["it","Italiano"],["zh","中文"],["ja","日本語"],["ar","العربية"]];
@@ -58,6 +58,22 @@ Object.assign(I18N.en,{captionSize:"Caption size",overlaySize:"Text size"});
 Object.assign(I18N.es,{captionSize:"Tamaño del subtítulo",overlaySize:"Tamaño del texto"});
 Object.assign(I18N.fr,{captionSize:"Taille du sous-titre",overlaySize:"Taille du texte"});
 Object.assign(I18N.de,{captionSize:"Untertitel-Größe",overlaySize:"Text-Größe"});
+
+// v1.0.8: botão Sugestões (mesma rota /sugestao do programa PC)
+Object.assign(I18N.pt,{sugTitle:"💬 Sugestões",sugDesc:"Conta pra Lele o que achou e o que você precisa",sugAchou:"O que você achou?",sugPrecisa:"O que você precisa que o LE.FIND faça e hoje não faz?",sugEmail:"Seu e-mail (opcional)",sugSend:"Enviar sugestão",sugSending:"Enviando...",sugThanks:"Obrigado! Sua sugestão chegou. 🐝",sugEmpty:"Escreve alguma coisa pra Lele antes de enviar. 🐝",sugError:"Não consegui enviar agora. Confira a internet e tente de novo."});
+Object.assign(I18N.en,{sugTitle:"💬 Suggestions",sugDesc:"Tell Lele what you thought and what you need",sugAchou:"What did you think?",sugPrecisa:"What do you need LE.FIND to do that it doesn't do today?",sugEmail:"Your email (optional)",sugSend:"Send suggestion",sugSending:"Sending...",sugThanks:"Thank you! Your suggestion arrived. 🐝",sugEmpty:"Write something for Lele before sending. 🐝",sugError:"Couldn't send now. Check your connection and try again."});
+Object.assign(I18N.es,{sugTitle:"💬 Sugerencias",sugDesc:"Cuéntale a Lele qué te pareció y qué necesitas",sugAchou:"¿Qué te pareció?",sugPrecisa:"¿Qué necesitas que LE.FIND haga y hoy no hace?",sugEmail:"Tu correo (opcional)",sugSend:"Enviar sugerencia",sugSending:"Enviando...",sugThanks:"¡Gracias! Tu sugerencia llegó. 🐝",sugEmpty:"Escribe algo para Lele antes de enviar. 🐝",sugError:"No pude enviar ahora. Revisa la conexión e intenta de nuevo."});
+Object.assign(I18N.fr,{sugTitle:"💬 Suggestions",sugDesc:"Dis à Lele ce que tu en penses et ce qu'il te faut",sugAchou:"Qu'en as-tu pensé ?",sugPrecisa:"De quoi as-tu besoin que LE.FIND fasse et ne fait pas encore ?",sugEmail:"Ton e-mail (optionnel)",sugSend:"Envoyer la suggestion",sugSending:"Envoi...",sugThanks:"Merci ! Ta suggestion est arrivée. 🐝",sugEmpty:"Écris quelque chose pour Lele avant d'envoyer. 🐝",sugError:"Envoi impossible pour le moment. Vérifie la connexion et réessaie."});
+Object.assign(I18N.de,{sugTitle:"💬 Vorschläge",sugDesc:"Sag Lele, wie du es findest und was du brauchst",sugAchou:"Wie findest du es?",sugPrecisa:"Was soll LE.FIND können, was es heute noch nicht kann?",sugEmail:"Deine E-Mail (optional)",sugSend:"Vorschlag senden",sugSending:"Senden...",sugThanks:"Danke! Dein Vorschlag ist angekommen. 🐝",sugEmpty:"Schreib Lele etwas, bevor du sendest. 🐝",sugError:"Senden gerade nicht möglich. Verbindung prüfen und erneut versuchen."});
+const URL_SUGESTAO="https://lefind-entrega-chave.parcerias-lefind.workers.dev/sugestao";
+function montarMensagemSugestao(achou,precisa,idioma){
+  return ["[Feedback do app LE.FIND]","Idioma da tela: "+(idioma||"pt"),
+    "App: Android/PWA "+APP_VERSION,"","O que achou:",
+    String(achou||"").trim()||"(não escreveu)","","O que precisa que faça e hoje não faz:",
+    String(precisa||"").trim()||"(não escreveu)"].join("\n").slice(0,2000);}
+function payloadSugestao(achou,precisa,email,idioma){
+  return{nome:"Feedback do app",email:String(email||"").trim(),
+    mensagem:montarMensagemSugestao(achou,precisa,idioma),idioma:idioma||"pt"};}
 function clampFontScale(v){const n=parseFloat(v);return isFinite(n)?clamp01(n,.6,1.6):1;}
 function previewFontPx(base,scale,text,softLimit){
   const len=String(text||"").trim().length;
@@ -112,7 +128,7 @@ function wrapText(ctx,text,maxW,maxLines=4){const words=String(text||"").split(/
   if(line)lines.push(line);return lines.slice(0,maxLines);}
 function isPro(){try{const e=localStorage.getItem("lefind-pro-expira");
   return !!e&&Date.now()<new Date(e).getTime();}catch(_){return false;}}
-if(typeof module!=="undefined")module.exports={I18N,STYLES,CAPTION_LANGS,BCP47,isNewerVersion,base32Decode,parseKey,verifyKey,cropCover,wrapText,APP_VERSION,POS_PRESETS,normPos,clampFontScale,previewFontPx,fitCanvasFont};
+if(typeof module!=="undefined")module.exports={I18N,STYLES,CAPTION_LANGS,BCP47,isNewerVersion,base32Decode,parseKey,verifyKey,cropCover,wrapText,APP_VERSION,POS_PRESETS,normPos,clampFontScale,previewFontPx,fitCanvasFont,URL_SUGESTAO,montarMensagemSugestao,payloadSugestao};
 
 // ---------- browser app ----------
 if(typeof document!=="undefined"){
@@ -135,10 +151,11 @@ function fillSelects(){for(const id of["cutLang","storyLang"]){const s=$(id);s.i
     for(const v of["top","middle","bottom"]){const o=document.createElement("option");
       o.value=v;o.textContent=t(v==="top"?"posTop":v==="middle"?"posMiddle":"posBottom");s.appendChild(o);}
     s.value=prev;}}
-function show(id){for(const s of["screenHome","screenCortes","screenConteudo","screenPro"])
+function show(id){for(const s of["screenHome","screenCortes","screenConteudo","screenPro","screenSugestoes"])
   $(s).classList.toggle("hidden",s!==id);window.scrollTo(0,0);}
 $("goCortes").onclick=()=>show("screenCortes");$("goConteudo").onclick=()=>show("screenConteudo");
 $("goPro").onclick=()=>show("screenPro");
+$("goSugestoes").onclick=()=>show("screenSugestoes");
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show("screenHome"));
 $("uiLang").onchange=e=>{lang=e.target.value;applyLang();fillSelects();};
 if(!localStorage.getItem("lefind-onboarding"))$("onboarding").classList.remove("hidden");
@@ -424,6 +441,21 @@ $("exampleStoryBtn").onclick=useExampleStory;
 $("exampleCutBtn").onclick=useExampleCut;
 $("goExample").onclick=useExampleStory;
 $("obExample").onclick=()=>{closeOb();useExampleStory();};
+
+$("sugSend").onclick=async()=>{
+  const achou=$("sugAchou").value.trim(),precisa=$("sugPrecisa").value.trim();
+  const status=$("sugStatus"),btn=$("sugSend");
+  if(!achou&&!precisa){status.textContent=t("sugEmpty");return;}
+  btn.disabled=true;status.textContent=t("sugSending");
+  try{
+    const r=await fetch(URL_SUGESTAO,{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payloadSugestao(achou,precisa,$("sugEmail").value,lang))});
+    if(!r.ok)throw new Error("http "+r.status);
+    status.textContent=t("sugThanks");
+    $("sugAchou").value="";$("sugPrecisa").value="";$("sugEmail").value="";
+  }catch(_){status.textContent=t("sugError");}
+  finally{btn.disabled=false;}};
 
 fillSelects();applyLang();refreshPreviews();
 }
