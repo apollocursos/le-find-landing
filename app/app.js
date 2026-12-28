@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.0.2";
 const PUBLIC_KEY_B64 = "A40zgH36jDxUFIWoetNfMsoe3JKRznJwtTxvKiNnVTg="; // chave PÚBLICA Ed25519, mesma do PC
 const CAPTION_LANGS = [["pt","Português"],["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],
   ["hi","हिन्दी"],["it","Italiano"],["zh","中文"],["ja","日本語"],["ar","العربية"]];
@@ -139,12 +139,12 @@ function renderPreview(boxId,styleId,captionText,overlayText,captionPos,overlayP
   const ov=String(overlayText||"").trim();
   if(ov){const d=document.createElement("div");d.className="pvOverlay";d.textContent=ov;
     if(overlayPos==="middle"){d.style.top="50%";d.style.transform="translate(-50%,-50%)";}
-    else if(overlayPos==="bottom"){d.style.top="auto";d.style.bottom="14px";}
+    else if(overlayPos==="bottom"){d.style.top="auto";d.style.bottom="12px";}
     box.appendChild(d);}
   if(!st.free&&!isPro()){const l=document.createElement("div");l.className="pvLock";l.textContent="🔒 PRO";box.appendChild(l);}
   const cap=document.createElement("div");cap.className="pvCaption";
   cap.style.color=st.fg;cap.style.background=st.bg;
-  if(captionPos==="top"){cap.style.bottom="auto";cap.style.top="52px";}
+  if(captionPos==="top"){cap.style.bottom="auto";cap.style.top="12px";}
   else if(captionPos==="middle"){cap.style.bottom="auto";cap.style.top="50%";cap.style.transform="translate(-50%,-50%)";}
   if(st.id==="palavra_por_palavra"){
     text.split(/\s+/).slice(0,6).forEach((w,i)=>{
