@@ -40,3 +40,8 @@ footer{text-align:center;color:#8a8aa8;font-size:12px;padding:8px 16px 28px}
 .stylePreview .draggable:active{cursor:grabbing;outline-color:#ffd23f}
 .stylePreview .pvOverlay.ghost{opacity:.55}
 .dragHint{text-align:center}
+
+input[type=range]{accent-color:#ffd23f;height:36px;padding:0;cursor:pointer}
+.sizeVal{float:right;color:#ffd23f;font-weight:900}
+.stylePreview .pvOverlay{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;word-break:break-word}
+.stylePreview .pvCaption{word-break:break-word}
