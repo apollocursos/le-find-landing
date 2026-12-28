@@ -21,6 +21,11 @@ Object.assign(I18N.es,{back:"← Volver",overlay:"Texto escrito en el video (opc
 Object.assign(I18N.fr,{back:"← Retour",overlay:"Texte écrit sur la vidéo (optionnel)",overlayPh:"Ex. : Suis ma chaîne",previewLabel:"Aperçu du sous-titre :",exampleCaption:"Votre sous-titre ici"});
 Object.assign(I18N.de,{back:"← Zurück",overlay:"Text im Video (optional)",overlayPh:"Z. B.: Folge meinem Kanal",previewLabel:"So sieht der Untertitel aus:",exampleCaption:"Dein Untertitel hier"});
 
+Object.assign(I18N.pt,{overlayPh:"Digite seu texto. Ex.: Segue meu canal",posCaption:"Posição da legenda",posOverlay:"Posição do texto",posTop:"Topo",posMiddle:"Meio",posBottom:"Embaixo"});
+Object.assign(I18N.en,{overlayPh:"Type your text. E.g.: Follow my channel",posCaption:"Caption position",posOverlay:"Text position",posTop:"Top",posMiddle:"Middle",posBottom:"Bottom"});
+Object.assign(I18N.es,{overlayPh:"Escribe tu texto. Ej.: Sigue mi canal",posCaption:"Posición del subtítulo",posOverlay:"Posición del texto",posTop:"Arriba",posMiddle:"Medio",posBottom:"Abajo"});
+Object.assign(I18N.fr,{overlayPh:"Écris ton texte. Ex. : Suis ma chaîne",posCaption:"Position du sous-titre",posOverlay:"Position du texte",posTop:"Haut",posMiddle:"Milieu",posBottom:"Bas"});
+Object.assign(I18N.de,{overlayPh:"Text eingeben. Z. B.: Folge meinem Kanal",posCaption:"Untertitel-Position",posOverlay:"Text-Position",posTop:"Oben",posMiddle:"Mitte",posBottom:"Unten"});
 // ---------- pure logic (tested in Node) ----------
 function base32Decode(s){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits=0,val=0,out=[];
   for(const ch of s){const i=A.indexOf(ch);if(i<0)continue;val=(val<<5)|i;bits+=5;
@@ -66,7 +71,12 @@ function fillSelects(){for(const id of["cutLang","storyLang"]){const s=$(id);s.i
     for(const[c,n]of CAPTION_LANGS){const o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o);}
     s.value=lang;}
   for(const id of["cutStyle","storyStyle"]){const s=$(id);s.innerHTML="";
-    for(const st of STYLES){const o=document.createElement("option");o.value=st.id;o.textContent=st.nome;s.appendChild(o);}}}
+    for(const st of STYLES){const o=document.createElement("option");o.value=st.id;o.textContent=st.nome;s.appendChild(o);}}
+  for(const[id,def]of[["cutCaptionPos","bottom"],["storyCaptionPos","bottom"],["cutOverlayPos","top"],["storyOverlayPos","top"]]){
+    const s=$(id),prev=s.value||def;s.innerHTML="";
+    for(const v of["top","middle","bottom"]){const o=document.createElement("option");
+      o.value=v;o.textContent=t(v==="top"?"posTop":v==="middle"?"posMiddle":"posBottom");s.appendChild(o);}
+    s.value=prev;}}
 function show(id){for(const s of["screenHome","screenCortes","screenConteudo","screenPro"])
   $(s).classList.toggle("hidden",s!==id);window.scrollTo(0,0);}
 $("goCortes").onclick=()=>show("screenCortes");$("goConteudo").onclick=()=>show("screenConteudo");
@@ -95,35 +105,42 @@ $("activatePro").onclick=async()=>{
     r.reason==="nocrypto"?t("noCrypto"):t("keyBad"));};
 
 const beeImg=new Image();beeImg.src="lele.png";
-function drawCaption(ctx,text,styleId){
+function drawCaption(ctx,text,styleId,pos){
   const st=STYLES.find(s=>s.id===styleId)||STYLES[0];
   ctx.font="bold 54px system-ui,Arial";ctx.textAlign="center";
-  const lines=wrapText(ctx,text,640);const y0=1280-150-lines.length*66;
+  const lines=wrapText(ctx,text,640);
+  const y0=pos==="top"?230:pos==="middle"?640-(lines.length*66)/2+52:1280-150-lines.length*66;
   lines.forEach((line,i)=>{const w=ctx.measureText(line).width+36;
     ctx.fillStyle=st.bg;ctx.fillRect(360-w/2,y0+i*66-52,w,64);
     ctx.fillStyle=st.fg;ctx.fillText(line,360,y0+i*66);});
   if(!isPro()){ctx.globalAlpha=.92;ctx.drawImage(beeImg,24,24,92,92);ctx.globalAlpha=1;
     ctx.font="bold 30px system-ui,Arial";ctx.textAlign="left";ctx.fillStyle="#ffd23f";
     ctx.fillText("lefindapp.com",126,84);}}
-function drawOverlay(ctx,text){
+function drawOverlay(ctx,text,pos){
   const txt=String(text||"").trim();if(!txt)return;
   ctx.font="900 46px system-ui,Arial";ctx.textAlign="center";
   const lines=wrapText(ctx,txt,600).slice(0,2);
+  const baseY=pos==="middle"?590:pos==="bottom"?1060:118;
   lines.forEach((line,i)=>{const w=ctx.measureText(line).width+44;
     ctx.fillStyle="rgba(0,0,0,.65)";
-    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(360-w/2,118+i*62,w,58,29);ctx.fill();}
-    else ctx.fillRect(360-w/2,118+i*62,w,58);
-    ctx.fillStyle="#ffffff";ctx.fillText(line,360,160+i*62);});}
-function renderPreview(boxId,styleId,captionText,overlayText){
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(360-w/2,baseY+i*62,w,58,29);ctx.fill();}
+    else ctx.fillRect(360-w/2,baseY+i*62,w,58);
+    ctx.fillStyle="#ffffff";ctx.fillText(line,360,baseY+42+i*62);});}
+function renderPreview(boxId,styleId,captionText,overlayText,captionPos,overlayPos){
   const box=$(boxId);if(!box)return;
   const st=STYLES.find(x=>x.id===styleId)||STYLES[0];
   const text=String(captionText||"").trim()||t("exampleCaption");
   box.innerHTML="";
   const ov=String(overlayText||"").trim();
-  if(ov){const d=document.createElement("div");d.className="pvOverlay";d.textContent=ov;box.appendChild(d);}
+  if(ov){const d=document.createElement("div");d.className="pvOverlay";d.textContent=ov;
+    if(overlayPos==="middle"){d.style.top="50%";d.style.transform="translate(-50%,-50%)";}
+    else if(overlayPos==="bottom"){d.style.top="auto";d.style.bottom="14px";}
+    box.appendChild(d);}
   if(!st.free&&!isPro()){const l=document.createElement("div");l.className="pvLock";l.textContent="🔒 PRO";box.appendChild(l);}
   const cap=document.createElement("div");cap.className="pvCaption";
   cap.style.color=st.fg;cap.style.background=st.bg;
+  if(captionPos==="top"){cap.style.bottom="auto";cap.style.top="52px";}
+  else if(captionPos==="middle"){cap.style.bottom="auto";cap.style.top="50%";cap.style.transform="translate(-50%,-50%)";}
   if(st.id==="palavra_por_palavra"){
     text.split(/\s+/).slice(0,6).forEach((w,i)=>{
       const sp=document.createElement("span");sp.textContent=w;
@@ -132,10 +149,10 @@ function renderPreview(boxId,styleId,captionText,overlayText){
   }else cap.textContent=text;
   box.appendChild(cap);}
 function refreshPreviews(){
-  renderPreview("cutPreview",$("cutStyle").value,$("cutCaption").value,$("cutOverlay").value);
+  renderPreview("cutPreview",$("cutStyle").value,$("cutCaption").value,$("cutOverlay").value,$("cutCaptionPos").value,$("cutOverlayPos").value);
   const firstLine=($("storyText").value.split("\n").find(x=>x.trim())||"");
-  renderPreview("storyPreview",$("storyStyle").value,firstLine,$("storyOverlay").value);}
-for(const id of["cutStyle","cutCaption","cutOverlay","storyStyle","storyText","storyOverlay"])
+  renderPreview("storyPreview",$("storyStyle").value,firstLine,$("storyOverlay").value,$("storyCaptionPos").value,$("storyOverlayPos").value);}
+for(const id of["cutStyle","cutCaption","cutOverlay","cutCaptionPos","cutOverlayPos","storyStyle","storyText","storyOverlay","storyCaptionPos","storyOverlayPos"])
   $(id).addEventListener("input",refreshPreviews);
 function recorderFor(canvas,withAudioFrom){
   const stream=canvas.captureStream(30);
@@ -183,7 +200,7 @@ $("renderCut").onclick=async()=>{
   rec.start(250);await v.play();
   const draw=()=>{const c=cropCover(v.videoWidth||720,v.videoHeight||1280,720,1280);
     ctx.drawImage(v,c.x,c.y,c.w,c.h,0,0,720,1280);
-    drawCaption(ctx,$("cutCaption").value,$("cutStyle").value);drawOverlay(ctx,$("cutOverlay").value);
+    drawCaption(ctx,$("cutCaption").value,$("cutStyle").value,$("cutCaptionPos").value);drawOverlay(ctx,$("cutOverlay").value,$("cutOverlayPos").value);
     prog.value=Math.min(100,(v.currentTime-start)/(end-start)*100);
     if(v.currentTime<end&&!v.ended)requestAnimationFrame(draw);
     else{v.pause();rec.stop();}};
@@ -211,7 +228,7 @@ $("renderStory").onclick=async()=>{
       const c=cropCover(img.naturalWidth,img.naturalHeight,720,1280);
       const w=c.w/zoom,h=c.h/zoom;
       ctx.drawImage(img,c.x+(c.w-w)/2,c.y+(c.h-h)/2,w,h,0,0,720,1280);
-      drawCaption(ctx,lines[idx%lines.length],$("storyStyle").value);drawOverlay(ctx,$("storyOverlay").value);
+      drawCaption(ctx,lines[idx%lines.length],$("storyStyle").value,$("storyCaptionPos").value);drawOverlay(ctx,$("storyOverlay").value,$("storyOverlayPos").value);
       prog.value=el/total*100;requestAnimationFrame(draw);};
     requestAnimationFrame(draw);});
   rec.stop();const blob=await done;prog.classList.add("hidden");
