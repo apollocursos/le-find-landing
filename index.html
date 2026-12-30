@@ -947,7 +947,7 @@ document.querySelectorAll("#langs button").forEach(function(b){
 (function(){
   var salvo=null; try{ salvo=localStorage.getItem("lefind-lang"); }catch(e){}
   var nav=(navigator.language||"pt").slice(0,2).toLowerCase();
-  aplicarIdioma(salvo || (T[nav]?nav:"pt"));
+  aplicarIdioma(T[nav]?nav:(salvo||"pt"));
 })();
 
 /* ===== Abelhinhas voando sobre a pagina (leve, sem atrapalhar) ===== */
